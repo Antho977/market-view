@@ -110,12 +110,12 @@ svg.cal { display: block; min-width: 760px; width: 100%; height: auto; }
 .cal-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 11.5px; align-items: center; }
 .cal-key svg { vertical-align: -2px; margin-right: 4px; }
 /* Results briefs */
-.br-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.br-chips button { font: inherit; font-size: 12px; font-weight: 600; color: var(--ink-strong); background: var(--bg); border: 1px solid var(--axis); border-radius: 16px; padding: 5px 11px; min-height: 32px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-.br-chips button .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--muted); }
-.br-chips button.has .dot { background: #00875a; border-color: #00875a; }
-.br-chips button.self { color: var(--red); }
-.br-chips button[aria-pressed="true"] { border-color: var(--red); background: var(--tint); box-shadow: inset 0 0 0 1px var(--red); }
+.seg.co { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+.seg.co button { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.seg.co button .dot { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .55; }
+.seg.co button.has .dot { background: #00875a; border-color: #00875a; opacity: 1; }
+.seg.co button[aria-pressed="true"].has .dot { border-color: #fff; }
+.seg.co button.self { font-weight: 700; }
 .brief { border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 14px 16px; display: grid; gap: 12px; }
 .brief[hidden] { display: none; }
 .brief .bh { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; justify-content: space-between; }
@@ -282,7 +282,7 @@ table.lib .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap:
     <p class="source" id="pxSource"></p>
     <span class="subhead" id="briefs">Results briefs</span>
     <p class="note">Pick a company. Once its 2027 results are out, its key messages appear here, from the company's official release, in three boxes: performance and key figures (with the year's guidance), M&amp;A moves, and strategy, operations and innovation. Green dot = brief available.</p>
-    <div class="br-chips" id="brChips" role="group" aria-label="Companies"></div>
+    <div><div class="seg co" id="brChips" role="group" aria-label="Companies"></div></div>
     <div class="brief" id="brief" aria-live="polite" hidden></div>
   </section>
 
