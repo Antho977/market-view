@@ -10,6 +10,6 @@ window.MV_LIB = {
   {id:"peers-2026-12", added:"2026-12-10", period:"2026-12", type:"Peer analysis by segment", co:"aalb-ams",
    title:"Peer analysis by segment – December 2026", file:"reports/2026-12_Peer_analysis_by_segment.pdf",
    pptx:"reports/2026-12_Peer_analysis_by_segment.pptx.b64.txt",
-   note:"One-pager: top and underperformers in Building, Industry and Semicon over 12 months, with the reasons (takeovers, M&A, results, markets). Data to 3 Dec 2026."}
+   note:"Peer share price performance by segment over 12 months, based on the Nasdaq data: top and underperformers in Building, Industry and Semicon, and the drivers behind the moves. Data to 3 Dec 2026."}
  ]
 };
