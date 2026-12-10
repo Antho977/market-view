@@ -11,7 +11,7 @@ window.Q3 = {
  },
  companies: [
  {id:"aalb-ams", name:"Aalberts", self:true, report:"Q3 2026 results", q:true, date:"2026-10-22", ccy:"EUR",
-  rev:823.3, revChg:null, org:13.0, segOrg:{Semicon:34.1}, mgn:13.8, mgnLbl:"EBITA margin", mgnChg:null, mgnTxt:"improved",
+  rev:823.3, revChg:null, org:13.0, segOrg:{Semicon:34.1}, profit:113.8, mgn:13.8, mgnLbl:"EBITA margin", mgnChg:null, mgnTxt:"improved",
   orders:"Healthy order book", guid:{s:"confirmed", t:"FY 2026: improved organic growth and EBITA margin vs last year"},
   src:[["Q3 2026 results","https://www.globenewswire.com/news-release/2026/10/22/3386031/0/en/aalberts-n-v-aalberts-reports-third-quarter-2026-results.html"]],
   head:"Double-digit organic growth; organic growth and EBITA margin improved in all three segments",
@@ -228,3 +228,7 @@ window.Q3 = {
   ops:["Capacity: supply in 2027–28 will not fully meet demand","Dividend: interim €1.88 per share","Capital Markets Day on 10 Jun 2027"]}
  ]
 };
+
+window.Q3.px7 = {"aalb-ams": 2.8, "gebn-swx": 1.1, "gf-swx": 14.2, "imi-lon": -3.2, "bean-swx": 4.7, "mli-us": -9.8, "wts-us": 0, "rwc-asx": 15.5, "atco-a-ome": -2.3, "hon-us": 3.5, "boy-lon": 8.9, "fr-par": -13.6, "indt-ome": 2.8, "abbn-swx": -4.3, "tweka-ams": -5.1, "oerl-swx": -10.9, "lr-par": 8.2, "mksi-us": 10.1, "e28-ses": 9.8, "uctt-us": 2.8, "vacn-swx": -10.2, "besi-ams": 0.6, "lrcx-us": -3.7, "amat-us": -14.2, "klac-us": -2.5, "asml-ams": -1};
+window.Q3.pxNote = "Provisional: last close before the release day vs last close up to 7 calendar days later (Nasdaq daily closes). To be replaced by the Nasdaq extract.";
+(window.QR = window.QR || {}).Q3 = window.Q3;
