@@ -109,6 +109,34 @@ table.rk td.sel { font-weight: 700; }
 svg.cal { display: block; min-width: 760px; width: 100%; height: auto; }
 .cal-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 11.5px; align-items: center; }
 .cal-key svg { vertical-align: -2px; margin-right: 4px; }
+/* Results briefs */
+.br-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.br-chips button { font: inherit; font-size: 12px; font-weight: 600; color: var(--ink-strong); background: var(--bg); border: 1px solid var(--axis); border-radius: 16px; padding: 5px 11px; min-height: 32px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.br-chips button .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--muted); }
+.br-chips button.has .dot { background: #00875a; border-color: #00875a; }
+.br-chips button.self { color: var(--red); }
+.br-chips button[aria-pressed="true"] { border-color: var(--red); background: var(--tint); box-shadow: inset 0 0 0 1px var(--red); }
+.brief { border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 14px 16px; display: grid; gap: 12px; }
+.brief[hidden] { display: none; }
+.brief .bh { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; justify-content: space-between; }
+.brief .bh h3 { margin: 0; font-size: 16px; color: var(--ink-strong); }
+.brief .bh .meta { font-size: 11.5px; color: var(--muted); }
+.brief .rel { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; background: #00875a; border-radius: 3px; padding: 2px 7px; margin-right: 6px; }
+.brief .head { font-size: 13.5px; font-weight: 700; color: var(--ink-strong); border-left: 3px solid var(--red); padding: 2px 0 2px 10px; }
+.brief .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.brief .fig { background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 8px 10px; display: grid; gap: 1px; }
+.brief .fig .lbl { font-size: 10.5px; font-weight: 700; color: var(--red); }
+.brief .fig .val { font-size: 18px; font-weight: 700; color: var(--ink-strong); line-height: 1.25; }
+.brief .fig .cmp { font-size: 10.5px; color: var(--ink); }
+.brief .secs { display: grid; gap: 10px 24px; }
+@media (min-width: 820px) { .brief .secs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.brief .sec h4 { margin: 0 0 4px; font-size: 11.5px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .03em; }
+.brief .sec ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink); display: grid; gap: 3px; }
+.brief .sec.none p { margin: 0; font-size: 12px; color: var(--muted); }
+.brief .src { font-size: 11px; color: var(--muted); }
+.brief .src a { color: var(--red); }
+.brief .wait { font-size: 12.5px; color: var(--ink); }
+.brief .older { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
 .part { font-size: 26px; font-weight: 700; color: var(--ink-strong); padding: 8px 2px 0; margin: 0; scroll-margin-top: 70px; }
 .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .kpi { background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; }
@@ -122,6 +150,7 @@ svg.pv { width: 100%; height: auto; display: block; overflow: visible; touch-act
 .ctl select, .ctl input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink-strong); border: 1px solid var(--axis); border-radius: 3px; padding: 6px 8px; min-height: 40px; background: var(--bg); }
 @media (min-width: 720px) { .ctl select, .ctl input { font-size: 13px; } }
 .tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--rose); color: var(--ink-strong); background: var(--bg); white-space: nowrap; }
+.src-cell { min-width: 200px; max-width: 300px; }
 .tag.ir { background: var(--red); color: #fff; border-color: var(--red); }
 table.lib td { vertical-align: top; }
 table.lib td.l b { color: var(--ink-strong); display: block; font-size: 12px; }
@@ -243,6 +272,10 @@ table.lib .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap:
     </div>
     <div class="cal-key note" id="calKey"></div>
     <p class="source" id="pxSource"></p>
+    <span class="subhead" id="briefs">Results briefs</span>
+    <p class="note">Pick a company. Once its 2027 results are out, a one-page brief appears here, written from the company's official release: key figures, performance, M&amp;A, outlook, AI and other points. Green dot = brief available.</p>
+    <div class="br-chips" id="brChips" role="group" aria-label="Companies"></div>
+    <div class="brief" id="brief" aria-live="polite" hidden></div>
   </section>
 
   <h2 class="part" id="reports">Report library</h2>
@@ -326,6 +359,7 @@ table.lib .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap:
 <script src="mv-aalberts.js"></script>
 <script src="mv-ev.js"></script>
 <script src="mv-library.js"></script>
+<script src="mv-briefs.js"></script>
 <script>
 /* Uploaded data (Update the data section) replaces the built-in files: latest upload of each kind wins. */
 window.MV_SRC = {};
@@ -493,7 +527,7 @@ function draw() {
   $("takeaway").innerHTML = self ? `<b>Aalberts ${pct(P[self][range])}</b> ${esc(RANGES[range].label)}: rank <b>${ranked.indexOf(self) + 1} of ${ranked.length}</b> in ${esc(seg)}` +
     (med != null ? `, peer median ${pct(med)}` : "") + (ix ? `, AEX ${pct(P[ix][range])}` : "") : "";
 
-  drawNext(ids); drawCal(ids);
+  drawNext(ids); drawCal(ids); drawBriefs(ids);
   $("pxSource").innerHTML = `<b>Source:</b> Nasdaq extracts, daily close in local currency, not dividend-adjusted; data ${fmtDate(dates[0])} to ${fmtDate(last)}. Rebased to 100 on the last close before each period. AEX = Amsterdam main index, shown dashed as benchmark.`;
 }
 
@@ -501,6 +535,10 @@ function draw() {
 const CAL = (window.MV_CAL && window.MV_CAL.events) || [];
 const today = (() => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); })();
 const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+const BRIEFS = ((window.MV_BRIEFS && window.MV_BRIEFS.briefs) || []).slice().sort((a, c) => c.date.localeCompare(a.date));
+const briefOf = e => BRIEFS.find(b => b.co === e.co && b.date === e.date);
+const isPub = e => !!(e.published || briefOf(e));
+const GREEN = "#00875a";
 function drawNext(ids) {
   const fut = CAL.filter(e => ids.includes(e.co) && parseD(e.date) >= today).sort((a, c) => a.date.localeCompare(c.date));
   let up = fut.slice(0, 8);
@@ -535,19 +573,21 @@ function drawCal(ids) {
     g += `<text x="6" y="${cy + 4}" font-size="11" fill="${self ? "#ce0e2d" : "#191919"}" font-weight="${self ? 700 : 500}">${esc(CO[id].name.slice(0, 24))}</text>`;
     CAL.filter(e => e.co === id).forEach(e => {
       const t = parseD(e.date).getTime(); if (t < start || t >= end) return;
-      const est = e.status !== "confirmed";
-      const st = est ? `fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"` : `fill="${self ? "#ce0e2d" : "#505050"}"`;
+      const est = e.status !== "confirmed", pub = isPub(e);
+      const st = pub ? `fill="${GREEN}"` : est ? `fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"` : `fill="${self ? "#ce0e2d" : "#505050"}"`;
       g += `<g class="ev" data-i="${CAL.indexOf(e)}" style="cursor:pointer">${mark(evType(e.event), x(t), cy, 5.5, st)}<circle cx="${x(t)}" cy="${cy}" r="11" fill="transparent"/></g>`;
     });
   });
   const svg = $("cal"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
   $("calKey").innerHTML = [["fy", "Full-year results"], ["h1", "Half-year results"], ["q", "Quarter / trading update"]].map(([t, l]) => `<span><svg width="14" height="14" viewBox="0 0 14 14">${mark(t, 7, 7, 4.5, 'fill="#505050"')}</svg>${l}</span>`).join("") +
-    `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Estimated, not announced yet</span>`;
+    `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Estimated, not announced yet</span>` +
+    `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="${GREEN}"/></svg>Released, brief available (click)</span>` +
+    `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#ce0e2d"/></svg>Aalberts</span>`;
   const tip = $("calTip"), box = $("calBox");
   svg.querySelectorAll(".ev").forEach(n => {
     const show = ev => {
       const e = CAL[+n.dataset.i], u = safeUrl(e.src);
-      tip.innerHTML = `<h4>${esc(CO[e.co].name)}: ${esc(e.event)}</h4><div>${fmtDate(e.date)} · ${e.status === "confirmed" ? "announced" : "estimated"}</div>${e.note ? `<div style="margin-top:4px">${esc(e.note)}</div>` : ""}${u ? `<div style="margin-top:4px;color:#8c8c8c">Source: ${esc(new URL(u).hostname)}</div>` : ""}`;
+      tip.innerHTML = `<h4>${esc(CO[e.co].name)}: ${esc(e.event)}</h4><div>${fmtDate(e.date)} · ${isPub(e) ? `<b style="color:${GREEN}">released</b> · click for the brief` : e.status === "confirmed" ? "announced" : "estimated"}</div>${e.note ? `<div style="margin-top:4px">${esc(e.note)}</div>` : ""}${u ? `<div style="margin-top:4px;color:#8c8c8c">Source: ${esc(new URL(u).hostname)}</div>` : ""}`;
       tip.hidden = false;
       const bx = box.getBoundingClientRect(), r = n.getBoundingClientRect();
       let left = r.left - bx.left + box.scrollLeft + 16; if (left + tip.offsetWidth > box.scrollWidth) left -= tip.offsetWidth + 32;
@@ -555,8 +595,44 @@ function drawCal(ids) {
     };
     n.addEventListener("pointerenter", show); n.addEventListener("pointerdown", show);
     n.addEventListener("pointerleave", () => { tip.hidden = true; });
+    n.addEventListener("click", () => { const e = CAL[+n.dataset.i]; if (isPub(e)) { tip.hidden = true; showBrief(e.co, true); } });
   });
 }
+
+/* ---------- Results briefs ---------- */
+let brIds = [], brSel = null, brPick = {};
+const BSECS = [["perf", "Performance"], ["ma", "M&A and portfolio"], ["outlook", "Outlook and objectives"], ["ai", "AI and data centres"], ["other", "Other points"]];
+function drawBriefs(ids) {
+  brIds = ids.filter(id => !CO[id].index);
+  if (brSel && !brIds.includes(brSel)) brSel = null;
+  $("brChips").innerHTML = brIds.map(id => `<button type="button" data-co="${esc(id)}" class="${BRIEFS.some(b => b.co === id) ? "has" : ""}${CO[id].self ? " self" : ""}" aria-pressed="${brSel === id}"><span class="dot"></span>${esc(CO[id].name)}</button>`).join("");
+  renderBrief();
+}
+function showBrief(co, scroll) {
+  if (!brIds.includes(co)) return;
+  brSel = co; brPick[co] = undefined;
+  $("brChips").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.co === co));
+  renderBrief();
+  if (scroll) $("brief").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+function renderBrief() {
+  const box = $("brief");
+  if (!brSel) { box.hidden = true; box.innerHTML = ""; return; }
+  const c = CO[brSel], list = BRIEFS.filter(b => b.co === brSel), b = list.find(x => x.date === brPick[brSel]) || list[0];
+  const next = CAL.filter(e => e.co === brSel && parseD(e.date) >= today && !isPub(e)).sort((a, x) => a.date.localeCompare(x.date))[0];
+  const nextTxt = next ? `Next release: <b>${esc(next.event)}</b>, ${fmtDate(next.date)} (${next.status === "confirmed" ? "announced by the company" : "estimated, not announced yet"}).` : "Next release date not known yet.";
+  box.hidden = false;
+  if (!b) { box.innerHTML = `<div class="bh"><h3>${esc(c.name)}</h3><span class="meta">${esc(c.code || "")}</span></div><p class="wait">No 2027 release yet. ${nextTxt} The brief will appear here on the day the results are published.</p>`; return; }
+  const u = safeUrl(b.url), li = a => `<ul>${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  box.innerHTML = `<div class="bh"><h3>${esc(c.name)}: ${esc(b.event)}</h3><span class="meta"><span class="rel">Released</span>${fmtDate(b.date)}</span></div>` +
+    (b.headline ? `<div class="head">${esc(b.headline)}</div>` : "") +
+    ((b.figures || []).length ? `<div class="figs">${b.figures.map(f => `<div class="fig"><span class="lbl">${esc(f.l)}</span><span class="val">${esc(f.v)}</span>${f.c ? `<span class="cmp">${esc(f.c)}</span>` : ""}</div>`).join("")}</div>` : "") +
+    `<div class="secs">${BSECS.map(([k, l]) => (b[k] || []).length ? `<div class="sec"><h4>${l}</h4>${li(b[k])}</div>` : `<div class="sec none"><h4>${l}</h4><p>Not discussed in the release.</p></div>`).join("")}</div>` +
+    `<div class="src">${u ? `Source: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a> (official release)` : "Source: official company release"} · ${esc(nextTxt.replace(/<[^>]+>/g, ""))}</div>` +
+    (list.length > 1 ? `<div class="older">Earlier briefs: ${list.filter(x => x !== b).map(x => `<button type="button" class="btn ghost" data-bd="${esc(x.date)}">${esc(x.event)}</button>`).join("")}</div>` : "");
+}
+$("brChips").addEventListener("click", ev => { const t = ev.target.closest("button"); if (!t) return; if (brSel === t.dataset.co) { brSel = null; drawBriefs(brIds); } else showBrief(t.dataset.co); });
+$("brief").addEventListener("click", ev => { const t = ev.target.closest("button[data-bd]"); if (!t) return; brPick[brSel] = t.dataset.bd; renderBrief(); });
 
 /* ---------- Aalberts price and volume ---------- */
 /* ---------- Aalberts EV/EBITDA ---------- */
@@ -709,13 +785,13 @@ function drawLib() {
   const t = $("libT").value, y = $("libY").value, q = $("libQ").value.trim().toLowerCase(), all = libAll();
   const docs = all.filter(d => (!t || d.type === t) && (!y || (d.period || d.added || "").startsWith(y)) && (!q || [d.title, d.type, coName(d.co), pLabel(d.period), d.note].join(" ").toLowerCase().includes(q)));
   $("libCount").textContent = `${docs.length} of ${all.length} document${all.length === 1 ? "" : "s"}`;
-  $("libTbl").innerHTML = `<thead><tr><th class="l">Month</th><th class="l">Document</th><th class="l">Type</th><th class="l">Added</th><th></th></tr></thead><tbody>` +
-    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${(d.type === LTYPES[0] || d.type === LTYPES[1]) ? " ir" : ""}">${esc(d.type)}</span></td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
+  $("libTbl").innerHTML = `<thead><tr><th class="l">Month</th><th class="l">Document</th><th class="l">Type</th><th class="l">Sources</th><th class="l">Added</th><th></th></tr></thead><tbody>` +
+    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${(d.type === LTYPES[0] || d.type === LTYPES[1]) ? " ir" : ""}">${esc(d.type)}</span></td><td class="l src-cell">${(d.sources || []).length ? d.sources.map(x => `<span class="cx" style="color:var(--ink)">• ${esc(x)}</span>`).join("") : `<span class="cx">${esc(d.source || "–")}</span>`}</td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
       `<button type="button" class="btn ghost" data-open="${esc(d.id)}">Open</button>` +
       (dlNS ? `<button type="button" class="btn" data-dl="${esc(d.id)}">${d.pptx ? "PDF" : "Download"}</button>` : "") +
       (dlNS && d.pptx ? `<button type="button" class="btn" data-pp="${esc(d.id)}">PowerPoint</button>` : "") +
       (d.src === "db" && assetsNS ? `<button type="button" class="btn ghost" data-rm="${esc(d.id)}">${armed === d.id ? "Confirm remove" : "Remove"}</button>` : "") +
-      `</div></td></tr>`).join("") : `<tr><td class="l" colspan="5"><div class="empty">No document matches these filters.</div></td></tr>`) + "</tbody>";
+      `</div></td></tr>`).join("") : `<tr><td class="l" colspan="6"><div class="empty">No document matches these filters.</div></td></tr>`) + "</tbody>";
 }
 async function libDownload(d, btn, pp) {
   btn.disabled = true; const old = btn.textContent; btn.textContent = "Preparing…";
