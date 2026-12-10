@@ -787,7 +787,7 @@ addEventListener("hashchange", () => { const s = location.hash.slice(1).replace(
 
 /* ---------- Report library ---------- */
 const LIB = (window.MV_LIB && window.MV_LIB.docs) || [];
-const LTYPES = ["IR share price development", "Peer analysis by segment", "Results peer comparison", "Results release", "Annual report", "Investor presentation", "Analyst / broker note", "Other"];
+const LTYPES = ["IR share price development", "Peer analysis by segment", "Results release", "Annual report", "Investor presentation", "Analyst / broker note", "Other"];
 let upDocs = [], dbNS = null, assetsNS = null, dlNS = null, armed = null;
 const pLabel = p => /^\d{4}-\d{2}$/.test(p || "") ? MON[+p.slice(5, 7) - 1] + " " + p.slice(0, 4) : "–";
 const coName = id => (CO[id] && CO[id].name) || "";
@@ -804,7 +804,7 @@ function drawLib() {
   const docs = all.filter(d => (!t || d.type === t) && (!y || (d.period || d.added || "").startsWith(y)) && (!q || [d.title, d.type, coName(d.co), pLabel(d.period), d.note].join(" ").toLowerCase().includes(q)));
   $("libCount").textContent = `${docs.length} of ${all.length} document${all.length === 1 ? "" : "s"}`;
   $("libTbl").innerHTML = `<thead><tr><th class="l">Month</th><th class="l">Document</th><th class="l">Type</th><th class="l">Sources</th><th class="l">Added</th><th></th></tr></thead><tbody>` +
-    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${LTYPES.slice(0, 3).includes(d.type) ? " ir" : ""}">${esc(d.type)}</span></td><td class="l src-cell">${(d.sources || []).length ? d.sources.map(x => `<span class="cx" style="color:var(--ink)">• ${esc(x)}</span>`).join("") : `<span class="cx">${esc(d.source || "–")}</span>`}</td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
+    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${LTYPES.slice(0, 2).includes(d.type) ? " ir" : ""}">${esc(d.type)}</span></td><td class="l src-cell">${(d.sources || []).length ? d.sources.map(x => `<span class="cx" style="color:var(--ink)">• ${esc(x)}</span>`).join("") : `<span class="cx">${esc(d.source || "–")}</span>`}</td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
       `<button type="button" class="btn ghost" data-open="${esc(d.id)}">Open</button>` +
       (dlNS ? `<button type="button" class="btn" data-dl="${esc(d.id)}">${d.pptx ? "PDF" : "Download"}</button>` : "") +
       (dlNS && d.pptx ? `<button type="button" class="btn" data-pp="${esc(d.id)}">PowerPoint</button>` : "") +

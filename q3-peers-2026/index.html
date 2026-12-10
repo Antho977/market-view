@@ -105,6 +105,13 @@ svg text { font-family: var(--font); }
 .qcard ul b { color: var(--ink-strong); }
 .qcard .none { color: var(--muted); font-size: 12px; margin: 0; }
 .source a { color: var(--ink); }
+.deck { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 16px 18px; }
+.deck b { font-size: 15px; color: var(--ink-strong); display: block; }
+.deck span { font-size: 12px; color: var(--ink); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 13px; font-weight: 700; border: 1px solid var(--red); background: var(--bg); color: var(--red); border-radius: 3px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.btn.main { background: var(--red); color: #fff; }
+.btn:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -129,6 +136,7 @@ svg text { font-family: var(--font); }
     <a href="#overview">Peer comparison</a>
     <a href="#ranking">Rankings</a>
     <a href="#messages">Key messages</a>
+    <a href="#deck">Presentation</a>
   </nav>
 
   <section class="slide" id="overview" aria-labelledby="ovTitle">
@@ -159,6 +167,16 @@ svg text { font-family: var(--font); }
     <div class="guide" id="guide"></div>
     <div class="qual" id="qual"></div>
     <p class="source" id="kmSrc"></p>
+  </section>
+
+  <section class="slide" id="deck" aria-labelledby="dkTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="dkTitle"><b>Presentation</b><span class="pipe">|</span>2026 Q3 results peer comparison</h2>
+    <div class="deck">
+      <div><b>2026 Q3 results – peer comparison</b><span>5 slides: at a glance, then one table per segment (Building, Industry, Semicon) with growth, margin, FY outlook and share price 7 days after results. December 2026.</span></div>
+      <div class="acts" id="dkActs"><button type="button" class="btn main" data-f="pptx">PowerPoint</button><button type="button" class="btn" data-f="pdf">PDF</button></div>
+    </div>
+    <p class="source" id="dkNote">Sources: official company releases (links in the speaker notes), Nasdaq daily closes, Aalberts internal segment reporting.</p>
   </section>
 </div>
 
@@ -257,6 +275,23 @@ $("coCtl").addEventListener("click", e => { const b = e.target.closest("button")
 function pick(id, scroll) { sel = id; store.set("co", sel); drawTable(); drawMsg(); if (scroll) $("messages").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
 function draw() { drawSeg(); drawTable(); drawRank(); drawMsg(); }
 draw();
+
+/* presentation downloads: the PowerPoint is stored base64 (.b64.txt) because the host serves no .pptx */
+const DECK = { pptx: "reports/2026-Q3_results_peer_comparison.pptx.b64.txt", pdf: "reports/2026-Q3_results_peer_comparison.pdf", name: "2026 Q3 results – peer comparison" };
+let dl = null;
+(async () => { try { dl = window.claude && await window.claude.use("downloads"); } catch (e) { dl = null; }
+  if (!dl) { $("dkActs").innerHTML = `<a class="btn" href="${DECK.pdf}" target="_blank" rel="noopener">Open PDF</a>`; } })();
+$("dkActs").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-f]"); if (!b || !dl) return;
+  const pp = b.dataset.f === "pptx", old = b.textContent; b.disabled = true; b.textContent = "Preparing…";
+  try {
+    const r = await fetch(pp ? DECK.pptx : DECK.pdf); if (!r.ok) throw new Error("fetch");
+    const raw = pp ? Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0)) : await r.blob();
+    await dl.save({ filename: DECK.name + (pp ? ".pptx" : ".pdf"), data: new Blob([raw], { type: pp ? "application/vnd.openxmlformats-officedocument.presentationml.presentation" : "application/pdf" }) });
+    b.textContent = "Saved";
+  } catch (err) { b.textContent = err && err.code === "declined" ? old : "Not available"; }
+  setTimeout(() => { b.textContent = old; b.disabled = false; }, 2200);
+});
 })();
 </script>
 </body>
