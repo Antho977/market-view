@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market View by Segment</title>
+<meta name="claude:search" content="Share price dashboard comparing Aalberts with listed peers in three segments: Building, Industry and Semicon. Pick a segment and a period (since start, year to date, 12 months, last quarter, 1 month) to see indexed share price lines, a performance ranking, the next results releases and a reporting calendar, plus an Aalberts price and trading volume chart, an EV/EBITDA history, a report library of monthly IR presentations to open or download, and upload cards for the Nasdaq extracts and the EV/EBITDA workbook. Red corporate slide style, like a stock performance comparison chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: corporate QBR slide, same language as Competitor Watch.
+   IDEA: the Market view slide of Competitor Watch, split by Aalberts segment.
+   PICTURE: indexed share price chart, Aalberts in brand red on top, AEX as dashed benchmark.
+   COLOUR and TYPE: Aalberts red, white slides on light grey, Montserrat.
+   LAYOUT: cover, sticky segment tabs, one slide with chart + ranking, then releases. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --page: #f6f6f6; --red: #ce0e2d; --salmon: #e49587; --rose: #efc3b6; --blush: #f4e4dc; --tint: #fcf1f1;
+  --ink: #505050; --ink-strong: #191919; --muted: #8c8c8c; --line: #e4e4e4; --axis: #bdbdbd; --good: #2e8540;
+  --font: "Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13px/1.45 var(--font); overflow-x: clip; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 18px; }
+@media (min-width: 720px) { .wrap { padding-inline: 28px; } }
+h1, h2 { margin: 0; text-wrap: balance; font-weight: 400; color: var(--red); }
+td, .num { font-variant-numeric: tabular-nums; }
+
+.stitle { display: flex; align-items: baseline; flex-wrap: wrap; border-left: 1px solid var(--red); padding: 2px 56px 2px 12px; font-size: 22px; line-height: 1.2; }
+.stitle b { font-weight: 700; } .stitle .pipe { font-weight: 700; margin: 0 8px; }
+.subhead { font-weight: 700; color: var(--red); font-size: 14px; }
+.slide { position: relative; background: var(--bg); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.06); padding: 22px 18px 14px; display: grid; gap: 14px; }
+@media (min-width: 720px) { .slide { padding: 26px 30px 16px; } }
+.logo-slide { position: absolute; top: 18px; right: 22px; height: 40px; width: auto; }
+
+header.cover { background: var(--red); color: #fff; border-radius: 4px; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; }
+@media (min-width: 720px) { header.cover { padding: 26px 36px; } }
+header.cover > div { display: grid; gap: 6px; }
+header.cover .kicker { font-size: 13px; opacity: .9; }
+header.cover h1 { color: #fff; font-size: 28px; font-weight: 700; }
+header.cover p { margin: 0; max-width: 70ch; opacity: .92; }
+.cover-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.logo-cover { height: 64px; width: auto; display: block; }
+@media (max-width: 719px) { .cover-side { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; } .logo-cover { height: 44px; } }
+.badge { display: inline-flex; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 3px; background: #fff; color: var(--red); }
+
+nav.segs { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 16px; background: var(--bg); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.06); z-index: 5; }
+@media (min-width: 720px) { nav.segs { position: sticky; top: 0; } }
+nav.segs .lbl { font-size: 12px; font-weight: 700; color: var(--ink-strong); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--red); border-radius: 3px; overflow: hidden; }
+.seg button { font: inherit; font-size: 12px; font-weight: 500; border: 0; background: var(--bg); color: var(--red); padding: 6px 11px; cursor: pointer; min-height: 32px; }
+.seg button + button { border-left: 1px solid var(--red); }
+.seg button[aria-pressed="true"] { background: var(--red); color: #fff; font-weight: 700; }
+.seg.big button { font-size: 14px; padding: 9px 20px; min-height: 44px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.takeaway { min-height: 42px; position: relative; color: #fff; font-size: 14px; font-weight: 500; text-align: center; padding: 10px 34px; isolation: isolate; text-wrap: balance; margin-inline: 6px; }
+.takeaway::before { content: ""; position: absolute; inset: 0; background: var(--red); transform: skewX(-18deg); border-radius: 14px 4px 14px 4px; z-index: -1; }
+.takeaway b { font-weight: 700; }
+.source, .note { font-size: 10.5px; color: var(--ink); margin: 0; }
+.note { font-size: 11.5px; }
+
+.mv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+@media (min-width: 1000px) { .mv-grid { grid-template-columns: minmax(0, 1.55fr) minmax(420px, 1fr); } }
+.col { display: grid; gap: 10px; align-content: start; }
+.chart-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.chart-box { position: relative; }
+svg.px { width: 100%; height: auto; min-height: 260px; display: block; overflow: visible; touch-action: pan-y; }
+svg text { font-family: var(--font); }
+.tip { position: absolute; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--rose); border-radius: 4px; padding: 8px 10px; font-size: 11.5px; box-shadow: 0 6px 20px rgba(0,0,0,.12); min-width: 180px; z-index: 4; }
+.tip h4 { margin: 0 0 4px; font-size: 12px; color: var(--ink-strong); }
+.tip table { border-collapse: collapse; width: 100%; }
+.tip td { padding: 1px 0; white-space: nowrap; } .tip td:nth-child(2) { padding-left: 6px; }
+.tip td:last-child { text-align: right; color: var(--ink-strong); padding-left: 12px; font-weight: 600; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+.sw.dash { height: 0; border-top: 2px dashed #6f6f6f; border-radius: 0; vertical-align: 3px; width: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend button { font: inherit; font-size: 11.5px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-strong); border-radius: 3px; padding: 5px 9px; cursor: pointer; }
+.legend button[aria-pressed="false"] { color: var(--muted); }
+.legend button[aria-pressed="false"] .sw { background: transparent !important; border-color: var(--axis); outline: 1.5px solid var(--axis); outline-offset: -1.5px; }
+.legend button:hover { border-color: var(--red); }
+
+.side { display: grid; gap: 10px; align-content: start; }
+table.rk { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+table.rk th { text-align: right; font-weight: 700; color: var(--red); border-bottom: 1px solid var(--red); padding: 5px 4px; font-size: 11px; white-space: nowrap; }
+table.rk th.l, table.rk td.l { text-align: left; }
+table.rk td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); color: var(--ink-strong); white-space: nowrap; }
+table.rk td.l { white-space: normal; }
+table.rk { max-width: 980px; }
+table.rk td.r { color: var(--muted); width: 1.5em; }
+table.rk tr.self td { background: var(--tint); font-weight: 700; }
+table.rk tr.ix td { color: var(--ink); font-style: italic; }
+table.rk td.sel { font-weight: 700; }
+.up { color: var(--good); } .down { color: var(--red); }
+.cx { font-size: 10.5px; color: var(--muted); display: block; font-weight: 400; font-style: normal; }
+.empty { display: grid; place-items: center; text-align: center; min-height: 120px; padding: 16px; color: var(--ink); background: var(--tint); border: 1px dashed var(--rose); border-radius: 4px; font-size: 12px; }
+.scroll { overflow-x: auto; }
+.next-list { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 32px; }
+@media (min-width: 900px) { .next-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .next-list li:nth-child(2) { border-top: 1px solid var(--line); } }
+.next-list li.self .w b, .next-list li.self .d { color: var(--red); }
+.next-list li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.next-list li:first-child { border-top: 1px solid var(--line); }
+.next-list .d { font-weight: 700; color: var(--red); font-size: 12.5px; white-space: nowrap; }
+.next-list .w b { color: var(--ink-strong); font-size: 12.5px; }
+.next-list .w span { display: block; font-size: 11.5px; color: var(--ink); }
+.next-list .c { font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; }
+.next-list li.est .d { color: var(--muted); font-weight: 600; }
+.cal-box { position: relative; overflow-x: auto; }
+svg.cal { display: block; min-width: 760px; width: 100%; height: auto; }
+.cal-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 11.5px; align-items: center; }
+.cal-key svg { vertical-align: -2px; margin-right: 4px; }
+.part { font-size: 26px; font-weight: 700; color: var(--ink-strong); padding: 8px 2px 0; margin: 0; scroll-margin-top: 70px; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; }
+.kpi .lbl { font-size: 11px; font-weight: 700; color: var(--red); }
+.kpi .val { font-size: 22px; font-weight: 700; color: var(--red); line-height: 1.2; white-space: nowrap; }
+.kpi .cmp { font-size: 11px; color: var(--ink); }
+svg.pv { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+/* Report library */
+.lib-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.ctl { display: grid; gap: 3px; font-size: 11px; font-weight: 700; color: var(--ink-strong); }
+.ctl select, .ctl input { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink-strong); border: 1px solid var(--axis); border-radius: 3px; padding: 6px 8px; min-height: 40px; background: var(--bg); }
+@media (min-width: 720px) { .ctl select, .ctl input { font-size: 13px; } }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--rose); color: var(--ink-strong); background: var(--bg); white-space: nowrap; }
+.tag.ir { background: var(--red); color: #fff; border-color: var(--red); }
+table.lib td { vertical-align: top; }
+table.lib td.l b { color: var(--ink-strong); display: block; font-size: 12px; }
+table.lib .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 12px; font-weight: 700; border: 1px solid var(--red); background: var(--bg); color: var(--red); border-radius: 3px; padding: 6px 11px; min-height: 32px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.btn.primary { background: var(--red); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.ghost { border-color: var(--line); color: var(--ink); font-weight: 500; }
+.addbox { border: 1px dashed var(--rose); border-radius: 4px; background: var(--tint); padding: 12px 14px; }
+.addbox summary { cursor: pointer; font-weight: 700; color: var(--red); min-height: 32px; display: flex; align-items: center; }
+.addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; margin: 10px 0; }
+.msg { font-size: 12px; color: var(--ink-strong); } .msg.err { color: var(--red); font-weight: 600; }
+@media (max-width: 640px) { table.lib thead { display: none; } table.lib tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--line); } table.lib td { border: 0; padding: 0 2px; text-align: left; white-space: normal; } table.lib td.l { grid-column: 1 / -1; } }
+.viewer { border: 1px solid var(--line); border-radius: 4px; background: #e9e9e9; scroll-margin-top: 70px; }
+.viewer-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px; background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+.viewer-bar b { color: var(--ink-strong); }
+.viewer-pages { display: grid; gap: 14px; padding: 14px; max-height: 80vh; overflow: auto; justify-items: center; }
+.viewer-pages canvas { width: 100%; max-width: 1100px; height: auto; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+/* Update the data */
+.up-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.up-card { border: 1px solid var(--line); border-radius: 4px; padding: 14px; display: grid; gap: 8px; align-content: start; background: var(--bg); }
+.up-card h3 { margin: 0; font-size: 14px; color: var(--red); }
+.up-btn { justify-self: start; }
+.up-src { max-width: 260px; }
+.rel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.rel-list li { border-top: 1px solid var(--line); padding: 7px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; font-size: 11.5px; align-items: center; }
+.rel-list li b { color: var(--ink-strong); font-size: 12px; }
+.rel-list li .cx { grid-column: 1; }
+.rel-list li .acts { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.rel-list .btn { font-size: 11px; padding: 4px 8px; min-height: 28px; justify-content: center; }
+.inuse { font-size: 10px; font-weight: 700; color: #fff; background: var(--good); border-radius: 3px; padding: 1px 6px; margin-left: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="cover">
+    <div>
+      <span class="kicker" id="asOf">Market view</span>
+      <h1>Market view by segment</h1>
+      <p>Aalberts share price against listed peers of each segment, with the AEX as benchmark.</p>
+    </div>
+    <div class="cover-side">
+      <img class="logo-cover" src="assets/aalberts-logo-white.png" alt="Aalberts">
+      <span class="badge">Share prices in local currency, indexed</span>
+    </div>
+  </header>
+
+  <h2 class="part" id="company">Company overview</h2>
+  <section class="slide" id="aalberts" aria-labelledby="pvTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="pvTitle"><b>Aalberts</b><span class="pipe">|</span>share price and trading volume, last 12 months</h2>
+    <div class="kpi-row" id="pvKpi"></div>
+    <div class="chart-box" id="pvBox">
+      <svg class="pv" id="pv" viewBox="0 0 760 440" role="img" aria-label="Aalberts daily closing price with daily trading volume bars"></svg>
+      <div class="tip" id="pvTip" hidden></div>
+    </div>
+    <p class="note">Red line: daily close in EUR (left axis). Grey bars: shares traded per day (right axis); darker bars are days above twice the average volume. Dotted lines mark Aalberts results releases.</p>
+    <p class="source" id="pvSource"></p>
+  </section>
+
+  <section class="slide" id="valuation" aria-labelledby="evTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="evTitle"><b>Aalberts</b><span class="pipe">|</span>EV/EBITDA<span id="evYears"></span></h2>
+    <div class="kpi-row" id="evKpi"></div>
+    <div class="chart-box" id="evBox">
+      <svg class="pv" id="ev" viewBox="0 0 760 400" role="img" aria-label="Aalberts EV/EBITDA multiple by year with the period average"></svg>
+      <div class="tip" id="evTip" hidden></div>
+    </div>
+    <p class="note" id="evNote"></p>
+    <p class="source" id="evSource"></p>
+  </section>
+
+  <h2 class="part" id="markets">Market overview</h2>
+  <nav class="segs" aria-label="Segment">
+    <span class="lbl">Segment</span>
+    <div class="seg big" id="segCtl" role="group" aria-label="Segment">
+      <button type="button" data-s="Building" aria-pressed="true">Building</button>
+      <button type="button" data-s="Industry" aria-pressed="false">Industry</button>
+      <button type="button" data-s="Semicon" aria-pressed="false">Semicon</button>
+    </div>
+  </nav>
+
+  <section class="slide" id="market" aria-labelledby="mvTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="mvTitle"><b>Market view</b><span class="pipe">|</span><span id="mvSeg">Building</span></h2>
+    <div class="takeaway" id="takeaway">Loading share prices…</div>
+    <div class="col">
+        <div class="chart-head">
+          <span class="subhead">Share price, indexed to 100 at the start of the period</span>
+          <div class="seg" id="rangeCtl" role="group" aria-label="Period">
+            <button type="button" data-r="all" aria-pressed="true" id="rangeAll">Since start</button>
+            <button type="button" data-r="ytd" aria-pressed="false">2026 YTD</button>
+            <button type="button" data-r="12m" aria-pressed="false">12 months</button>
+            <button type="button" data-r="q" aria-pressed="false" id="rangeQ">Last quarter</button>
+            <button type="button" data-r="1m" aria-pressed="false">1 month</button>
+          </div>
+        </div>
+        <div class="chart-box" id="pxBox">
+          <svg class="px" id="px" viewBox="0 0 760 420" role="img" aria-label="Indexed share price lines for Aalberts and peers"></svg>
+          <div class="tip" id="pxTip" hidden></div>
+        </div>
+        <div class="legend" id="pxLegend" aria-label="Show or hide companies"></div>
+    </div>
+    <div class="col">
+      <span class="subhead">Performance ranking</span>
+      <div class="scroll"><table class="rk" id="rank"></table></div>
+      <p class="note">Change in share price over each period, local currency, dividends not included. Sorted by the selected period.</p>
+    </div>
+    <div class="col">
+      <span class="subhead">Next releases</span>
+      <ul class="next-list" id="nextList"></ul>
+      <p class="note">Red date = announced by the company. Grey date = not announced yet, estimated from last year's date. Aalberts' next release is always listed.</p>
+    </div>
+    <span class="subhead">Reporting calendar, next 12 months</span>
+    <div class="cal-box" id="calBox">
+      <svg class="cal" id="cal" role="img" aria-label="Results release calendar per company"></svg>
+      <div class="tip" id="calTip" hidden></div>
+    </div>
+    <div class="cal-key note" id="calKey"></div>
+    <p class="source" id="pxSource"></p>
+  </section>
+
+  <h2 class="part" id="reports">Report library</h2>
+  <section class="slide" id="library" aria-labelledby="libTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="libTitle"><b>Report library</b><span class="pipe">|</span>IR presentations and market documents</h2>
+    <div class="lib-filters">
+      <label class="ctl">Type <select id="libT"><option value="">All types</option></select></label>
+      <label class="ctl">Year <select id="libY"><option value="">All years</option></select></label>
+      <label class="ctl">Search <input type="search" id="libQ" placeholder="e.g. December, annual report"></label>
+      <span class="note" id="libCount" role="status"></span>
+    </div>
+    <div class="scroll"><table class="rk lib" id="libTbl"></table></div>
+    <details class="addbox" id="libAdd" hidden>
+      <summary>Add a document</summary>
+      <form id="libForm" novalidate>
+        <div class="addgrid">
+          <label class="ctl">PDF file <input type="file" id="libFile" accept="application/pdf,.pdf" required></label>
+          <label class="ctl">Title <input type="text" id="libTitleIn" maxlength="140" placeholder="e.g. IR share price development – January 2027"></label>
+          <label class="ctl">Type <select id="libTypeIn"></select></label>
+          <label class="ctl">Month covered <input type="month" id="libPeriodIn"></label>
+          <label class="ctl">Company <select id="libCoIn"></select></label>
+        </div>
+        <div class="lib-filters"><button type="submit" class="btn primary" id="libSave">Add to the library</button><span class="msg" id="libMsg" role="status"></span></div>
+      </form>
+      <p class="note">PDF only, up to 32 MB. Export a PowerPoint as PDF first (File › Save as › PDF). Only people who can edit this dashboard can add or remove documents; everyone it is shared with can open and download them.</p>
+    </details>
+    <div class="viewer" id="pdfView" hidden>
+      <div class="viewer-bar"><b id="pdfTitle"></b><span class="note" id="pdfInfo" role="status"></span><span style="flex:1"></span><button type="button" class="btn" id="pdfDl" hidden>Download</button><button type="button" class="btn ghost" id="pdfClose">Close</button></div>
+      <div class="viewer-pages" id="pdfPages"></div>
+    </div>
+    <p class="note" id="libNote">Documents published with the dashboard are listed first; documents added here are kept with the dashboard for everyone it is shared with.</p>
+  </section>
+
+  <h2 class="part" id="data">Data</h2>
+  <section class="slide" id="update" aria-labelledby="upTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="upTitle"><b>Update the data</b><span class="pipe">|</span>Nasdaq extracts and EV/EBITDA workbook</h2>
+    <p class="note" id="upIntro">Drop the new files here: the dashboard uses the latest upload of each kind, and every file stays listed below with its original, so you keep a record of what was used each month.</p>
+    <div class="up-grid">
+      <div class="up-card" data-kind="peers">
+        <h3>Peer share prices</h3>
+        <p class="note">Nasdaq Charting extracts (.xlsx), one or several files: a Date column, then one column per company named like "Aalberts (AALB-AMS)". Use the same period for all files (e.g. 1Y).</p>
+        <label class="btn primary up-btn" hidden>Upload Nasdaq extracts…<input type="file" accept=".xlsx" multiple hidden></label>
+        <label class="ctl up-src" hidden>Source of the file <input type="text" class="src-in" value="Nasdaq" maxlength="80"></label>
+        <span class="msg" role="status"></span>
+        <ul class="rel-list"></ul>
+      </div>
+      <div class="up-card" data-kind="aalb">
+        <h3>Aalberts price &amp; volume</h3>
+        <p class="note">Nasdaq export (.xlsx) with Date, Price and Volume columns. Dutch month names (mrt, mei, okt) are read correctly.</p>
+        <label class="btn primary up-btn" hidden>Upload price &amp; volume…<input type="file" accept=".xlsx" hidden></label>
+        <label class="ctl up-src" hidden>Source of the file <input type="text" class="src-in" value="Nasdaq" maxlength="80"></label>
+        <span class="msg" role="status"></span>
+        <ul class="rel-list"></ul>
+      </div>
+      <div class="up-card" data-kind="ev">
+        <h3>EV/EBITDA workbook</h3>
+        <p class="note">The EV/EBITDA workbook (.xlsx): a row of years, and rows labelled EV, EBITDA and EV/EBITDA in column A (sheet "Sheet2"). Years from 2016 are shown.</p>
+        <label class="btn primary up-btn" hidden>Upload EV/EBITDA workbook…<input type="file" accept=".xlsx" hidden></label>
+        <label class="ctl up-src" hidden>Source of the file <input type="text" class="src-in" value="Nasdaq" maxlength="80"></label>
+        <span class="msg" role="status"></span>
+        <ul class="rel-list"></ul>
+      </div>
+    </div>
+    <p class="note" id="upNote">Only people who can edit this dashboard can upload. After an upload, reopen the dashboard to see the charts with the new data.</p>
+    <span class="subhead">Deposited files</span>
+    <div class="lib-filters">
+      <label class="ctl">Data <select id="ufK"><option value="">All data</option><option value="peers">Peer share prices</option><option value="aalb">Aalberts price &amp; volume</option><option value="ev">EV/EBITDA workbook</option></select></label>
+      <label class="ctl">Search <input type="search" id="ufQ" placeholder="e.g. 1Y, Book3, 2026"></label>
+      <span class="note" id="ufCount" role="status"></span>
+    </div>
+    <div class="scroll"><table class="rk lib" id="ufTbl"></table></div>
+    <p class="note">Every file deposited here is kept with the dashboard, with its original, until someone who can edit removes it. "Download copy" saves the original Excel file exactly as it was deposited.</p>
+  </section>
+
+</div>
+
+<script src="mv-data.js"></script>
+<script src="mv-calendar.js"></script>
+<script src="mv-aalberts.js"></script>
+<script src="mv-ev.js"></script>
+<script src="mv-library.js"></script>
+<script>
+/* Uploaded data (Update the data section) replaces the built-in files: latest upload of each kind wins. */
+window.MV_SRC = {};
+window.MV_READY = (async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const wait = (ms) => new Promise(r => setTimeout(() => r(null), ms));
+    const db = await Promise.race([claude.use("db"), wait(4000)]);
+    if (!db) return;
+    const snap = await Promise.race([db.collection("uploads").get(), wait(4000)]);
+    if (!snap) return;
+    const latest = {};
+    snap.docs.forEach(d => { const v = d.data(); if (!/^(peers|aalb|ev)$/.test(v.kind) || !/^[A-Za-z0-9_-]{8,64}$/.test(v.data || "")) return; if (!latest[v.kind] || String(v.added) > String(latest[v.kind].added)) latest[v.kind] = { ...v, id: d.id }; });
+    await Promise.all(Object.values(latest).map(async u => {
+      const r = await Promise.race([fetch("/_blob/" + u.data), wait(5000)]); if (!r || !r.ok) return;
+      const j = await r.json();
+      if (u.kind === "peers" && Array.isArray(j.dates) && j.dates.length > 1 && j.series && typeof j.series === "object") {
+        const base = window.MV, series = {};
+        for (const id in j.series) if (base.companies[id] && Array.isArray(j.series[id]) && j.series[id].length === j.dates.length) series[id] = j.series[id].map(v => v == null || !isFinite(v) ? null : +v);
+        if (Object.keys(series).length) { window.MV = { ...base, updated: j.dates[j.dates.length - 1], dates: j.dates.map(String), series }; window.MV_SRC.peers = u; }
+      } else if (u.kind === "aalb" && Array.isArray(j.rows) && j.rows.length > 1) {
+        window.MV_AALB = { ccy: "EUR", rows: j.rows.filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(x[0]) && isFinite(x[1]) && isFinite(x[2])).map(x => [x[0], +x[1], +x[2]]) }; window.MV_SRC.aalb = u;
+      } else if (u.kind === "ev" && Array.isArray(j.rows) && j.rows.length > 1) {
+        window.MV_EV = { ...(window.MV_EV || {}), source: "Aalberts EV and EBITDA per financial year, from the uploaded EV/EBITDA workbook; EV/EBITDA = EV ÷ EBITDA.", rows: j.rows.filter(x => x && isFinite(x.m)).map(x => ({ label: String(x.label), ev: +x.ev, ebitda: +x.ebitda, m: +x.m })) }; window.MV_SRC.ev = u;
+      }
+    }));
+  } catch (e) { /* built-in data stays */ }
+})();
+</script>
+<script>
+(async () => {
+await window.MV_READY;
+const D = window.MV;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const parseD = s => new Date(s + "T00:00:00Z");
+const iso = d => d.toISOString().slice(0, 10);
+const fmtDate = s => { const d = parseD(s); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const pct = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+const store = { get(k, d) { try { const v = localStorage.getItem("mvs." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem("mvs." + k, JSON.stringify(v)); } catch {} } };
+
+const SEGS = ["Building", "Industry", "Semicon"];
+const PAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#7b4fc9", "#00a3b4", "#a0522d", "#d6409f", "#5a6b7d", "#8fb339"];
+const CO = D.companies, dates = D.dates, n0 = dates.length, last = dates[n0 - 1];
+const colorOf = (seg, id) => CO[id].self ? "#ce0e2d" : CO[id].index ? "#6f6f6f" : PAL[D.segments[seg].filter(c => !CO[c].self && !CO[c].index).indexOf(id) % PAL.length];
+
+// period: base = last trading day on or before the anchor, end = last date (or quarter end)
+function lastQuarter() {
+  const d = parseD(last), q = Math.floor(d.getUTCMonth() / 3);
+  const y = q === 0 ? d.getUTCFullYear() - 1 : d.getUTCFullYear(), pq = q === 0 ? 3 : q - 1;
+  return { anchor: iso(new Date(Date.UTC(y, pq * 3, 0))), end: iso(new Date(Date.UTC(y, pq * 3 + 3, 0))), label: `Q${pq + 1} ${y}` };
+}
+const LQ = lastQuarter();
+const minus = (months) => { const d = parseD(last); d.setUTCMonth(d.getUTCMonth() - months); return iso(d); };
+const RANGES = {
+  all: { anchor: dates[0], end: last, label: "since " + MON[parseD(dates[0]).getUTCMonth()] + " " + parseD(dates[0]).getUTCFullYear() },
+  ytd: { anchor: (parseD(last).getUTCFullYear() - 1) + "-12-31", end: last, label: "2026 YTD" },
+  "12m": { anchor: minus(12), end: last, label: "over 12 months" },
+  q: { anchor: LQ.anchor, end: LQ.end, label: "in " + LQ.label },
+  "1m": { anchor: minus(1), end: last, label: "over 1 month" },
+};
+$("rangeAll").textContent = "Since " + MON[parseD(dates[0]).getUTCMonth()] + " " + parseD(dates[0]).getUTCFullYear();
+$("rangeQ").textContent = "Last quarter (" + LQ.label + ")";
+function window_(key) {
+  const r = RANGES[key];
+  let b = 0; for (let i = 0; i < n0; i++) if (dates[i] <= r.anchor) b = i;
+  let e = n0 - 1; for (let i = n0 - 1; i >= 0; i--) if (dates[i] <= r.end) { e = i; break; }
+  return { b, e };
+}
+// value carried forward over another exchange's holiday
+const valAt = (id, i) => { const s = D.series[id]; for (let k = i; k >= 0; k--) if (s[k] != null) return s[k]; return null; };
+const perf = (id, key) => { const { b, e } = window_(key), v0 = valAt(id, b), v1 = valAt(id, e); return v0 && v1 != null ? (v1 / v0 - 1) * 100 : null; };
+
+let seg = SEGS.includes(location.hash.slice(1).replace(/^\w/, c => c.toUpperCase())) ? location.hash.slice(1).replace(/^\w/, c => c.toUpperCase()) : store.get("seg", "Building");
+let range = RANGES[store.get("range", "all")] ? store.get("range", "all") : "all";
+const hiddenBy = store.get("hidden", {});
+const hidden = () => new Set(hiddenBy[seg] || []);
+
+function draw() {
+  document.querySelectorAll("#segCtl button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === seg)));
+  document.querySelectorAll("#rangeCtl button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === range)));
+  $("mvSeg").textContent = seg + " peers";
+  const ids = D.segments[seg].filter(id => D.series[id]);
+  const hid = hidden(), vis = ids.filter(id => !hid.has(id));
+  const { b, e } = window_(range);
+  const idx = {};
+  for (const id of ids) { const base = valAt(id, b); idx[id] = []; for (let i = b; i <= e; i++) { const v = valAt(id, i); idx[id].push(v == null || !base ? null : v / base * 100); } }
+
+  // chart
+  const bw = $("pxBox").clientWidth || 760, small = bw < 560;
+  const W = Math.round(Math.min(Math.max(bw, 340), 1340)), H = small ? 400 : Math.round(Math.min(480, Math.max(380, W * 0.36))), m = { l: 34, r: small ? 96 : 140, t: 12, b: 26 }, n = e - b + 1;
+  $("px").setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const all = vis.flatMap(id => idx[id].filter(v => v != null));
+  let lo = Math.min(100, ...all), hi = Math.max(100, ...all);
+  const step = (hi - lo) > 240 ? 50 : (hi - lo) > 120 ? 25 : (hi - lo) > 50 ? 10 : 5;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => m.l + (n <= 1 ? 0 : i / (n - 1) * (W - m.l - m.r));
+  const y = v => m.t + (hi - v) / (hi - lo || 1) * (H - m.t - m.b);
+  let g = "";
+  for (let v = lo; v <= hi; v += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 100 ? "#bdbdbd" : "#eeeeee"}"${v === 100 ? ' stroke-dasharray="4 3"' : ""}/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#8c8c8c">${v}</text>`;
+  let lastM = "";
+  const every = n > 150 ? (small ? 3 : 2) : (small && n > 60 ? 2 : 1), weekly = n <= 30;
+  for (let i = 0; i < n; i++) {
+    const d = dates[b + i], mk = d.slice(0, 7), mi = +d.slice(5, 7) - 1;
+    if (weekly ? (i % (small ? 10 : 5) === 0) : (mk !== lastM && mi % every === 0)) {
+      const lbl = weekly ? `${+d.slice(8, 10)} ${MON[mi]}` : MON[mi] + (mi === 0 || i === 0 ? " " + d.slice(2, 4) : "");
+      if (!(weekly ? false : i === 0 && n > 40 && d.slice(8, 10) > "20")) g += `<line x1="${x(i)}" x2="${x(i)}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="#bdbdbd"/><text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#8c8c8c">${lbl}</text>`;
+    }
+    lastM = mk;
+  }
+  const order = [...vis].sort((a, c) => (CO[a].self ? 2 : CO[a].index ? 1 : 0) - (CO[c].self ? 2 : CO[c].index ? 1 : 0));
+  let lines = ""; const labels = [];
+  for (const id of order) {
+    let d = "", pen = false;
+    idx[id].forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); pen = true; });
+    const c = CO[id];
+    lines += `<path d="${d}" fill="none" stroke="${colorOf(seg, id)}" stroke-width="${c.self ? 3 : c.index ? 1.75 : 1.6}"${c.index ? ' stroke-dasharray="6 4"' : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+    const lv = [...idx[id]].reverse().find(t => t != null);
+    if (lv != null) labels.push({ id, y: y(lv), v: lv });
+  }
+  labels.sort((a, c) => a.y - c.y);
+  for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 12) labels[i].y = labels[i - 1].y + 12;
+  const over = labels.length ? labels[labels.length - 1].y - (H - m.b + 6) : 0;
+  if (over > 0) labels.forEach(l => l.y -= over);
+  const short = s => s.replace(/ (AG|Holding|Group|International|Technologies|Inds|Corp|Worldwide|Industries)$/, "").replace("Amsterdam Main Index", "AEX").slice(0, small ? 12 : 16);
+  const lab = labels.map(l => `<text x="${W - m.r + 6}" y="${l.y + 4}" font-size="10.5" fill="${CO[l.id].self ? "#ce0e2d" : "#505050"}" font-weight="${CO[l.id].self ? 700 : 500}">${esc(short(CO[l.id].name))} ${Math.round(l.v)}</text>`).join("");
+  const svg = $("px"), box = $("pxBox");
+  svg.innerHTML = g + lines + lab + `<line id="pxCross" y1="${m.t}" y2="${H - m.b}" stroke="#505050" visibility="hidden"/><g id="pxDots"></g><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" id="pxHit"/>`;
+  const tip = $("pxTip"), hit = $("pxHit"), cross = $("pxCross"), dots = $("pxDots");
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round((sx - m.l) / (W - m.l - m.r) * (n - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    const rows = vis.map(id => ({ id, v: idx[id][i] })).filter(o => o.v != null).sort((a, c) => c.v - a.v);
+    dots.innerHTML = rows.map(o => `<circle cx="${x(i)}" cy="${y(o.v)}" r="4" fill="${colorOf(seg, o.id)}" stroke="#fff" stroke-width="2"/>`).join("");
+    tip.innerHTML = `<h4>${fmtDate(dates[b + i])}</h4><table>${rows.map(o => `<tr><td><span class="sw" style="background:${colorOf(seg, o.id)}"></span></td><td>${esc(CO[o.id].name)}</td><td>${o.v.toFixed(1)}</td></tr>`).join("")}</table>`;
+    tip.hidden = false;
+    const bx = box.getBoundingClientRect(), px = ev.clientX - bx.left;
+    let left = px + 14; if (left + tip.offsetWidth > bx.width) left = Math.max(0, px - tip.offsetWidth - 14);
+    tip.style.left = left + "px"; tip.style.top = "8px";
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); dots.innerHTML = ""; });
+
+  $("pxLegend").innerHTML = ids.map(id => `<button type="button" data-id="${esc(id)}" aria-pressed="${!hid.has(id)}"><span class="sw${CO[id].index ? " dash" : ""}" style="${CO[id].index ? "" : "background:" + colorOf(seg, id)}"></span>${esc(CO[id].name)}</button>`).join("");
+
+  // ranking
+  const keys = [["1m", "1M"], ["q", LQ.label], ["ytd", "YTD"], ["12m", "12M"], ["all", MON[parseD(dates[0]).getUTCMonth()] + " " + String(parseD(dates[0]).getUTCFullYear()).slice(2) + "–"]];
+  const P = Object.fromEntries(ids.map(id => [id, Object.fromEntries(keys.map(([k]) => [k, perf(id, k)]))]));
+  const sorted = [...ids].sort((a, c) => (P[c][range] ?? -1e9) - (P[a][range] ?? -1e9));
+  let rank = 0;
+  $("rank").innerHTML = `<thead><tr><th></th><th class="l">Company</th>${keys.map(([k, l]) => `<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>` +
+    sorted.map(id => { const c = CO[id]; const rk = c.index ? "" : ++rank;
+      return `<tr class="${c.self ? "self" : c.index ? "ix" : ""}"><td class="r">${rk}</td><td class="l">${esc(c.name)}<span class="cx">${esc(c.code)}${c.ccy && !c.index ? " · " + esc(c.ccy) : ""}</span></td>${keys.map(([k]) => `<td class="${cls(P[id][k])}${k === range ? " sel" : ""}">${pct(P[id][k])}</td>`).join("")}</tr>`; }).join("") + "</tbody>";
+
+  // takeaway
+  const peers = ids.filter(id => !CO[id].index);
+  const ranked = [...peers].sort((a, c) => (P[c][range] ?? -1e9) - (P[a][range] ?? -1e9));
+  const self = peers.find(id => CO[id].self), ix = ids.find(id => CO[id].index);
+  const avg = peers.filter(id => !CO[id].self).map(id => P[id][range]).filter(v => v != null);
+  const med = avg.length ? [...avg].sort((a, c) => a - c)[Math.floor(avg.length / 2)] : null;
+  $("takeaway").innerHTML = self ? `<b>Aalberts ${pct(P[self][range])}</b> ${esc(RANGES[range].label)}: rank <b>${ranked.indexOf(self) + 1} of ${ranked.length}</b> in ${esc(seg)}` +
+    (med != null ? `, peer median ${pct(med)}` : "") + (ix ? `, AEX ${pct(P[ix][range])}` : "") : "";
+
+  drawNext(ids); drawCal(ids);
+  $("pxSource").innerHTML = `<b>Source:</b> Nasdaq extracts, daily close in local currency, not dividend-adjusted; data ${fmtDate(dates[0])} to ${fmtDate(last)}. Rebased to 100 on the last close before each period. AEX = Amsterdam main index, shown dashed as benchmark.`;
+}
+
+/* ---------- Next releases + reporting calendar ---------- */
+const CAL = (window.MV_CAL && window.MV_CAL.events) || [];
+const today = (() => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); })();
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+function drawNext(ids) {
+  const fut = CAL.filter(e => ids.includes(e.co) && parseD(e.date) >= today).sort((a, c) => a.date.localeCompare(c.date));
+  let up = fut.slice(0, 8);
+  const aNext = fut.find(e => CO[e.co].self);
+  if (aNext && !up.includes(aNext)) up = [...up.slice(0, 7), aNext];
+  $("nextList").innerHTML = up.length ? up.map(e => {
+    const d = parseD(e.date), days = Math.round((d - today) / 864e5), est = e.status !== "confirmed";
+    return `<li class="${est ? "est" : ""}${CO[e.co].self ? " self" : ""}" title="${esc(e.note || "")}"><span class="d">${d.getUTCDate()} ${MON[d.getUTCMonth()]}${d.getUTCFullYear() !== today.getUTCFullYear() ? " " + String(d.getUTCFullYear()).slice(2) : ""}</span><span class="w"><b>${esc(CO[e.co].name)}</b><span>${esc(e.event)}</span></span><span class="c">${days === 0 ? "today" : days === 1 ? "tomorrow" : "in " + days + " days"}${est ? " · est." : ""}</span></li>`;
+  }).join("") : `<li><span></span><span class="w">No upcoming dates.</span><span></span></li>`;
+}
+const evType = ev => /FY|annual|year-end|full year/i.test(ev) ? "fy" : /H1|half/i.test(ev) ? "h1" : "q";
+function mark(type, cx, cy, r, st) {
+  if (type === "fy") return `<path d="M${cx} ${cy - r * 1.35}L${cx + r * 1.35} ${cy}L${cx} ${cy + r * 1.35}L${cx - r * 1.35} ${cy}Z" ${st}/>`;
+  if (type === "h1") return `<rect x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" rx="1.5" ${st}/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" ${st}/>`;
+}
+function drawCal(ids) {
+  const rows = ids.filter(id => !CO[id].index);
+  const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1), end = Date.UTC(today.getUTCFullYear() + 1, today.getUTCMonth() + 1, 1);
+  const W = 1000, lw = 150, rh = 28, top = 24, H = top + rows.length * rh + 6;
+  const x = t => lw + (t - start) / (end - start) * (W - lw - 10);
+  let g = "";
+  for (let k = 0; k <= 12; k++) {
+    const t = Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + k, 1), m = new Date(t).getUTCMonth();
+    g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 4}" y2="${H}" stroke="#eeeeee"/>`;
+    if (k < 12) g += `<text x="${x(t) + 4}" y="${top - 8}" font-size="10.5" fill="#8c8c8c">${MON[m]}${m === 0 || k === 0 ? " " + String(new Date(t).getUTCFullYear()).slice(2) : ""}</text>`;
+  }
+  g += `<line x1="${x(today.getTime())}" x2="${x(today.getTime())}" y1="${top - 4}" y2="${H}" stroke="#ce0e2d" stroke-dasharray="3 3"/>`;
+  rows.forEach((id, i) => {
+    const cy = top + i * rh + rh / 2, self = CO[id].self;
+    if (i % 2 === 0) g += `<rect x="0" y="${top + i * rh}" width="${W}" height="${rh}" fill="#fafafa"/>`;
+    g += `<text x="6" y="${cy + 4}" font-size="11" fill="${self ? "#ce0e2d" : "#191919"}" font-weight="${self ? 700 : 500}">${esc(CO[id].name.slice(0, 24))}</text>`;
+    CAL.filter(e => e.co === id).forEach(e => {
+      const t = parseD(e.date).getTime(); if (t < start || t >= end) return;
+      const est = e.status !== "confirmed";
+      const st = est ? `fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"` : `fill="${self ? "#ce0e2d" : "#505050"}"`;
+      g += `<g class="ev" data-i="${CAL.indexOf(e)}" style="cursor:pointer">${mark(evType(e.event), x(t), cy, 5.5, st)}<circle cx="${x(t)}" cy="${cy}" r="11" fill="transparent"/></g>`;
+    });
+  });
+  const svg = $("cal"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+  $("calKey").innerHTML = [["fy", "Full-year results"], ["h1", "Half-year results"], ["q", "Quarter / trading update"]].map(([t, l]) => `<span><svg width="14" height="14" viewBox="0 0 14 14">${mark(t, 7, 7, 4.5, 'fill="#505050"')}</svg>${l}</span>`).join("") +
+    `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Estimated, not announced yet</span>`;
+  const tip = $("calTip"), box = $("calBox");
+  svg.querySelectorAll(".ev").forEach(n => {
+    const show = ev => {
+      const e = CAL[+n.dataset.i], u = safeUrl(e.src);
+      tip.innerHTML = `<h4>${esc(CO[e.co].name)}: ${esc(e.event)}</h4><div>${fmtDate(e.date)} · ${e.status === "confirmed" ? "announced" : "estimated"}</div>${e.note ? `<div style="margin-top:4px">${esc(e.note)}</div>` : ""}${u ? `<div style="margin-top:4px;color:#8c8c8c">Source: ${esc(new URL(u).hostname)}</div>` : ""}`;
+      tip.hidden = false;
+      const bx = box.getBoundingClientRect(), r = n.getBoundingClientRect();
+      let left = r.left - bx.left + box.scrollLeft + 16; if (left + tip.offsetWidth > box.scrollWidth) left -= tip.offsetWidth + 32;
+      tip.style.left = Math.max(0, left) + "px"; tip.style.top = (r.top - bx.top + 14) + "px";
+    };
+    n.addEventListener("pointerenter", show); n.addEventListener("pointerdown", show);
+    n.addEventListener("pointerleave", () => { tip.hidden = true; });
+  });
+}
+
+/* ---------- Aalberts price and volume ---------- */
+/* ---------- Aalberts EV/EBITDA ---------- */
+const EVD = window.MV_EV || null;
+const xf = v => v.toFixed(2) + "x";
+function drawEV() {
+  const R = EVD && EVD.rows ? EVD.rows.filter(r => r.m != null) : [];
+  if (R.length < 2) { $("valuation").hidden = true; return; }
+  const n = R.length, M = R.map(r => r.m), avg = M.reduce((a, b) => a + b, 0) / n;
+  const hiI = M.indexOf(Math.max(...M)), loI = M.indexOf(Math.min(...M)), cur = M[n - 1], prem = (cur / avg - 1) * 100;
+  $("evYears").textContent = ", " + R[0].label + "–" + R[n - 1].label;
+  $("evKpi").innerHTML = [
+    ["Current multiple", xf(cur), R[n - 1].label + (R[n - 1].note ? " · " + R[n - 1].note : "")],
+    [R[0].label + "–" + R[n - 1].label + " average", xf(avg), `current ${prem >= 0 ? "premium" : "discount"} ${pct(prem)}`],
+    ["Highest", xf(M[hiI]), R[hiI].label],
+    ["Lowest", xf(M[loI]), R[loI].label],
+  ].map(([l, v, c]) => `<div class="kpi"><span class="lbl">${esc(l)}</span><span class="val">${v}</span><span class="cmp">${esc(c)}</span></div>`).join("");
+  const bw = $("evBox").clientWidth || 760, small = bw < 560;
+  const W = Math.round(Math.min(Math.max(bw, 340), 1340)), H = small ? 320 : Math.round(Math.min(400, Math.max(320, W * 0.3))), m = { l: 46, r: small ? 64 : 80, t: 18, b: 28 };
+  const svg = $("ev"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const lo = Math.floor(Math.min(...M) - 1), hi = Math.ceil(Math.max(...M) + 0.5);
+  const x = i => m.l + 18 + i / (n - 1) * (W - m.l - m.r - 36), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  let g = "";
+  for (let v = lo; v <= hi; v += (hi - lo) > 12 ? 2 : 1) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e4e4e4" stroke-dasharray="3 3"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#8c8c8c">${v.toFixed(1)}x</text>`;
+  R.forEach((r, i) => { if (!small || i % 2 === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#8c8c8c">${esc(r.label)}</text>`; });
+  // smooth line that never overshoots the yearly values (monotone cubic)
+  const P = R.map((r, i) => [x(i), y(r.m)]), d = [], t = [];
+  for (let i = 0; i < n - 1; i++) d.push((P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]));
+  for (let i = 0; i < n; i++) t.push(i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+  for (let i = 0; i < n - 1; i++) {   // Fritsch-Carlson limiter: no bump beyond the yearly points
+    if (d[i] === 0) { t[i] = t[i + 1] = 0; continue; }
+    const a = t[i] / d[i], b = t[i + 1] / d[i], q = a * a + b * b;
+    if (a < 0) t[i] = 0; if (b < 0) t[i + 1] = 0;
+    if (q > 9) { const k = 3 / Math.sqrt(q); t[i] = k * a * d[i]; t[i + 1] = k * b * d[i]; }
+  }
+  let path = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < n - 1; i++) { const h = (P[i + 1][0] - P[i][0]) / 3; path += `C${P[i][0] + h} ${P[i][1] + t[i] * h} ${P[i + 1][0] - h} ${P[i + 1][1] - t[i + 1] * h} ${P[i + 1][0]} ${P[i + 1][1]}`; }
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(avg)}" y2="${y(avg)}" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="7 5"/><text x="${m.l + 6}" y="${y(avg) - 7}" font-size="11" font-weight="600" fill="#505050" stroke="#fff" stroke-width="3" paint-order="stroke">average ${xf(avg)}</text>`;
+  g += `<path d="${path}" fill="none" stroke="#ce0e2d" stroke-width="3" stroke-linecap="round"/>`;
+  g += R.map((r, i) => `<circle cx="${x(i)}" cy="${y(r.m)}" r="${i === n - 1 ? 5 : 3.5}" fill="#ce0e2d" stroke="#fff" stroke-width="1.5"/>`).join("");
+  const lx = x(n - 1), ly = y(cur), bwd = 58, by = Math.max(m.t, ly - 46);
+  g += `<line x1="${lx}" x2="${lx}" y1="${by + 24}" y2="${ly - 6}" stroke="#8c8c8c"/><rect x="${Math.min(lx - bwd / 2, W - bwd - 2)}" y="${by}" width="${bwd}" height="24" rx="3" fill="#fff" stroke="#8c8c8c"/><text x="${Math.min(lx, W - bwd / 2 - 2)}" y="${by + 16.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#191919">${cur.toFixed(2)}x</text>`;
+  g += R.map((r, i) => `<rect class="evh" data-i="${i}" x="${x(i) - (W - m.l - m.r) / (2 * (n - 1))}" y="${m.t}" width="${(W - m.l - m.r) / (n - 1)}" height="${H - m.t - m.b}" fill="transparent"/>`).join("");
+  svg.innerHTML = g;
+  const tip = $("evTip"), box = $("evBox");
+  const fmtM = v => v == null ? "–" : Math.round(v).toLocaleString("en-US");
+  svg.querySelectorAll(".evh").forEach(h => {
+    const show = ev => {
+      const r = R[+h.dataset.i];
+      tip.innerHTML = `<h4>${esc(r.label)}${r.note ? " · " + esc(r.note) : ""}</h4><table><tr><td>EV/EBITDA</td><td></td><td>${xf(r.m)}</td></tr>${r.ev != null ? `<tr><td>EV</td><td></td><td>${fmtM(r.ev)} ${esc(EVD.unit || "")}</td></tr>` : ""}${r.ebitda != null ? `<tr><td>EBITDA</td><td></td><td>${fmtM(r.ebitda)} ${esc(EVD.unit || "")}</td></tr>` : ""}<tr><td>vs average</td><td></td><td>${pct((r.m / avg - 1) * 100)}</td></tr></table>`;
+      tip.hidden = false;
+      const bx = box.getBoundingClientRect(), px = ev.clientX - bx.left;
+      let left = px + 14; if (left + tip.offsetWidth > bx.width) left = Math.max(0, px - tip.offsetWidth - 14);
+      tip.style.left = left + "px"; tip.style.top = "8px";
+    };
+    h.addEventListener("pointerenter", show); h.addEventListener("pointermove", show); h.addEventListener("pointerdown", show);
+    h.addEventListener("pointerleave", () => { tip.hidden = true; });
+  });
+  $("evNote").textContent = "Red line: EV/EBITDA per year. Dashed line: average over the period. Hover a year to see EV and EBITDA.";
+  $("evSource").innerHTML = `<b>Source:</b> ${esc(EVD.source || "")}`;
+}
+
+const AR = (window.MV_AALB && window.MV_AALB.rows) || [];
+const AALB_EV = [["2026-02-26", "FY 2025"], ["2026-05-01", "Q1 2026"], ["2026-07-23", "H1 2026"], ["2026-10-22", "Q3 2026"]];
+const fmtN = v => v.toLocaleString("en-US");
+const eur = v => "€" + v.toFixed(2);
+function drawPV() {
+  if (!AR.length) { $("aalberts").hidden = true; return; }
+  const n = AR.length, P = AR.map(r => r[1]), V = AR.map(r => r[2]);
+  const avg = V.reduce((a, b) => a + b, 0) / n;
+  const hiI = P.indexOf(Math.max(...P)), loI = P.indexOf(Math.min(...P));
+  const ch = (P[n - 1] / P[0] - 1) * 100;
+  const top3 = V.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 3);
+  $("pvKpi").innerHTML = [
+    ["Last close", eur(P[n - 1]), fmtDate(AR[n - 1][0])],
+    ["12-month change", `<span class="${cls(ch)}" style="color:inherit">${pct(ch)}</span>`, "from " + eur(P[0]) + " on " + fmtDate(AR[0][0])],
+    ["12-month high", eur(P[hiI]), fmtDate(AR[hiI][0])],
+    ["12-month low", eur(P[loI]), fmtDate(AR[loI][0])],
+    ["Average daily volume", fmtN(Math.round(avg / 1000)) + "k", "shares per day"],
+    ...(() => { const e = CAL.filter(x => CO[x.co] && CO[x.co].self && parseD(x.date) >= today).sort((a, c) => a.date.localeCompare(c.date))[0]; return e ? [["Next release", fmtDate(e.date).replace(/ \d{4}$/, ""), e.event + (e.status === "confirmed" ? "" : " (est.)")]] : []; })(),
+    ["Highest volume", fmtN(Math.round(top3[0][0] / 1000)) + "k", top3.map(([v, i]) => fmtDate(AR[i][0]).replace(/ \d{4}$/, "")).join(" · ")],
+  ].map(([l, v, c]) => `<div class="kpi"><span class="lbl">${l}</span><span class="val">${v}</span><span class="cmp">${esc(c)}</span></div>`).join("");
+
+  const bw = $("pvBox").clientWidth || 760, small = bw < 560;
+  const W = Math.round(Math.min(Math.max(bw, 340), 1340)), H = small ? 360 : Math.round(Math.min(440, Math.max(340, W * 0.34))), m = { l: 70, r: small ? 76 : 84, t: 18, b: 26 };
+  const svg = $("pv"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  // price axis: the line sits in the upper part; volume axis: bars stay in the lower part
+  const pMin = Math.min(...P), pMax = Math.max(...P);
+  const lo = Math.floor((pMin - (pMax - pMin) * 0.65) / 5) * 5, hi = Math.ceil((pMax + (pMax - pMin) * 0.05) / 5) * 5;
+  const ticks = Math.round((hi - lo) / 5), vMax = Math.max(...V);
+  // volume axis on its own round steps (200 000 by default), as in the deck version of this chart
+  const vStep = [5e4, 1e5, 2e5, 5e5, 1e6, 2e6].find(st => Math.ceil(vMax * 1.15 / st) <= 8) || 5e6, vHi = Math.ceil(vMax * 1.15 / vStep) * vStep;
+  const fmtSh = v => Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+  const x = i => m.l + (i + 0.5) / n * (W - m.l - m.r);
+  const yP = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const yV = v => H - m.b - v / vHi * (H - m.t - m.b);
+  let g = "";
+  for (let k = 0; k <= ticks; k++) {
+    const v = lo + k * 5, yy = yP(v);
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="#eeeeee"/><text x="${m.l - 6}" y="${yy + 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#ce0e2d">€${v}</text>`;
+  }
+  for (let vv = 0; vv <= vHi + 1; vv += vStep) g += `<line x1="${W - m.r}" x2="${W - m.r + 4}" y1="${yV(vv)}" y2="${yV(vv)}" stroke="#bdbdbd"/><text x="${W - m.r + 7}" y="${yV(vv) + 4}" font-size="10.5" fill="#6f6f6f">${fmtSh(vv)}</text>`;
+  g += `<text x="${m.l - 6}" y="${m.t - 6}" text-anchor="end" font-size="10" font-weight="700" fill="#ce0e2d">Price (line)</text><text x="${W - m.r + 6}" y="${m.t - 6}" font-size="10" font-weight="700" fill="#8c8c8c">Volume, shares (bars)</text>`;
+  let lastM = "";
+  AR.forEach((r, i) => { const mk = r[0].slice(0, 7), mi = +r[0].slice(5, 7) - 1; if (mk !== lastM && i > 2 && (!small || mi % 2 === 0)) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#8c8c8c">${MON[mi]}${mi === 0 ? " " + r[0].slice(2, 4) : ""}</text>`; lastM = mk; });
+  const bwid = Math.max(1, (W - m.l - m.r) / n - 0.8);
+  g += V.map((v, i) => `<rect x="${(x(i) - bwid / 2).toFixed(1)}" y="${yV(v).toFixed(1)}" width="${bwid.toFixed(2)}" height="${(H - m.b - yV(v)).toFixed(1)}" fill="${v > 2 * avg ? "#8f8f8f" : "#c4c4c4"}"/>`).join("");
+  AALB_EV.forEach(([d, l]) => { const i = AR.findIndex(r => r[0] >= d); if (i < 0) return; g += `<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H - m.b}" stroke="#ce0e2d" stroke-dasharray="2 3" opacity=".45"/><text x="${x(i) + 3}" y="${m.t + 9}" font-size="9.5" fill="#ce0e2d">${l}</text>`; });
+  g += `<path d="${P.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + yP(v).toFixed(1)).join("")}" fill="none" stroke="#ce0e2d" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g += `<line id="pvCross" y1="${m.t}" y2="${H - m.b}" stroke="#505050" visibility="hidden"/><circle id="pvDot" r="4" fill="#ce0e2d" stroke="#fff" stroke-width="2" visibility="hidden"/><rect id="pvHit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  svg.innerHTML = g;
+  const tip = $("pvTip"), box = $("pvBox"), cross = $("pvCross"), dot = $("pvDot"), hit = $("pvHit");
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.floor((sx - m.l) / (W - m.l - m.r) * n)));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", yP(P[i])); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = `<h4>${fmtDate(AR[i][0])}</h4><table><tr><td>Close</td><td></td><td>${eur(P[i])}</td></tr><tr><td>Volume</td><td></td><td>${fmtN(V[i])}</td></tr><tr><td>vs average</td><td></td><td>${(V[i] / avg).toFixed(1)}×</td></tr></table>`;
+    tip.hidden = false;
+    const bx = box.getBoundingClientRect(), px = ev.clientX - bx.left;
+    let left = px + 14; if (left + tip.offsetWidth > bx.width) left = Math.max(0, px - tip.offsetWidth - 14);
+    tip.style.left = left + "px"; tip.style.top = "8px";
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+  $("pvSource").innerHTML = `<b>Source:</b> Nasdaq extract, Aalberts (AALB-AMS, Euronext Amsterdam), daily close in EUR and shares traded, ${fmtDate(AR[0][0])} to ${fmtDate(AR[n - 1][0])}.`;
+}
+
+$("asOf").textContent = "Share prices as of " + fmtDate(last);
+$("segCtl").addEventListener("click", ev => { const t = ev.target.closest("button"); if (!t) return; seg = t.dataset.s; store.set("seg", seg); history.replaceState(null, "", "#" + seg.toLowerCase()); draw(); });
+$("rangeCtl").addEventListener("click", ev => { const t = ev.target.closest("button"); if (!t) return; range = t.dataset.r; store.set("range", range); draw(); });
+$("pxLegend").addEventListener("click", ev => { const t = ev.target.closest("button"); if (!t) return; const h = hidden(); h.has(t.dataset.id) ? h.delete(t.dataset.id) : h.add(t.dataset.id); hiddenBy[seg] = [...h]; store.set("hidden", hiddenBy); draw(); });
+addEventListener("hashchange", () => { const s = location.hash.slice(1).replace(/^\w/, c => c.toUpperCase()); if (SEGS.includes(s)) { seg = s; draw(); } });
+
+/* ---------- Report library ---------- */
+const LIB = (window.MV_LIB && window.MV_LIB.docs) || [];
+const LTYPES = ["IR share price development", "Results release", "Annual report", "Investor presentation", "Analyst / broker note", "Other"];
+let upDocs = [], dbNS = null, assetsNS = null, dlNS = null, armed = null;
+const pLabel = p => /^\d{4}-\d{2}$/.test(p || "") ? MON[+p.slice(5, 7) - 1] + " " + p.slice(0, 4) : "–";
+const coName = id => (CO[id] && CO[id].name) || "";
+const libAll = () => LIB.map(d => ({ ...d, src: "built", url: d.file })).concat(upDocs)
+  .sort((a, b) => (b.period || "").localeCompare(a.period || "") || (b.added || "").localeCompare(a.added || ""));
+function libFilters() {
+  const all = libAll(), keepT = $("libT").value, keepY = $("libY").value;
+  $("libT").innerHTML = `<option value="">All types</option>` + [...new Set(LTYPES.concat(all.map(d => d.type)))].filter(t => all.some(d => d.type === t)).map(t => `<option>${esc(t)}</option>`).join("");
+  $("libY").innerHTML = `<option value="">All years</option>` + [...new Set(all.map(d => (d.period || d.added || "").slice(0, 4)).filter(Boolean))].sort().reverse().map(y => `<option>${esc(y)}</option>`).join("");
+  $("libT").value = keepT; $("libY").value = keepY;
+}
+function drawLib() {
+  const t = $("libT").value, y = $("libY").value, q = $("libQ").value.trim().toLowerCase(), all = libAll();
+  const docs = all.filter(d => (!t || d.type === t) && (!y || (d.period || d.added || "").startsWith(y)) && (!q || [d.title, d.type, coName(d.co), pLabel(d.period), d.note].join(" ").toLowerCase().includes(q)));
+  $("libCount").textContent = `${docs.length} of ${all.length} document${all.length === 1 ? "" : "s"}`;
+  $("libTbl").innerHTML = `<thead><tr><th class="l">Month</th><th class="l">Document</th><th class="l">Type</th><th class="l">Added</th><th></th></tr></thead><tbody>` +
+    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${d.type === LTYPES[0] ? " ir" : ""}">${esc(d.type)}</span></td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
+      `<button type="button" class="btn ghost" data-open="${esc(d.id)}">Open</button>` +
+      (dlNS ? `<button type="button" class="btn" data-dl="${esc(d.id)}">Download</button>` : "") +
+      (d.src === "db" && assetsNS ? `<button type="button" class="btn ghost" data-rm="${esc(d.id)}">${armed === d.id ? "Confirm remove" : "Remove"}</button>` : "") +
+      `</div></td></tr>`).join("") : `<tr><td class="l" colspan="5"><div class="empty">No document matches these filters.</div></td></tr>`) + "</tbody>";
+}
+async function libDownload(d, btn) {
+  btn.disabled = true; const old = btn.textContent; btn.textContent = "Preparing…";
+  try {
+    const r = await fetch(d.url); if (!r.ok) throw new Error("fetch");
+    const blob = await r.blob();
+    const name = (d.title || "document").replace(/[\\/:*?"<>|]+/g, "-").slice(0, 120) + ".pdf";
+    await dlNS.save({ filename: name, data: blob }); btn.textContent = "Saved";
+  } catch (e) { btn.textContent = e && e.code === "declined" ? old : "Not available"; }
+  setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2200);
+}
+
+/* in-page PDF viewer (the viewer's frame does not open new tabs) */
+let PDFJS = null, viewing = null;
+const loadScript = src => new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+const loadPdf = () => PDFJS || (PDFJS = (async () => {
+  const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  await loadScript(base + "pdf.worker.min.js"); await loadScript(base + "pdf.min.js");
+  const lib = window["pdfjs-dist/build/pdf"] || window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js"; return lib;
+})().catch(e => { PDFJS = null; throw e; }));
+async function openDoc(d) {
+  const box = $("pdfView"), pages = $("pdfPages"); viewing = d;
+  box.hidden = false; $("pdfTitle").textContent = d.title; $("pdfInfo").textContent = "Loading…"; pages.innerHTML = ""; $("pdfDl").hidden = !dlNS;
+  box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  try {
+    const [lib, buf] = await Promise.all([loadPdf(), fetch(d.url).then(r => { if (!r.ok) throw new Error("file"); return r.arrayBuffer(); })]);
+    const pdf = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    if (viewing !== d) return;
+    $("pdfInfo").textContent = pdf.numPages + " page" + (pdf.numPages === 1 ? "" : "s");
+    const w = Math.min(1100, pages.clientWidth - 28) || 900;
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const pg = await pdf.getPage(i), v1 = pg.getViewport({ scale: 1 }), scale = Math.min(3, (w / v1.width) * (window.devicePixelRatio || 1));
+      const vp = pg.getViewport({ scale }), c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; c.setAttribute("aria-label", `Page ${i}`);
+      pages.appendChild(c); await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      if (viewing !== d) return;
+    }
+  } catch (e) { $("pdfInfo").textContent = dlNS ? "This document cannot be shown here: use Download to open it on your computer." : "This document cannot be shown here."; }
+}
+$("pdfClose").addEventListener("click", () => { viewing = null; $("pdfView").hidden = true; $("pdfPages").innerHTML = ""; });
+$("pdfDl").addEventListener("click", ev => { if (viewing) libDownload(viewing, ev.currentTarget); });
+$("libTbl").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const all = libAll();
+  if (b.dataset.open) { const d = all.find(x => x.id === b.dataset.open); if (d) openDoc(d); return; }
+  if (b.dataset.dl) { const d = all.find(x => x.id === b.dataset.dl); if (d) libDownload(d, b); return; }
+  if (b.dataset.rm) {
+    if (armed !== b.dataset.rm) { armed = b.dataset.rm; drawLib(); return; }
+    const d = upDocs.find(x => x.id === b.dataset.rm); armed = null; if (!d) return;
+    b.disabled = true;
+    try { await dbNS.collection("library").doc(d.id).delete(); if (d.asset) await assetsNS.delete(d.asset).catch(() => {}); }
+    catch (e) { $("libCount").textContent = "Could not remove the document."; }
+  }
+});
+["libT", "libY"].forEach(id => $(id).addEventListener("change", drawLib));
+$("libQ").addEventListener("input", drawLib);
+$("libTypeIn").innerHTML = LTYPES.map(t => `<option>${esc(t)}</option>`).join("");
+$("libCoIn").innerHTML = `<option value="">–</option>` + Object.keys(CO).filter(id => !CO[id].index).sort((a, b) => (CO[b].self ? 1 : 0) - (CO[a].self ? 1 : 0) || CO[a].name.localeCompare(CO[b].name)).map(id => `<option value="${esc(id)}">${esc(CO[id].name)}</option>`).join("");
+{ const n = new Date(); $("libPeriodIn").value = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0"); }
+$("libFile").addEventListener("change", () => { const f = $("libFile").files[0]; if (f && !$("libTitleIn").value) $("libTitleIn").value = f.name.replace(/\.pdf$/i, "").replace(/[_]+/g, " "); });
+$("libForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = $("libFile").files[0], msg = $("libMsg"), say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
+  if (!f) return say("Choose a PDF file first.", true);
+  if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") return say("Only PDF files can be added. Export the document as PDF first.", true);
+  if (f.size > 32 * 1024 * 1024) return say("This file is over 32 MB.", true);
+  $("libSave").disabled = true; say("Uploading…");
+  try {
+    const up = await assetsNS.upload(f, { type: "application/pdf" });
+    const n = new Date(), id = "d" + n.getTime().toString(36) + Math.random().toString(36).slice(2, 6);
+    await dbNS.collection("library").doc(id).set({ title: $("libTitleIn").value.trim() || f.name, type: $("libTypeIn").value, period: $("libPeriodIn").value || "", co: $("libCoIn").value || "", asset: up.id, size: up.sizeBytes,
+      added: n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0") });
+    say("Added to the library."); $("libForm").reset(); $("libPeriodIn").value = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0");
+  } catch (e) {
+    say(e && e.code === "too_large" ? "This file is too large (32 MB maximum)." : e && e.code === "unsupported_type" ? "Only PDF files can be added." : e && e.code === "quota_or_state" ? "The library's storage is full." : "The upload did not go through. Try again.", true);
+  }
+  $("libSave").disabled = false;
+});
+libFilters(); drawLib();
+(async () => {
+  if (!window.claude || !window.claude.use) return;
+  claude.use("downloads").then(d => { dlNS = d; drawLib(); }).catch(() => {});
+  claude.use("assets").then(a => { assetsNS = a; $("libAdd").hidden = !(a && dbNS); drawLib(); }).catch(() => {});
+  try {
+    dbNS = await claude.use("db"); if (!dbNS) return;
+    $("libAdd").hidden = !assetsNS;
+    const timer = setTimeout(() => { $("libNote").textContent = "Documents added here could not be loaded right now; the published documents are listed."; }, 10000);
+    dbNS.collection("library").onSnapshot(snap => {
+      clearTimeout(timer);
+      upDocs = snap.docs.map(x => { const v = x.data(); const aid = /^[A-Za-z0-9_-]{8,64}$/.test(v.asset || "") ? v.asset : ""; return aid ? { id: x.id, src: "db", title: String(v.title || "Document"), type: String(v.type || "Other"), period: String(v.period || ""), co: CO[v.co] ? v.co : "", added: String(v.added || ""), asset: aid, url: "/_blob/" + aid } : null; }).filter(Boolean);
+      libFilters(); drawLib();
+    }, () => { clearTimeout(timer); });
+  } catch (e) { /* library still lists the published documents */ }
+})();
+
+draw(); drawPV(); drawEV();
+let lastW = 0; const ro = new ResizeObserver(() => { const w = $("pxBox").clientWidth; if (Math.abs(w - lastW) > 4) { lastW = w; draw(); drawPV(); drawEV(); } }); ro.observe($("pxBox"));
+
+/* ---------- Update the data ---------- */
+{
+const KINDS = ["peers", "aalb", "ev"];
+let ups = [], udb = null, uas = null, armedU = null;
+const card = k => document.querySelector(`.up-card[data-kind="${k}"]`);
+const say = (k, t, err) => { const m = card(k).querySelector(".msg"); m.textContent = t; m.classList.toggle("err", !!err); };
+const isoLocal = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const okId = v => /^[A-Za-z0-9_-]{8,64}$/.test(v || "");
+let XL = null;
+const loadXL = () => XL || (XL = new Promise((res, rej) => { if (window.XLSX) return res(window.XLSX); const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = () => res(window.XLSX); sc.onerror = () => { XL = null; rej(new Error("xlsx")); }; document.head.appendChild(sc); }));
+const NLM = { jan: 1, feb: 2, mrt: 3, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dec: 12 };
+function toISO(v) {
+  if (typeof v === "number" && v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 86400000)).toISOString().slice(0, 10);
+  if (v instanceof Date) return isoLocal(v);
+  const t = String(v || "").trim().toLowerCase();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = t.match(/^(\d{1,2})[-\s./]([a-z]{3})[a-z]*\.?[-\s./](\d{2,4})$/); if (m && NLM[m[2]]) { const y = m[3].length === 2 ? "20" + m[3] : m[3]; return `${y}-${String(NLM[m[2]]).padStart(2, "0")}-${m[1].padStart(2, "0")}`; }
+  m = t.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/); if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return null;
+}
+const num = v => typeof v === "number" ? v : (typeof v === "string" && v.trim() && isFinite(+v.replace(/\s/g, "").replace(",", "."))) ? +v.replace(/\s/g, "").replace(",", ".") : null;
+const cidOf = code => code === "AEX-AMS" ? "aex" : code.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const sheetRows = (X, wb, name) => X.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: true, defval: null });
+
+function parsePeers(X, books) {
+  const cols = {}, unknown = [];
+  books.forEach(({ wb, name }) => {
+    const rows = sheetRows(X, wb, wb.SheetNames[0]).filter(r => r && r[0] != null);
+    if (rows.length < 3) throw new Error(`${name}: no data found.`);
+    const head = rows[0];
+    const dts = rows.slice(1).map(r => toISO(r[0]));
+    if (dts.some(d => !d)) throw new Error(`${name}: some dates in the first column cannot be read.`);
+    head.forEach((h, j) => {
+      if (!j) return; const m = String(h || "").match(/\(([^)]+)\)\s*$/); if (!m) return;
+      const id = cidOf(m[1].trim());
+      if (!CO[id]) { unknown.push(String(h)); return; }
+      const vals = rows.slice(1).map(r => num(r[j]));
+      if (!cols[id] || vals.length > cols[id].dates.length) cols[id] = { dates: dts, vals };
+    });
+  });
+  const ids = Object.keys(cols);
+  if (!ids.length) throw new Error("No company of the dashboard was found in the column names, e.g. \"Aalberts (AALB-AMS)\".");
+  const dates = [...new Set(ids.flatMap(id => cols[id].dates))].sort();
+  const series = {};
+  ids.forEach(id => {
+    const map = new Map(cols[id].dates.map((d, i) => [d, cols[id].vals[i]]));
+    let v = dates.map(d => map.has(d) && map.get(d) != null ? map.get(d) : null);
+    const b = v.find(x => x != null && x > 0); if (!b) return;
+    series[id] = v.map(x => x == null ? null : Math.round(x / b * 100000) / 1000);
+  });
+  const missing = Object.keys(CO).filter(id => !series[id]).map(id => CO[id].name);
+  return { data: { dates, series }, from: dates[0], to: dates[dates.length - 1],
+    summary: `${Object.keys(series).length} companies, ${fmtDate(dates[0])} to ${fmtDate(dates[dates.length - 1])}` + (missing.length ? `. Not in these files: ${missing.join(", ")}` : "") + (unknown.length ? `. Ignored: ${unknown.slice(0, 4).join(", ")}${unknown.length > 4 ? "…" : ""}` : "") };
+}
+function parseAalb(X, { wb, name }) {
+  const rows = sheetRows(X, wb, wb.SheetNames[0]);
+  const hi = rows.findIndex(r => r && r.some(c => /date/i.test(String(c))) && r.some(c => /vol/i.test(String(c))));
+  const h = hi >= 0 ? rows[hi].map(c => String(c || "").toLowerCase()) : ["date", "price", "volume"];
+  const cd = Math.max(0, h.findIndex(c => /date/.test(c))), cp = h.findIndex(c => /price|close|koers|slot/.test(c)) >= 0 ? h.findIndex(c => /price|close|koers|slot/.test(c)) : 1, cv = h.findIndex(c => /vol/.test(c)) >= 0 ? h.findIndex(c => /vol/.test(c)) : 2;
+  const out = new Map(); let bad = 0;
+  rows.slice(hi + 1).forEach(r => { if (!r || r[cd] == null) return; const d = toISO(r[cd]), p = num(r[cp]), v = num(r[cv]); if (!d || p == null || v == null) { bad++; return; } out.set(d, [d, p, Math.round(v)]); });
+  const res = [...out.values()].sort((a, b) => a[0] < b[0] ? -1 : 1);
+  if (res.length < 2) throw new Error(`${name}: no Date / Price / Volume rows found.`);
+  return { data: { rows: res }, from: res[0][0], to: res[res.length - 1][0], summary: `${res.length} trading days, ${fmtDate(res[0][0])} to ${fmtDate(res[res.length - 1][0])}, last close €${res[res.length - 1][1].toFixed(2)}` + (bad ? `. ${bad} unreadable rows skipped` : "") };
+}
+function parseEv(X, { wb, name }) {
+  const order = wb.SheetNames.includes("Sheet2") ? ["Sheet2", ...wb.SheetNames.filter(n => n !== "Sheet2")] : wb.SheetNames;
+  for (const sn of order) {
+    const rows = sheetRows(X, wb, sn);
+    const lab = t => rows.findIndex(r => r && String(r[0] || "").trim().toUpperCase().replace(/\s/g, "") === t);
+    const rEv = lab("EV"), rEb = lab("EBITDA"), rM = lab("EV/EBITDA");
+    if (rEv < 0 || rEb < 0) continue;
+    const rY = rows.findIndex(r => r && r.filter(c => typeof c === "number" && c >= 1990 && c <= 2100 && Number.isInteger(c)).length >= 5);
+    if (rY < 0) continue;
+    const out = [];
+    rows[rY].forEach((y, j) => {
+      if (!(typeof y === "number" && y >= 2016 && y <= 2100)) return;
+      const ev = num(rows[rEv][j]), eb = num(rows[rEb][j]); let m = rM >= 0 ? num(rows[rM][j]) : null;
+      if (ev == null || eb == null || eb === 0) return; if (m == null) m = ev / eb;
+      out.push({ label: String(y), ev: Math.round(ev * 100) / 100, ebitda: Math.round(eb * 100) / 100, m: Math.round(m * 100) / 100 });
+    });
+    if (out.length < 2) continue;
+    const avg = out.reduce((a, r) => a + r.m, 0) / out.length;
+    return { data: { rows: out }, from: out[0].label, to: out[out.length - 1].label, summary: `FY${out[0].label}–FY${out[out.length - 1].label}, latest ${out[out.length - 1].m.toFixed(2)}x, average ${avg.toFixed(2)}x` };
+  }
+  throw new Error(`${name}: rows labelled EV and EBITDA with a row of years were not found.`);
+}
+function b64(buf) { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+
+async function upload(kind, files) {
+  if (!udb || !uas) return say(kind, "Uploading needs edit access to this dashboard.", true);
+  const btn = card(kind).querySelector(".up-btn"); btn.classList.add("busy");
+  try {
+    say(kind, "Reading…");
+    const X = await loadXL();
+    const books = [];
+    for (const f of files) { if (!/\.xlsx$/i.test(f.name)) throw new Error(`${f.name}: please upload the .xlsx file.`); const buf = await f.arrayBuffer(); books.push({ name: f.name, buf, wb: X.read(buf, { type: "array", cellDates: false }) }); }
+    const r = kind === "peers" ? parsePeers(X, books) : kind === "aalb" ? parseAalb(X, books[0]) : parseEv(X, books[0]);
+    say(kind, "Saving…");
+    const data = await uas.upload(new Blob([JSON.stringify(r.data)], { type: "application/json" }), { type: "application/json" });
+    const raws = [];
+    for (const b of books) { const a = await uas.upload(new Blob([b64(b.buf)], { type: "text/plain" }), { type: "text/plain" }); raws.push({ name: b.name.slice(0, 160), raw: a.id }); }
+    const n = new Date(), id = "u" + n.getTime().toString(36) + Math.random().toString(36).slice(2, 6);
+    await udb.collection("uploads").doc(id).set({ kind, added: n.toISOString(), files: raws, data: data.id, from: String(r.from), to: String(r.to), summary: r.summary.slice(0, 600), source: (card(kind).querySelector(".src-in").value.trim() || "Nasdaq").slice(0, 80) });
+    say(kind, "Saved: " + r.summary + ". Reopen the dashboard to see the charts with it.");
+  } catch (e) {
+    say(kind, e && e.code === "too_large" ? "This file is too large." : e && e.code === "quota_or_state" ? "The dashboard's storage is full." : e && e.message === "xlsx" ? "The Excel reader could not load. Check the connection and try again." : (e && e.message && !e.code ? e.message : "The upload did not go through. Try again."), true);
+  }
+  btn.classList.remove("busy");
+}
+const locD = t => { const d = new Date(t); return isNaN(d) ? "–" : fmtDate(isoLocal(d)); }, locT = t => { const d = new Date(t); return isNaN(d) ? "" : String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const KLAB = { peers: "Peer share prices", aalb: "Aalberts price & volume", ev: "EV/EBITDA workbook" };
+function drawUps() {
+  KINDS.forEach(k => {
+    const list = ups.filter(u => u.kind === k).sort((a, b) => a.added < b.added ? 1 : -1);
+    const inUse = window.MV_SRC[k] && window.MV_SRC[k].id, cur = list.find(u => u.id === inUse), top = list[0];
+    card(k).querySelector(".rel-list").innerHTML = top
+      ? `<li><b>${cur ? "In use: deposit of " + esc(locD(cur.added)) : "Built-in data in use"}${top !== cur ? '<span class="inuse">reopen to use the ' + esc(locD(top.added)) + ' deposit</span>' : ""}</b><span class="cx">${esc((cur || top).summary)}</span><span class="cx">${list.length} deposit${list.length === 1 ? "" : "s"} kept, listed under Deposited files</span></li>`
+      : `<li><span class="cx">No deposit yet: the dashboard uses the data published with it${k === "peers" ? " (" + esc(fmtDate(D.dates[D.dates.length - 1])) + ")" : ""}.</span></li>`;
+  });
+  const fk = $("ufK").value, q = $("ufQ").value.trim().toLowerCase();
+  const rows = ups.flatMap(u => u.files.map((f, j) => ({ u, f, j }))).filter(({ u, f }) => (!fk || u.kind === fk) && (!q || [f.name, KLAB[u.kind], u.summary, u.source, u.added].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => a.u.added < b.u.added ? 1 : a.u.added > b.u.added ? -1 : a.j - b.j);
+  const total = ups.reduce((a, u) => a + u.files.length, 0);
+  $("ufCount").textContent = `${rows.length} of ${total} file${total === 1 ? "" : "s"}`;
+  $("ufTbl").innerHTML = `<thead><tr><th class="l">Deposited</th><th class="l">Document</th><th class="l">Data</th><th class="l">Period covered</th><th class="l">Source</th><th></th></tr></thead><tbody>` +
+    (rows.length ? rows.map(({ u, f, j }) => { const used = window.MV_SRC[u.kind] && window.MV_SRC[u.kind].id === u.id;
+      return `<tr><td class="l">${esc(locD(u.added))}<span class="cx">${esc(locT(u.added))}</span></td><td class="l"><b>${esc(f.name)}</b>${used ? '<span class="inuse">in use</span>' : ""}</td><td class="l"><span class="tag">${esc(KLAB[u.kind])}</span></td><td class="l">${esc(u.period)}<span class="cx">${esc(u.summary)}</span></td><td class="l">${esc(u.source)}</td><td><div class="acts"><button type="button" class="btn" data-get="${esc(u.id)}" data-j="${j}">Download copy</button>` +
+        (uas && j === 0 ? `<button type="button" class="btn ghost" data-del="${esc(u.id)}" title="Removes this deposit${u.files.length > 1 ? " and its " + u.files.length + " files" : ""}">${armedU === u.id ? "Confirm remove" : "Remove"}</button>` : "") + `</div></td></tr>`; }).join("")
+      : `<tr><td class="l" colspan="6"><div class="empty">${total ? "No file matches these filters." : "No file deposited yet. Files you upload above are listed here with their date, period and source."}</div></td></tr>`) + "</tbody>";
+}
+$("ufK").addEventListener("change", drawUps); $("ufQ").addEventListener("input", drawUps);
+document.querySelector(".up-grid").addEventListener("change", ev => { const inp = ev.target.closest("input[type=file]"); if (!inp || !inp.files.length) return; const k = inp.closest(".up-card").dataset.kind; upload(k, [...inp.files]); inp.value = ""; });
+$("update").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.get) {
+    const u = ups.find(x => x.id === b.dataset.get), f = u && u.files[+b.dataset.j]; if (!f) return;
+    const dl = await claude.use("downloads").catch(() => null); if (!dl) { b.textContent = "Not available here"; return; }
+    try { const t = await (await fetch("/_blob/" + f.raw)).text(); const bin = atob(t.trim()); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      await dl.save({ filename: f.name.replace(/^.*[\\/]/, ""), data: arr }); } catch (e) { if (!(e && e.code === "declined")) b.textContent = "Not available"; }
+    return;
+  }
+  if (b.dataset.del) {
+    if (armedU !== b.dataset.del) { armedU = b.dataset.del; drawUps(); return; }
+    const u = ups.find(x => x.id === b.dataset.del); armedU = null; if (!u) return; b.disabled = true;
+    try { await udb.collection("uploads").doc(u.id).delete(); for (const a of [u.data, ...u.files.map(f => f.raw)]) await uas.delete(a).catch(() => {}); } catch (e) { say(u.kind, "Could not remove this upload.", true); }
+  }
+});
+drawUps();
+(async () => {
+  if (!window.claude || !window.claude.use) return;
+  claude.use("assets").then(a => { uas = a; document.querySelectorAll(".up-btn, .up-src").forEach(x => x.hidden = !(a && udb)); drawUps(); }).catch(() => {});
+  try {
+    udb = await claude.use("db"); if (!udb) return;
+    document.querySelectorAll(".up-btn, .up-src").forEach(x => x.hidden = !uas);
+    udb.collection("uploads").onSnapshot(snap => {
+      ups = snap.docs.map(x => { const v = x.data(); if (!KINDS.includes(v.kind) || !okId(v.data)) return null;
+        const fr = String(v.from || ""), to = String(v.to || ""), dl = t => /^\d{4}-\d{2}-\d{2}$/.test(t) ? fmtDate(t) : t;
+        return { id: x.id, kind: v.kind, added: String(v.added || ""), data: v.data, summary: String(v.summary || ""), source: String(v.source || "Nasdaq"), period: fr && to ? (v.kind === "ev" ? `FY${fr}–FY${to}` : `${dl(fr)} – ${dl(to)}`) : "–", files: (Array.isArray(v.files) ? v.files : []).filter(f => f && okId(f.raw)).map(f => ({ name: String(f.name || "file.xlsx"), raw: f.raw })) }; }).filter(Boolean);
+      drawUps();
+    }, () => {});
+  } catch (e) { /* uploads unavailable here */ }
+})();
+// say which data each chart uses
+{ const src = window.MV_SRC, bits = [];
+  if (src.peers) bits.push("peer prices from the upload of " + fmtDate(src.peers.added.slice(0, 10)));
+  if (src.aalb) bits.push("Aalberts price & volume from the upload of " + fmtDate(src.aalb.added.slice(0, 10)));
+  if (src.ev) bits.push("EV/EBITDA from the upload of " + fmtDate(src.ev.added.slice(0, 10)));
+  if (bits.length) $("upIntro").textContent = "In use: " + bits.join("; ") + ". The latest upload of each kind is used; every file stays listed below with its original."; }
+}
+})();
+</script>
+</body>
+</html>
