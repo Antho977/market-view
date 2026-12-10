@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Q3 results peer comparison</title>
+<meta name="claude:search" content="Dashboard comparing the 2026 third-quarter results of Aalberts with its listed peers in Building, Industry and Semicon: revenue, reported and organic growth, margin and change, orders, guidance, rankings, and key messages per company in three boxes (performance, M&A, strategy and innovation). Official company sources only. Aalberts red corporate slide style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --page: #f6f6f6; --red: #ce0e2d; --salmon: #e49587; --rose: #efc3b6; --blush: #f4e4dc; --tint: #fcf1f1;
+  --ink: #505050; --ink-strong: #191919; --muted: #8c8c8c; --line: #e4e4e4; --axis: #bdbdbd; --good: #2e8540;
+  --font: "Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13px/1.45 var(--font); overflow-x: clip; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 18px; }
+@media (min-width: 720px) { .wrap { padding-inline: 28px; } }
+h1, h2 { margin: 0; text-wrap: balance; font-weight: 400; color: var(--red); }
+td, .num { font-variant-numeric: tabular-nums; }
+
+.stitle { display: flex; align-items: baseline; flex-wrap: wrap; border-left: 1px solid var(--red); padding: 2px 56px 2px 12px; font-size: 22px; line-height: 1.2; }
+.stitle b { font-weight: 700; } .stitle .pipe { font-weight: 700; margin: 0 8px; }
+.subhead { font-weight: 700; color: var(--red); font-size: 14px; }
+.slide { position: relative; background: var(--bg); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.06); padding: 22px 18px 14px; display: grid; gap: 14px; }
+@media (min-width: 720px) { .slide { padding: 26px 30px 16px; } }
+.logo-slide { position: absolute; top: 18px; right: 22px; height: 40px; width: auto; }
+
+header.cover { background: var(--red); color: #fff; border-radius: 4px; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; }
+@media (min-width: 720px) { header.cover { padding: 26px 36px; } }
+header.cover > div { display: grid; gap: 6px; }
+header.cover .kicker { font-size: 13px; opacity: .9; }
+header.cover h1 { color: #fff; font-size: 28px; font-weight: 700; }
+header.cover p { margin: 0; max-width: 70ch; opacity: .92; }
+.cover-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.logo-cover { height: 64px; width: auto; display: block; }
+@media (max-width: 719px) { .cover-side { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; } .logo-cover { height: 44px; } }
+.badge { display: inline-flex; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 3px; background: #fff; color: var(--red); }
+
+nav.segs { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 16px; background: var(--bg); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.06); z-index: 5; }
+@media (min-width: 720px) { nav.segs { position: sticky; top: 0; } }
+nav.segs .lbl { font-size: 12px; font-weight: 700; color: var(--ink-strong); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--red); border-radius: 3px; overflow: hidden; }
+.seg button { font: inherit; font-size: 12px; font-weight: 500; border: 0; background: var(--bg); color: var(--red); padding: 6px 11px; cursor: pointer; min-height: 32px; }
+.seg button + button { border-left: 1px solid var(--red); }
+.seg button[aria-pressed="true"] { background: var(--red); color: #fff; font-weight: 700; }
+.seg.big button { font-size: 14px; padding: 9px 20px; min-height: 44px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.takeaway { min-height: 42px; position: relative; color: #fff; font-size: 14px; font-weight: 500; text-align: center; padding: 10px 34px; isolation: isolate; text-wrap: balance; margin-inline: 6px; }
+.takeaway::before { content: ""; position: absolute; inset: 0; background: var(--red); transform: skewX(-18deg); border-radius: 14px 4px 14px 4px; z-index: -1; }
+.takeaway b { font-weight: 700; }
+.source, .note { font-size: 10.5px; color: var(--ink); margin: 0; }
+.note { font-size: 11.5px; }
+
+
+nav.segs a { font-size: 12px; font-weight: 600; color: var(--ink-strong); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav.segs a:hover { color: var(--red); border-bottom-color: var(--red); }
+nav.segs .spacer { flex: 1; }
+.scroll { overflow-x: auto; }
+table.mi { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12px; }
+table.mi th, table.mi td { padding: 7px 8px; white-space: nowrap; }
+table.mi thead th { font-weight: 700; color: var(--red); text-align: right; vertical-align: bottom; border-bottom: 1px solid var(--red); background: var(--bg); }
+table.mi thead th .u { display: block; font-weight: 400; color: var(--ink); font-size: 10.5px; }
+table.mi th.l, table.mi td.l { text-align: left; }
+table.mi td { text-align: right; color: var(--ink-strong); border-bottom: 1px solid var(--line); background: var(--bg); }
+table.mi td .cx { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+table.mi tr.self td { background: var(--tint); font-weight: 700; }
+table.mi tr.click { cursor: pointer; }
+table.mi tr.click:hover td { background: var(--blush); }
+table.mi tr.pick td { box-shadow: inset 0 1px 0 var(--red), inset 0 -1px 0 var(--red); }
+table.mi tr.notq td.l .cx { color: var(--salmon); font-weight: 600; }
+table.mi td.w2 { white-space: normal; min-width: 120px; max-width: 170px; text-align: left; font-size: 11px; }
+table.mi td.w { white-space: normal; min-width: 230px; max-width: 320px; text-align: left; font-size: 11px; color: var(--ink); font-weight: 400; }
+.up { color: var(--good); font-weight: 600; } .down { color: var(--red); font-weight: 600; } .muted { color: var(--muted); }
+.dv { color: var(--muted); cursor: help; }
+.gb { display: inline-block; font-size: 10px; font-weight: 700; color: #fff; border-radius: 3px; padding: 1px 6px; background: #505050; margin-right: 6px; text-transform: capitalize; }
+.gb.raised { background: #00875a; } .gb.lowered { background: var(--red); } .gb.none { background: #bdbdbd; } .gb.new { background: #6f6f6f; }
+.charts { display: grid; gap: 22px; }
+@media (min-width: 1000px) { .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+svg.bars { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font); }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.kpi { background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; }
+.kpi .lbl { font-size: 11px; font-weight: 700; color: var(--red); }
+.kpi .val { font-size: 22px; font-weight: 700; color: var(--red); line-height: 1.2; }
+.kpi .cmp { font-size: 11px; color: var(--ink); }
+.kpi.na .val { color: var(--axis); }
+.seg.co { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+.seg.co button { flex: 0 0 auto; white-space: nowrap; }
+.seg.co button.self { font-weight: 700; }
+.rep-line { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.rep-line b { font-size: 17px; color: var(--ink-strong); }
+.rep-line span { font-size: 12px; color: var(--ink); }
+.head { font-size: 13.5px; font-weight: 700; color: var(--ink-strong); border-left: 3px solid var(--red); padding: 2px 0 2px 10px; }
+.guide { font-size: 12px; color: var(--ink); background: #fafafa; border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; }
+.qual { display: grid; gap: 12px; }
+@media (min-width: 900px) { .qual { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.qcard { border: 1px solid var(--blush); border-top: 3px solid var(--red); border-radius: 4px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; }
+.qcard h3 { margin: 0; font-size: 13px; font-weight: 700; color: var(--red); display: flex; gap: 8px; align-items: baseline; }
+.qcard h3 i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-size: 11px; flex: none; }
+.qcard ul { margin: 0; padding-left: 16px; display: grid; gap: 6px; font-size: 12px; color: var(--ink-strong); }
+.qcard ul b { color: var(--ink-strong); }
+.qcard .none { color: var(--muted); font-size: 12px; margin: 0; }
+.source a { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="cover">
+    <div>
+      <span class="kicker" id="asOf"></span>
+      <h1>2026 Q3 results peer comparison</h1>
+      <p>Aalberts and its listed peers by segment: growth, margin, orders and outlook from the latest results, with the key messages of each company.</p>
+    </div>
+    <div class="cover-side">
+      <img class="logo-cover" src="assets/aalberts-logo-white.png" alt="Aalberts">
+      <span class="badge">Official company sources only</span>
+    </div>
+  </header>
+
+  <nav class="segs" aria-label="Segment and sections">
+    <span class="lbl">Segment</span>
+    <div class="seg big" id="segCtl" role="group" aria-label="Segment"></div>
+    <span class="spacer"></span>
+    <a href="#overview">Peer comparison</a>
+    <a href="#ranking">Rankings</a>
+    <a href="#messages">Key messages</a>
+  </nav>
+
+  <section class="slide" id="overview" aria-labelledby="ovTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="ovTitle"><b>Q3 2026 results</b><span class="pipe">|</span><span id="ovSub">peer comparison</span></h2>
+    <div class="takeaway" id="takeaway"></div>
+    <div class="scroll"><table class="mi" id="peerTbl"></table></div>
+    <p class="note"><b>Notes:</b> figures in each company's reporting currency, as published. Organic growth as each company defines it (local currencies, comparable units, like-for-like, constant FX). Margins are each company's own measure, so compare the change more than the level. <span style="color:var(--salmon);font-weight:700">Salmon report name</span> = the company does not publish a Q3 quarter: its latest report is shown. ≈ = computed from reported figures. Click a row for the key messages.</p>
+  </section>
+
+  <section class="slide" id="ranking" aria-labelledby="rkTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="rkTitle"><b>Rankings</b><span class="pipe">|</span>growth and margin change</h2>
+    <div class="charts">
+      <div style="display:grid;gap:8px"><span class="subhead">Growth¹, latest report</span><svg class="bars" id="orgChart" role="img" aria-label="Organic growth by company"></svg></div>
+      <div style="display:grid;gap:8px"><span class="subhead">Margin change vs prior year, basis points</span><svg class="bars" id="mgnChart" role="img" aria-label="Margin change by company"></svg></div>
+    </div>
+    <p class="note" id="rkNote"></p>
+  </section>
+
+  <section class="slide" id="messages" aria-labelledby="kmTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="kmTitle"><b>Key messages</b><span class="pipe">|</span>by company</h2>
+    <div><div class="seg co" id="coCtl" role="group" aria-label="Company"></div></div>
+    <div class="rep-line" id="repLine"></div>
+    <div class="head" id="kmHead"></div>
+    <div class="kpi-row" id="kpis"></div>
+    <div class="guide" id="guide"></div>
+    <div class="qual" id="qual"></div>
+    <p class="source" id="kmSrc"></p>
+  </section>
+</div>
+
+<script src="q3-data.js"></script>
+<script>
+(() => {
+const D = window.Q3, C = D.companies, CO = Object.fromEntries(C.map(c => [c.id, c]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate = s => { const d = new Date(s + "T00:00:00Z"); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const pct = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+const bps = v => v == null ? "" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " bps";
+const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+const num = v => v == null ? "–" : v >= 1000 ? Math.round(v).toLocaleString("en-US") : v.toFixed(1);
+const dv = (c, f) => c.dv && c.dv.includes(f) ? ' <span class="dv" title="Computed from reported figures">≈</span>' : "";
+const bold = t => { const m = /^([^:]{2,40}):\s(.+)$/.exec(String(t)); return m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(t); };
+const store = { get(k, d) { try { const v = localStorage.getItem("q3." + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("q3." + k, JSON.stringify(v)); } catch {} } };
+const SEGS = ["All", "Building", "Industry", "Semicon"];
+let seg = store.get("seg", "All"); if (!SEGS.includes(seg)) seg = "All";
+let sel = store.get("co", "aalb-ams"); if (!CO[sel]) sel = "aalb-ams";
+const gr = c => c.org != null ? c.org : c.revChg;
+const ids = () => seg === "All" ? C.map(c => c.id) : D.segments[seg];
+const segOf = id => Object.keys(D.segments).filter(s => s !== "All" && D.segments[s].includes(id) && id !== "aalb-ams");
+$("asOf").textContent = "Data as of " + fmtDate(D.asOf) + " · latest published results";
+
+function drawSeg() { $("segCtl").innerHTML = SEGS.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === seg}">${s}</button>`).join(""); }
+$("segCtl").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; seg = b.dataset.s; store.set("seg", seg); if (!ids().includes(sel)) sel = "aalb-ams"; draw(); });
+
+function median(a) { const s = [...a].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; }
+function drawTable() {
+  const list = ids().map(id => CO[id]);
+  $("ovSub").textContent = seg === "All" ? "all peers" : seg + " peers";
+  const peers = list.filter(c => !c.self && gr(c) != null), a = CO["aalb-ams"];
+  const ranked = [a, ...peers].sort((x, y) => gr(y) - gr(x));
+  const allOrg = peers.every(c => c.org != null);
+  const up = list.filter(c => !c.self && c.guid && c.guid.s === "raised").length;
+  $("takeaway").innerHTML = `<b>Aalberts organic growth ${pct(a.org)}</b>${seg === "Semicon" ? ` (Semicon segment <b>${pct(a.segOrg.Semicon)}</b>)` : ""}: rank <b>${ranked.indexOf(a) + 1} of ${ranked.length}</b> ${seg === "All" ? "across all peers" : "in " + esc(seg)}${allOrg ? "" : " on growth¹"}, peer median ${pct(median(peers.map(gr)))} · <b>${up}</b> peer${up === 1 ? "" : "s"} raised guidance`;
+  $("peerTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Report</th><th>Revenue<span class="u">m, own currency</span></th><th>Reported<span class="u">growth</span></th><th>Organic<span class="u">growth</span></th><th>Margin<span class="u">own measure</span></th><th>Change<span class="u">y/y</span></th><th class="l">Orders</th><th class="l">Guidance</th></tr></thead><tbody>` +
+    list.map(c => `<tr class="click${c.self ? " self" : ""}${c.q ? "" : " notq"}${c.id === sel ? " pick" : ""}" data-co="${c.id}" tabindex="0">
+      <td class="l">${esc(c.name)}${seg === "All" && !c.self ? `<span class="cx">${esc(segOf(c.id).join(", "))}</span>` : ""}</td>
+      <td class="l">${esc(c.report)}<span class="cx">${fmtDate(c.date)}</span></td>
+      <td>${c.rev != null ? num(c.rev) + " " + c.ccy : "–"}</td>
+      <td class="${cls(c.revChg)}">${pct(c.revChg)}${dv(c, "revChg")}</td>
+      <td class="${cls(c.org)}">${pct(c.org)}${c.orgLbl ? `<span class="cx">${esc(c.orgLbl)}</span>` : ""}</td>
+      <td>${c.mgn != null ? c.mgn.toFixed(1) + "%" + dv(c, "mgn") : "–"}${c.mgnLbl ? `<span class="cx">${esc(c.mgnLbl)}</span>` : ""}</td>
+      <td class="${cls(c.mgnChg)}">${c.mgnChg != null ? bps(c.mgnChg) + dv(c, "mgnChg") : esc(c.mgnTxt || "")}</td>
+      <td class="w2">${esc(c.orders || "")}</td>
+      <td class="w">${c.guid ? `<span class="gb ${esc(c.guid.s)}">${c.guid.s === "none" ? "n/a" : esc(c.guid.s)}</span>${esc(c.guid.t)}` : ""}</td></tr>`).join("") + "</tbody>";
+}
+$("peerTbl").addEventListener("click", e => { const tr = e.target.closest("tr[data-co]"); if (!tr) return; pick(tr.dataset.co, true); });
+$("peerTbl").addEventListener("keydown", e => { if (e.key !== "Enter") return; const tr = e.target.closest("tr[data-co]"); if (tr) pick(tr.dataset.co, true); });
+
+function bars(svgId, rows, fmt, unit) {
+  const W = 620, lw = 150, rh = 24, top = 8, H = top + rows.length * rh + 22;
+  const vals = rows.map(r => r.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = (hi - lo) || 1;
+  const x = v => lw + 8 + (v - lo) / span * (W - lw - 70);
+  let g = `<line x1="${x(0)}" x2="${x(0)}" y1="${top - 4}" y2="${H - 18}" stroke="#bdbdbd"/>`;
+  rows.forEach((r, i) => {
+    const y = top + i * rh, self = CO[r.id].self, c = self ? (r.light ? "#e49587" : "#ce0e2d") : r.light ? "#d4d4d4" : "#8c8c8c";
+    g += `<text x="${lw}" y="${y + 15}" text-anchor="end" font-size="11.5" fill="${self ? "#ce0e2d" : "#191919"}" font-weight="${self ? 700 : 500}">${esc(r.name || CO[r.id].name)}${CO[r.id].q ? "" : " *"}</text>`;
+    const x0 = Math.min(x(0), x(r.v)), w = Math.max(1.5, Math.abs(x(r.v) - x(0)));
+    g += `<rect x="${x0}" y="${y + 4}" width="${w}" height="${rh - 9}" rx="2" fill="${c}" data-co="${r.id}" style="cursor:pointer"/>`;
+    g += `<text x="${r.v >= 0 ? x(r.v) + 5 : x(0) + 5}" y="${y + 15}" text-anchor="start" font-size="11" font-weight="${self ? 700 : 600}" fill="${self ? "#ce0e2d" : "#505050"}">${fmt(r.v)}</text>`;
+  });
+  const svg = $(svgId); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+function drawRank() {
+  const list = ids().map(id => CO[id]);
+  const og = list.filter(c => gr(c) != null).map(c => ({ id: c.id, v: gr(c), light: c.org == null }));
+  if (seg === "Semicon") og.push({ id: "aalb-ams", v: CO["aalb-ams"].segOrg.Semicon, name: "Aalberts Semicon" });
+  og.sort((a, b) => b.v - a.v);
+  const mg = list.filter(c => c.mgnChg != null).map(c => ({ id: c.id, v: c.mgnChg })).sort((a, b) => b.v - a.v);
+  bars("orgChart", og, pct); bars("mgnChart", mg, v => bps(v));
+  const noO = list.filter(c => c.org == null).map(c => c.name), noM = list.filter(c => c.mgnChg == null).map(c => c.name);
+  $("rkNote").innerHTML = `<b>Notes:</b> ¹ organic growth as published; lighter bar = reported growth, for companies that publish no organic figure (mostly US-listed companies). * latest report is not a Q3 quarter (H1, 9M or fiscal year).${seg === "Semicon" ? " Aalberts Semicon = the Semicon segment's Q3 organic growth." : ""} Not shown for lack of a published figure: growth for ${esc(list.filter(c => gr(c) == null).map(c => c.name).join(", ") || "none")}; margin change for ${esc(noM.join(", ") || "none")}. Click a bar for the key messages.`;
+}
+["orgChart", "mgnChart"].forEach(id => $(id).addEventListener("click", e => { const r = e.target.closest("rect[data-co]"); if (r) pick(r.dataset.co, true); }));
+
+function kpi(l, v, c, na) { return `<div class="kpi${na ? " na" : ""}"><span class="lbl">${l}</span><span class="val">${v}</span><span class="cmp">${c || "&nbsp;"}</span></div>`; }
+function drawMsg() {
+  $("coCtl").innerHTML = ids().map(id => `<button type="button" data-co="${id}" class="${CO[id].self ? "self" : ""}" aria-pressed="${id === sel}">${esc(CO[id].name)}</button>`).join("");
+  const c = CO[sel];
+  $("repLine").innerHTML = `<b>${esc(c.name)} · ${esc(c.report)}</b><span>Published ${fmtDate(c.date)} · ${esc(c.ccy)} m unless stated${c.q ? "" : " · no Q3 quarter published: latest report"}</span>`;
+  $("kmHead").textContent = c.head || "";
+  $("kpis").innerHTML = kpi("Revenue", c.rev != null ? num(c.rev) : "–", c.revChg != null ? pct(c.revChg) + " reported" : "", c.rev == null) +
+    kpi("Organic growth", pct(c.org), esc(c.orgLbl || ""), c.org == null) +
+    kpi(esc(c.mgnLbl || "Margin"), c.mgn != null ? c.mgn.toFixed(1) + "%" : "–", c.mgnChg != null ? bps(c.mgnChg) + " year on year" : esc(c.mgnTxt || (c.mgn == null ? "not disclosed in this report" : "")), c.mgn == null) +
+    (c.orders ? kpi("Orders", `<span style="font-size:${c.orders.split(/[,;(]/)[0].length > 14 ? 15 : 22}px">${esc(c.orders.split(/[,;(]/)[0])}</span>`, esc(c.orders.slice(c.orders.split(/[,;(]/)[0].length).replace(/^[,;\s]+/, ""))) : "");
+  $("guide").innerHTML = c.guid ? `<span class="gb ${esc(c.guid.s)}">${c.guid.s === "none" ? "No guidance" : "Guidance " + esc(c.guid.s)}</span>${esc(c.guid.t)}` : "";
+  const card = (n, t, items, none) => `<div class="qcard"><h3><i>${n}</i>${t}</h3>${items && items.length ? `<ul>${items.map(i => `<li>${bold(i)}</li>`).join("")}</ul>` : `<p class="none">${none}</p>`}</div>`;
+  $("qual").innerHTML = card(1, "Overall performance and walk through the results", c.perf, "–") + card(2, "M&amp;A moves", c.ma, "No acquisition, disposal or offer mentioned in the release.") + card(3, "Strategy, operations and innovation", c.ops, "Nothing specific in the release.");
+  $("kmSrc").innerHTML = "Source: " + c.src.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ");
+}
+$("coCtl").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pick(b.dataset.co); });
+function pick(id, scroll) { sel = id; store.set("co", sel); drawTable(); drawMsg(); if (scroll) $("messages").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+function draw() { drawSeg(); drawTable(); drawRank(); drawMsg(); }
+draw();
+})();
+</script>
+</body>
+</html>
