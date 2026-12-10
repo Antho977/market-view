@@ -114,7 +114,8 @@ svg text { font-family: var(--font); }
 .btn.main { background: var(--red); color: #fff; }
 table.mi tr.r-seg td { background: #f2f2f2; font-weight: 700; }
 table.mi tr.r-seg td:first-child { box-shadow: inset 3px 0 0 var(--red); }
-table.mi tr.r-sub td { background: var(--bg); color: var(--red); font-weight: 700; font-size: 12px; border-bottom: 1px solid var(--blush); padding-top: 12px; }
+table.mi tr.r-sub td { background: #fbe9eb; font-weight: 700; border-bottom: 1px solid var(--blush); }
+table.mi tr.r-sub td:first-child { color: var(--red); white-space: normal; max-width: 175px; }
 table.mi tr.r-x td.l:first-child { font-style: italic; }
 table.mi.edit td[data-f] { cursor: text; outline: 1px dashed #c9c9c9; outline-offset: -3px; }
 table.mi.edit td[data-f]:focus { outline: 2px solid var(--red); background: #fff; }
@@ -294,7 +295,7 @@ function drawTable() {
   if (seg === "Building") {
     body += segRow("Building");
     const placed = new Set();
-    SUB.subs.forEach(g => { body += `<tr class="r-sub"><td class="l" colspan="10">${esc(g.name)}</td></tr>`; g.members.forEach(id => { placed.add(id); body += anyRow(id); }); });
+    SUB.subs.forEach(g => { body += `<tr class="r-sub"><td class="l">${esc(g.name)}</td>${txtCells(g.k)}</tr>`; g.members.forEach(id => { placed.add(id); body += anyRow(id); }); });
     listIds.filter(id => id !== "aalb-ams" && !placed.has(id)).forEach(id => body += coRow(id));
   } else if (seg === "All") {
     listIds.filter(id => id !== "aalb-ams").forEach(id => body += coRow(id));
