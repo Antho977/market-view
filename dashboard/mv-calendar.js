@@ -38,6 +38,9 @@ window.MV_CAL = {
   {co:"lrcx-us", date:"2027-01-27", event:"Dec 2026 quarter results", status:"estimated", note:"Usually announced about three weeks before", src:"https://investor.lamresearch.com/"},
   {co:"amat-us", date:"2027-02-11", event:"Q1 FY2027 results", status:"estimated", note:"Q1 FY2026 was released on 12 Feb 2026", src:"https://ir.appliedmaterials.com/"},
   {co:"klac-us", date:"2027-01-28", event:"Q2 FY2027 results", status:"estimated", note:"Late January, as usual", src:"https://ir.kla.com/"},
-  {co:"asml-ams", date:"2027-01-27", event:"Q4 / FY 2026 results", status:"estimated", note:"Q4 2025 was released on 28 Jan 2026", src:"https://www.asml.com/investors"}
+  {co:"asml-ams", date:"2027-01-27", event:"Q4 / FY 2026 results", status:"estimated", note:"Q4 2025 was released on 28 Jan 2026", src:"https://www.asml.com/investors"},
+  {co:"mksi-us", date:"2026-12-14", event:"Investor Day 2026", status:"confirmed", note:"Strategy and long-term targets, 9:00 EST", src:"https://investor.mks.com/events-and-presentations"},
+  {co:"asml-ams", date:"2027-06-10", event:"Capital Markets Day 2027", status:"confirmed", note:"Update of ASML's longer-term views", src:"https://investor.asml.com/financial-events/capital-markets-days"},
+  {co:"abbn-swx", date:"2027-11-16", event:"Capital Markets Day 2027", status:"confirmed", note:"Bergamo, Italy; registration opens May 2027", src:"https://www.abb.com/global/en/company/investors/events/strategy-events/capital-markets-day-2027"}
  ]
 };

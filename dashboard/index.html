@@ -122,17 +122,25 @@ svg.cal { display: block; min-width: 760px; width: 100%; height: auto; }
 .brief .bh h3 { margin: 0; font-size: 16px; color: var(--ink-strong); }
 .brief .bh .meta { font-size: 11.5px; color: var(--muted); }
 .brief .rel { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; background: #00875a; border-radius: 3px; padding: 2px 7px; margin-right: 6px; }
-.brief .head { font-size: 13.5px; font-weight: 700; color: var(--ink-strong); border-left: 3px solid var(--red); padding: 2px 0 2px 10px; }
-.brief .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
-.brief .fig { background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 8px 10px; display: grid; gap: 1px; }
+.brief .kt { margin: 0; font-size: 16px; font-weight: 700; color: var(--red); }
+.brief .kt span { color: var(--ink-strong); }
+.brief .head { font-size: 13px; font-weight: 700; color: var(--ink-strong); }
+.brief .boxes { display: grid; gap: 12px; }
+@media (min-width: 900px) { .brief .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.brief .bx { border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 4px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; background: var(--bg); }
+.brief .bx h4 { margin: 0; display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font-size: 13.5px; font-weight: 700; color: var(--red); line-height: 1.3; }
+.brief .bx h4 i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-size: 11px; display: grid; place-items: center; margin-top: 1px; }
+.brief .bx ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink); display: grid; gap: 5px; }
+.brief .bx ul li b { color: var(--ink-strong); }
+.brief .bx .none { margin: 0; font-size: 12px; color: var(--muted); }
+.brief .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.brief .fig { background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; padding: 6px 8px; display: grid; gap: 1px; }
 .brief .fig .lbl { font-size: 10.5px; font-weight: 700; color: var(--red); }
-.brief .fig .val { font-size: 18px; font-weight: 700; color: var(--ink-strong); line-height: 1.25; }
+.brief .fig .val { font-size: 16px; font-weight: 700; color: var(--ink-strong); line-height: 1.25; }
 .brief .fig .cmp { font-size: 10.5px; color: var(--ink); }
-.brief .secs { display: grid; gap: 10px 24px; }
-@media (min-width: 820px) { .brief .secs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.brief .sec h4 { margin: 0 0 4px; font-size: 11.5px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .03em; }
-.brief .sec ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink); display: grid; gap: 3px; }
-.brief .sec.none p { margin: 0; font-size: 12px; color: var(--muted); }
+.brief .gd { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font-size: 12px; color: var(--ink); background: #fafafa; border-radius: 4px; padding: 6px 8px; }
+.brief .gd b.g { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 3px; padding: 1px 7px; background: #505050; }
+.brief .gd b.g.raised { background: #00875a; } .brief .gd b.g.lowered, .brief .gd b.g.withdrawn { background: var(--red); }
 .brief .src { font-size: 11px; color: var(--muted); }
 .brief .src a { color: var(--red); }
 .brief .wait { font-size: 12.5px; color: var(--ink); }
@@ -273,7 +281,7 @@ table.lib .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap:
     <div class="cal-key note" id="calKey"></div>
     <p class="source" id="pxSource"></p>
     <span class="subhead" id="briefs">Results briefs</span>
-    <p class="note">Pick a company. Once its 2027 results are out, a one-page brief appears here, written from the company's official release: key figures, performance, M&amp;A, outlook, AI and other points. Green dot = brief available.</p>
+    <p class="note">Pick a company. Once its 2027 results are out, its key messages appear here, from the company's official release, in three boxes: performance and key figures (with the year's guidance), M&amp;A moves, and strategy, operations and innovation. Green dot = brief available.</p>
     <div class="br-chips" id="brChips" role="group" aria-label="Companies"></div>
     <div class="brief" id="brief" aria-live="polite" hidden></div>
   </section>
@@ -549,8 +557,9 @@ function drawNext(ids) {
     return `<li class="${est ? "est" : ""}${CO[e.co].self ? " self" : ""}" title="${esc(e.note || "")}"><span class="d">${d.getUTCDate()} ${MON[d.getUTCMonth()]}${d.getUTCFullYear() !== today.getUTCFullYear() ? " " + String(d.getUTCFullYear()).slice(2) : ""}</span><span class="w"><b>${esc(CO[e.co].name)}</b><span>${esc(e.event)}</span></span><span class="c">${days === 0 ? "today" : days === 1 ? "tomorrow" : "in " + days + " days"}${est ? " · est." : ""}</span></li>`;
   }).join("") : `<li><span></span><span class="w">No upcoming dates.</span><span></span></li>`;
 }
-const evType = ev => /FY|annual|year-end|full year/i.test(ev) ? "fy" : /H1|half/i.test(ev) ? "h1" : "q";
+const evType = ev => /capital markets|investor day/i.test(ev) ? "cmd" : /FY|annual|year-end|full year/i.test(ev) ? "fy" : /H1|half/i.test(ev) ? "h1" : "q";
 function mark(type, cx, cy, r, st) {
+  if (type === "cmd") { const R = r * 1.45, q = R * 0.45; return `<path d="${[...Array(10)].map((_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? q : R; return (k ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(2) + " " + (cy + rr * Math.sin(a)).toFixed(2); }).join("")}Z" ${st}/>`; }
   if (type === "fy") return `<path d="M${cx} ${cy - r * 1.35}L${cx + r * 1.35} ${cy}L${cx} ${cy + r * 1.35}L${cx - r * 1.35} ${cy}Z" ${st}/>`;
   if (type === "h1") return `<rect x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" rx="1.5" ${st}/>`;
   return `<circle cx="${cx}" cy="${cy}" r="${r}" ${st}/>`;
@@ -579,7 +588,7 @@ function drawCal(ids) {
     });
   });
   const svg = $("cal"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
-  $("calKey").innerHTML = [["fy", "Full-year results"], ["h1", "Half-year results"], ["q", "Quarter / trading update"]].map(([t, l]) => `<span><svg width="14" height="14" viewBox="0 0 14 14">${mark(t, 7, 7, 4.5, 'fill="#505050"')}</svg>${l}</span>`).join("") +
+  $("calKey").innerHTML = [["fy", "Full-year results"], ["h1", "Half-year results"], ["q", "Quarter / trading update"], ["cmd", "Capital markets / investor day"]].map(([t, l]) => `<span><svg width="14" height="14" viewBox="0 0 14 14">${mark(t, 7, 7, 4.5, 'fill="#505050"')}</svg>${l}</span>`).join("") +
     `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Estimated, not announced yet</span>` +
     `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="${GREEN}"/></svg>Released, brief available (click)</span>` +
     `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#ce0e2d"/></svg>Aalberts</span>`;
@@ -601,7 +610,6 @@ function drawCal(ids) {
 
 /* ---------- Results briefs ---------- */
 let brIds = [], brSel = null, brPick = {};
-const BSECS = [["perf", "Performance"], ["ma", "M&A and portfolio"], ["outlook", "Outlook and objectives"], ["ai", "AI and data centres"], ["other", "Other points"]];
 function drawBriefs(ids) {
   brIds = ids.filter(id => !CO[id].index);
   if (brSel && !brIds.includes(brSel)) brSel = null;
@@ -619,18 +627,28 @@ function renderBrief() {
   const box = $("brief");
   if (!brSel) { box.hidden = true; box.innerHTML = ""; return; }
   const c = CO[brSel], list = BRIEFS.filter(b => b.co === brSel), b = list.find(x => x.date === brPick[brSel]) || list[0];
-  const next = CAL.filter(e => e.co === brSel && parseD(e.date) >= today && !isPub(e)).sort((a, x) => a.date.localeCompare(x.date))[0];
+  const next = CAL.filter(e => e.co === brSel && parseD(e.date) >= today && !isPub(e) && evType(e.event) !== "cmd").sort((a, x) => a.date.localeCompare(x.date))[0];
   const nextTxt = next ? `Next release: <b>${esc(next.event)}</b>, ${fmtDate(next.date)} (${next.status === "confirmed" ? "announced by the company" : "estimated, not announced yet"}).` : "Next release date not known yet.";
   box.hidden = false;
   if (!b) { box.innerHTML = `<div class="bh"><h3>${esc(c.name)}</h3><span class="meta">${esc(c.code || "")}</span></div><p class="wait">No 2027 release yet. ${nextTxt} The brief will appear here on the day the results are published.</p>`; return; }
-  const u = safeUrl(b.url), li = a => `<ul>${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  box.innerHTML = `<div class="bh"><h3>${esc(c.name)}: ${esc(b.event)}</h3><span class="meta"><span class="rel">Released</span>${fmtDate(b.date)}</span></div>` +
+  const li = (a, k) => a && a.length ? `<ul>${a.map(t => `<li>${bold(t)}</li>`).join("")}</ul>` : `<p class="none">${k}</p>`;
+  const srcs = (b.sources && b.sources.length ? b.sources : [{ l: "Official release", url: b.url }]).filter(x => safeUrl(x.url));
+  const g = b.guidance;
+  box.innerHTML = `<div class="bh"><h3 class="kt">Key messages: <span>${esc(c.name)}, ${esc(b.event)}, ${fmtDate(b.date)}</span></h3><span class="meta"><span class="rel">Released</span></span></div>` +
     (b.headline ? `<div class="head">${esc(b.headline)}</div>` : "") +
-    ((b.figures || []).length ? `<div class="figs">${b.figures.map(f => `<div class="fig"><span class="lbl">${esc(f.l)}</span><span class="val">${esc(f.v)}</span>${f.c ? `<span class="cmp">${esc(f.c)}</span>` : ""}</div>`).join("")}</div>` : "") +
-    `<div class="secs">${BSECS.map(([k, l]) => (b[k] || []).length ? `<div class="sec"><h4>${l}</h4>${li(b[k])}</div>` : `<div class="sec none"><h4>${l}</h4><p>Not discussed in the release.</p></div>`).join("")}</div>` +
-    `<div class="src">${u ? `Source: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a> (official release)` : "Source: official company release"} · ${esc(nextTxt.replace(/<[^>]+>/g, ""))}</div>` +
+    `<div class="boxes">` +
+    `<div class="bx"><h4><i>1</i>Performance and key figures</h4>` +
+      ((b.figures || []).length ? `<div class="figs">${b.figures.map(f => `<div class="fig"><span class="lbl">${esc(f.l)}</span><span class="val">${esc(f.v)}</span>${f.c ? `<span class="cmp">${esc(f.c)}</span>` : ""}</div>`).join("")}</div>` : "") +
+      (g && g.status ? `<div class="gd"><b class="g ${esc(g.status)}">Guidance ${esc(g.status)}</b>${esc(g.text || "")}</div>` : "") +
+      li(b.perf, "") + `</div>` +
+    `<div class="bx"><h4><i>2</i>M&amp;A moves, done and announced</h4>${li(b.ma, "No acquisition, disposal or offer mentioned in the release.")}</div>` +
+    `<div class="bx"><h4><i>3</i>Strategy, operations and innovation</h4>${li(b.ops, "Not discussed in the release.")}</div>` +
+    `</div>` +
+    `<div class="src">Source: ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.l || new URL(x.url).hostname)}</a>`).join(" · ") || "official company release"} · ${esc(nextTxt.replace(/<[^>]+>/g, ""))}</div>` +
     (list.length > 1 ? `<div class="older">Earlier briefs: ${list.filter(x => x !== b).map(x => `<button type="button" class="btn ghost" data-bd="${esc(x.date)}">${esc(x.event)}</button>`).join("")}</div>` : "");
 }
+/* "Label: text" → bold label */
+const bold = t => { const m = /^([^:]{2,40}):\s(.+)$/.exec(String(t)); return m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(t); };
 $("brChips").addEventListener("click", ev => { const t = ev.target.closest("button"); if (!t) return; if (brSel === t.dataset.co) { brSel = null; drawBriefs(brIds); } else showBrief(t.dataset.co); });
 $("brief").addEventListener("click", ev => { const t = ev.target.closest("button[data-bd]"); if (!t) return; brPick[brSel] = t.dataset.bd; renderBrief(); });
 
