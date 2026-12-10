@@ -1,9 +1,15 @@
 /* Report library: documents published with the dashboard (files in reports/).
+ * Each monthly run publishes two presentations, as PDF (viewer) and PowerPoint (download).
  * Documents added from the page itself are stored in the artifact's database, not here. */
 window.MV_LIB = {
  docs: [
   {id:"ir-2026-12", added:"2026-12-09", period:"2026-12", type:"IR share price development", co:"aalb-ams",
    title:"IR share price development – December 2026", file:"reports/2026-12_IR_share_price_development.pdf",
-   note:"Price & volume, EV/EBITDA, 12-month and 30-day peer comparison by segment. Data to 3 Dec 2026."}
+   pptx:"reports/2026-12_IR_share_price_development.pptx.b64.txt",
+   note:"Price & volume, EV/EBITDA, 12-month and 30-day peer comparison by segment. Data to 3 Dec 2026."},
+  {id:"peers-2026-12", added:"2026-12-10", period:"2026-12", type:"Peer analysis by segment", co:"aalb-ams",
+   title:"Peer analysis by segment – December 2026", file:"reports/2026-12_Peer_analysis_by_segment.pdf",
+   pptx:"reports/2026-12_Peer_analysis_by_segment.pptx.b64.txt",
+   note:"One-pager: top and underperformers in Building, Industry and Semicon over 12 months, with the reasons (takeovers, M&A, results, markets). Data to 3 Dec 2026."}
  ]
 };

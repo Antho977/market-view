@@ -693,7 +693,7 @@ addEventListener("hashchange", () => { const s = location.hash.slice(1).replace(
 
 /* ---------- Report library ---------- */
 const LIB = (window.MV_LIB && window.MV_LIB.docs) || [];
-const LTYPES = ["IR share price development", "Results release", "Annual report", "Investor presentation", "Analyst / broker note", "Other"];
+const LTYPES = ["IR share price development", "Peer analysis by segment", "Results release", "Annual report", "Investor presentation", "Analyst / broker note", "Other"];
 let upDocs = [], dbNS = null, assetsNS = null, dlNS = null, armed = null;
 const pLabel = p => /^\d{4}-\d{2}$/.test(p || "") ? MON[+p.slice(5, 7) - 1] + " " + p.slice(0, 4) : "–";
 const coName = id => (CO[id] && CO[id].name) || "";
@@ -710,18 +710,21 @@ function drawLib() {
   const docs = all.filter(d => (!t || d.type === t) && (!y || (d.period || d.added || "").startsWith(y)) && (!q || [d.title, d.type, coName(d.co), pLabel(d.period), d.note].join(" ").toLowerCase().includes(q)));
   $("libCount").textContent = `${docs.length} of ${all.length} document${all.length === 1 ? "" : "s"}`;
   $("libTbl").innerHTML = `<thead><tr><th class="l">Month</th><th class="l">Document</th><th class="l">Type</th><th class="l">Added</th><th></th></tr></thead><tbody>` +
-    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${d.type === LTYPES[0] ? " ir" : ""}">${esc(d.type)}</span></td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
+    (docs.length ? docs.map(d => `<tr class="${d.co === "aalb-ams" ? "" : ""}"><td class="l">${esc(pLabel(d.period))}</td><td class="l"><b>${esc(d.title)}</b>${d.note ? `<span class="cx">${esc(d.note)}</span>` : ""}${d.co ? `<span class="cx">${esc(coName(d.co))}</span>` : ""}</td><td class="l"><span class="tag${(d.type === LTYPES[0] || d.type === LTYPES[1]) ? " ir" : ""}">${esc(d.type)}</span></td><td class="l">${d.added ? esc(fmtDate(d.added)) : "–"}<span class="cx">${d.src === "built" ? "published with the dashboard" : "added here"}</span></td><td><div class="acts">` +
       `<button type="button" class="btn ghost" data-open="${esc(d.id)}">Open</button>` +
-      (dlNS ? `<button type="button" class="btn" data-dl="${esc(d.id)}">Download</button>` : "") +
+      (dlNS ? `<button type="button" class="btn" data-dl="${esc(d.id)}">${d.pptx ? "PDF" : "Download"}</button>` : "") +
+      (dlNS && d.pptx ? `<button type="button" class="btn" data-pp="${esc(d.id)}">PowerPoint</button>` : "") +
       (d.src === "db" && assetsNS ? `<button type="button" class="btn ghost" data-rm="${esc(d.id)}">${armed === d.id ? "Confirm remove" : "Remove"}</button>` : "") +
       `</div></td></tr>`).join("") : `<tr><td class="l" colspan="5"><div class="empty">No document matches these filters.</div></td></tr>`) + "</tbody>";
 }
-async function libDownload(d, btn) {
+async function libDownload(d, btn, pp) {
   btn.disabled = true; const old = btn.textContent; btn.textContent = "Preparing…";
   try {
-    const r = await fetch(d.url); if (!r.ok) throw new Error("fetch");
-    const blob = await r.blob();
-    const name = (d.title || "document").replace(/[\\/:*?"<>|]+/g, "-").slice(0, 120) + ".pdf";
+    const r = await fetch(pp ? d.pptx : d.url); if (!r.ok) throw new Error("fetch");
+    /* PowerPoint files are stored base64-encoded (.b64.txt) because the host serves no .pptx */
+    const raw = pp && /\.b64\.txt$/.test(d.pptx) ? Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0)) : await r.blob();
+    const blob = new Blob([raw], { type: pp ? "application/vnd.openxmlformats-officedocument.presentationml.presentation" : "application/pdf" });
+    const name = (d.title || "document").replace(/[\\/:*?"<>|]+/g, "-").slice(0, 120) + (pp ? ".pptx" : ".pdf");
     await dlNS.save({ filename: name, data: blob }); btn.textContent = "Saved";
   } catch (e) { btn.textContent = e && e.code === "declined" ? old : "Not available"; }
   setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2200);
@@ -760,6 +763,7 @@ $("libTbl").addEventListener("click", async ev => {
   const all = libAll();
   if (b.dataset.open) { const d = all.find(x => x.id === b.dataset.open); if (d) openDoc(d); return; }
   if (b.dataset.dl) { const d = all.find(x => x.id === b.dataset.dl); if (d) libDownload(d, b); return; }
+  if (b.dataset.pp) { const d = all.find(x => x.id === b.dataset.pp); if (d && d.pptx) libDownload(d, b, true); return; }
   if (b.dataset.rm) {
     if (armed !== b.dataset.rm) { armed = b.dataset.rm; drawLib(); return; }
     const d = upDocs.find(x => x.id === b.dataset.rm); armed = null; if (!d) return;
