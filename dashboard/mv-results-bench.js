@@ -28,6 +28,42 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "abbn-swx",
+     "label": "Q1 2025 results",
+     "expected": "2025-04-17",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-17",
+     "release": {
+      "url": "https://library.e.abb.com/public/98ed699856fd412a843c359a66d391ad/ABB-Q1-2025-press-release-English.pdf",
+      "file": "reports/rb/abbn-Q1-2025-release.pdf",
+      "bytes": 711846
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "vacn-swx",
+     "label": "Q1 2025 trading update",
+     "expected": "2025-04-17",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-17",
+     "release": {
+      "url": "https://www.vatgroup.com/files/live/sites/vat/files/financial_reports/2025/VAT%20media%20release%20on%20Q1%202025%20trading%20update.pdf",
+      "file": "reports/rb/vacn-Q1-2025-release.pdf",
+      "bytes": 123969
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "mli-us",
      "label": "Q1 2025 results",
      "expected": "2025-04-22",
@@ -58,6 +94,46 @@ window.MV_RB = {
       "bytes": 83616
      },
      "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "besi-ams",
+     "label": "Q1 2025 results",
+     "expected": "2025-04-23",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-23",
+     "release": {
+      "url": "https://www.besi.com/fileadmin/user_upload/Q1-2025.pdf",
+      "file": "reports/rb/besi-Q1-2025-release.pdf",
+      "bytes": 290130
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "indt-ome",
+     "label": "Interim report Q1 2025",
+     "expected": "2025-04-25",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-25",
+     "release": {
+      "url": "https://storage.mfn.se/344d4771-e773-4451-8ce6-8820175d71f5/delarsrapport-3m-2025-eng.pdf",
+      "file": "reports/rb/indt-Q1-2025-release.pdf",
+      "bytes": 163892
+     },
+     "deck": {
+      "url": "https://storage.mfn.se/a/indutrade/e5545265-43aa-402c-801b-087ac77f794b/webcast-q1-2025.pdf",
+      "file": "reports/rb/indt-Q1-2025-deck.pdf",
+      "bytes": 1610829
+     },
      "card": null,
      "cover": [
       "Q1"
@@ -100,6 +176,28 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "atco-a-ome",
+     "label": "Q1 2025 report",
+     "expected": "2025-04-29",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-29",
+     "release": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20250429-en-q1-2025-rs.pdf",
+      "file": "reports/rb/atco-Q1-2025-release.pdf",
+      "bytes": 459388
+     },
+     "deck": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20250429-q1-2025-handout-en-rs.pdf",
+      "file": "reports/rb/atco-Q1-2025-deck.pdf",
+      "bytes": 1852686
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "klac-us",
      "label": "Q3 FY2025 results (quarter to Mar)",
      "expected": "2025-04-30",
@@ -110,6 +208,46 @@ window.MV_RB = {
       "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000009/exhibit991earningsrelease0.htm",
       "file": "reports/rb/klac-Q1-2025-release.pdf",
       "bytes": 119577
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "gebn-swx",
+     "label": "Q1 2025 results",
+     "expected": "2025-05-06",
+     "status": "published",
+     "note": null,
+     "published": "2025-05-06",
+     "release": {
+      "url": "https://www.geberit.com/assets/downloads/media-releases/2025/media-release-first-quarter-2025.pdf",
+      "file": "reports/rb/gebn-Q1-2025-release.pdf",
+      "bytes": 159321
+     },
+     "deck": {
+      "url": "https://www.geberit.com/assets/downloads/presentations/2025/investor-presentation-q1-2025.pdf",
+      "file": "reports/rb/gebn-Q1-2025-deck.pdf",
+      "bytes": 165405
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "oerl-swx",
+     "label": "Q1 2025 trading update",
+     "expected": "2025-05-06",
+     "status": "published",
+     "note": null,
+     "published": "2025-05-06",
+     "release": {
+      "url": "https://www.oerlikon.com/ecoma/files/2025-05-06_Oerlikon_NewsRelease_Q1_2025.pdf?download=1",
+      "file": "reports/rb/oerl-Q1-2025-release.pdf",
+      "bytes": 69655
      },
      "deck": null,
      "card": null,
@@ -154,6 +292,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "lr-par",
+     "label": "Q1 2025 results",
+     "expected": "2025-05-07",
+     "status": "published",
+     "note": null,
+     "published": "2025-05-07",
+     "release": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2025/3m/Legrand_Press_Release_Results_3M2025_1746533889.pdf",
+      "file": "reports/rb/lr-Q1-2025-release.pdf",
+      "bytes": 147815
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "imi-lon",
      "label": "Q1 2025 trading update",
      "expected": "2025-05-08",
@@ -161,6 +317,22 @@ window.MV_RB = {
      "note": null,
      "published": "2025-05-08",
      "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "tweka-ams",
+     "label": "Q1 2025 market update",
+     "expected": "2025-05-13",
+     "status": "published",
+     "note": null,
+     "published": "2025-05-13",
+     "release": {
+      "url": "https://www.tkhgroup.com/news/q1-2025-market-update"
+     },
      "deck": null,
      "card": null,
      "cover": [
@@ -186,134 +358,8 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "gebn-swx",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "atco-a-ome",
-     "label": "Q1 2025 report",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
      "co": "fr-par",
      "label": "Q1 2025 sales",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "indt-ome",
-     "label": "Interim report Q1 2025",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "abbn-swx",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "tweka-ams",
-     "label": "Q1 2025 market update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "oerl-swx",
-     "label": "Q1 2025 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "vacn-swx",
-     "label": "Q1 2025 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "besi-ams",
-     "label": "Q1 2025 results",
      "expected": null,
      "status": "collecting",
      "note": null,
@@ -418,6 +464,71 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "indt-ome",
+     "label": "Interim report Q2 2025 (January–June)",
+     "expected": "2025-07-15",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-15",
+     "release": {
+      "url": "https://storage.mfn.se/d43f649c-1dd0-4661-afff-f3d955facfa7/delarsrapport-q2-2025-eng.pdf",
+      "file": "reports/rb/indt-Q2-2025-release.pdf",
+      "bytes": 590255
+     },
+     "deck": {
+      "url": "https://storage.mfn.se/a/indutrade/357ad4fe-ea7b-4fda-bfd3-d1f1e06171f3/webcast-q2-2025.pdf",
+      "file": "reports/rb/indt-Q2-2025-deck.pdf",
+      "bytes": 1716189
+     },
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
+     "co": "abbn-swx",
+     "label": "Q2 / H1 2025 results",
+     "expected": "2025-07-17",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-17",
+     "release": {
+      "url": "https://library.e.abb.com/public/809d8bd98c984d3cb075705e4c5c38b5/ABB-Q2-2025-press-release-English.pdf",
+      "file": "reports/rb/abbn-Q2-2025-release.pdf",
+      "bytes": 711064
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
+     "co": "atco-a-ome",
+     "label": "Q2 2025 report (January–June)",
+     "expected": "2025-07-18",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-18",
+     "release": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20250718-en-q2-2025-wg.pdf",
+      "file": "reports/rb/atco-Q2-2025-release.pdf",
+      "bytes": 404570
+     },
+     "deck": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20250718-quarterly-results-presentations-q2-2025-wg.pdf",
+      "file": "reports/rb/atco-Q2-2025-deck.pdf",
+      "bytes": 1865858
+     },
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
      "co": "bean-swx",
      "label": "H1 2025 results",
      "expected": "2025-07-21",
@@ -449,6 +560,29 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2"
+     ]
+    },
+    {
+     "co": "vacn-swx",
+     "label": "Q2 / H1 2025 results",
+     "expected": "2025-07-23",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-23",
+     "release": {
+      "url": "https://www.vatgroup.com/uploads/financial_reports/2025/vat-media-release-half-year-2025-results.pdf",
+      "file": "reports/rb/vacn-Q2-2025-release.pdf",
+      "bytes": 152098
+     },
+     "deck": {
+      "url": "https://www.vatgroup.com/uploads/financial_reports/2025/vat-half-year-presentation-2025.pdf",
+      "file": "reports/rb/vacn-Q2-2025-deck.pdf",
+      "bytes": 471997
+     },
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
      ]
     },
     {
@@ -485,6 +619,25 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2"
+     ]
+    },
+    {
+     "co": "besi-ams",
+     "label": "Q2 / H1 2025 results",
+     "expected": "2025-07-24",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-24",
+     "release": {
+      "url": "https://www.besi.com/fileadmin/user_upload/Q2-2025.pdf",
+      "file": "reports/rb/besi-Q2-2025-release.pdf",
+      "bytes": 314976
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
      ]
     },
     {
@@ -542,6 +695,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "lr-par",
+     "label": "H1 2025 results",
+     "expected": "2025-07-31",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-31",
+     "release": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2025/6m/Legrand_Press_Release_Results_H12025_1753878364.pdf",
+      "file": "reports/rb/lr-Q2-2025-release.pdf",
+      "bytes": 398337
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "imi-lon",
      "label": "H1 2025 results",
      "expected": "2025-08-01",
@@ -550,6 +721,24 @@ window.MV_RB = {
      "published": "2025-08-01",
      "release": {
       "url": "https://www.imiplc.com/media/41bkpiqj/imi-plc-interim-results-2025-press-release.pdf"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
+     "co": "oerl-swx",
+     "label": "H1 2025 results",
+     "expected": "2025-08-05",
+     "status": "published",
+     "note": null,
+     "published": "2025-08-05",
+     "release": {
+      "url": "https://www.oerlikon.com/ecoma/files/20250805_Oerlikon_News_Release_Q2_HY2025.pdf?download=1",
+      "file": "reports/rb/oerl-Q2-2025-release.pdf",
+      "bytes": 174739
      },
      "deck": null,
      "card": null,
@@ -594,6 +783,22 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "tweka-ams",
+     "label": "H1 2025 results",
+     "expected": "2025-08-12",
+     "status": "published",
+     "note": null,
+     "published": "2025-08-12",
+     "release": {
+      "url": "https://storage.tkhgroup.com/cms/assets/Press_release_TKH_H1_2025_results_Final_07ffbe4992.pdf"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "amat-us",
      "label": "Q3 FY2025 results (quarter to Jul)",
      "expected": "2025-08-14",
@@ -612,43 +817,44 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "gebn-swx",
-     "label": "Q2 / H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
      "co": "rwc-asx",
      "label": "FY2025 results (year to Jun)",
-     "expected": null,
-     "status": "collecting",
+     "expected": "2025-08-19",
+     "status": "published",
      "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
+     "published": "2025-08-19",
+     "release": {
+      "url": "https://www.rwc.com/sites/default/files/media-file-public/rwc_fy25_full_year_results_asx_announcement.pdf",
+      "file": "reports/rb/rwc-Q2-2025-release.pdf",
+      "bytes": 300921
+     },
+     "deck": {
+      "url": "https://www.rwc.com/sites/default/files/media-file-public/rwc_fy25_results_presentation_0.pdf",
+      "file": "reports/rb/rwc-Q2-2025-deck.pdf",
+      "bytes": 2572954
+     },
      "card": null,
      "cover": [
       "FY"
      ]
     },
     {
-     "co": "atco-a-ome",
-     "label": "Q2 2025 report (January–June)",
-     "expected": null,
-     "status": "collecting",
+     "co": "gebn-swx",
+     "label": "Q2 / H1 2025 results",
+     "expected": "2025-08-20",
+     "status": "published",
      "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
+     "published": "2025-08-20",
+     "release": {
+      "url": "https://www.geberit.com/assets/downloads/media-releases/2025/media-release-first-half-year-2025.pdf",
+      "file": "reports/rb/gebn-Q2-2025-release.pdf",
+      "bytes": 117134
+     },
+     "deck": {
+      "url": "https://www.geberit.com/assets/downloads/presentations/2025/investor-presentation-h1-2025.pdf",
+      "file": "reports/rb/gebn-Q2-2025-deck.pdf",
+      "bytes": 235333
+     },
      "card": null,
      "cover": [
       "Q2",
@@ -684,78 +890,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "indt-ome",
-     "label": "Interim report Q2 2025 (January–June)",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "abbn-swx",
-     "label": "Q2 / H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "tweka-ams",
-     "label": "H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "oerl-swx",
-     "label": "H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
      "co": "e28-ses",
      "label": "H1 2025 results",
      "expected": null,
@@ -766,36 +900,6 @@ window.MV_RB = {
      "deck": null,
      "card": null,
      "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "vacn-swx",
-     "label": "Q2 / H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "besi-ams",
-     "label": "Q2 / H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
       "H1"
      ]
     },
@@ -833,6 +937,58 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "asml-ams",
+     "label": "Q3 2025 results",
+     "expected": "2025-10-15",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-15",
+     "release": {
+      "url": "https://ourbrand.asml.com/m/6426a12faab0f2a0/original/ASML-Press-Release-Quarterly-Results-Q3-2025.pdf"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "vacn-swx",
+     "label": "Q3 2025 trading update",
+     "expected": "2025-10-16",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-16",
+     "release": {
+      "url": "https://www.vatgroup.com/uploads/financial_reports/2025/vat-media-release-q3-2025-results-en.pdf",
+      "file": "reports/rb/vacn-Q3-2025-release.pdf",
+      "bytes": 141707
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "abbn-swx",
+     "label": "Q3 2025 results",
+     "expected": "2025-10-16",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-16",
+     "release": {
+      "url": "https://www.abb.com/global/en/news/130000/q3-2025-results",
+      "file": "reports/rb/abbn-Q3-2025-release.pdf",
+      "bytes": 51822
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
      "co": "mli-us",
      "label": "Q3 2025 results",
      "expected": "2025-10-21",
@@ -845,6 +1001,28 @@ window.MV_RB = {
       "bytes": 74423
      },
      "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "indt-ome",
+     "label": "Interim report Q3 2025",
+     "expected": "2025-10-21",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-21",
+     "release": {
+      "url": "https://storage.mfn.se/c557c316-94ce-4875-a787-3a2df99347d3/delarsrapport-q3-2025-eng.pdf",
+      "file": "reports/rb/indt-Q3-2025-release.pdf",
+      "bytes": 566335
+     },
+     "deck": {
+      "url": "https://storage.mfn.se/a/indutrade/58af8f95-8ee2-4e62-b412-acb7955cd5da/webcast-q3-2025.pdf",
+      "file": "reports/rb/indt-Q3-2025-deck.pdf",
+      "bytes": 1867707
+     },
      "card": null,
      "cover": [
       "Q3"
@@ -887,6 +1065,46 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "atco-a-ome",
+     "label": "Q3 2025 report",
+     "expected": "2025-10-23",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-23",
+     "release": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20251023-en-q3-2025-ge.pdf",
+      "file": "reports/rb/atco-Q3-2025-release.pdf",
+      "bytes": 410941
+     },
+     "deck": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20251023-q3-2025-handout-en-ge.pdf",
+      "file": "reports/rb/atco-Q3-2025-deck.pdf",
+      "bytes": 2306841
+     },
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "besi-ams",
+     "label": "Q3 2025 results",
+     "expected": "2025-10-23",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-23",
+     "release": {
+      "url": "https://www.besi.com/fileadmin/user_upload/Q3-2025.pdf",
+      "file": "reports/rb/besi-Q3-2025-release.pdf",
+      "bytes": 310195
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
      "co": "uctt-us",
      "label": "Q3 2025 results",
      "expected": "2025-10-28",
@@ -915,6 +1133,46 @@ window.MV_RB = {
       "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000031/exhibit991earningsrelease0.htm",
       "file": "reports/rb/klac-Q3-2025-release.pdf",
       "bytes": 107524
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "gebn-swx",
+     "label": "9M 2025 results",
+     "expected": "2025-11-04",
+     "status": "published",
+     "note": null,
+     "published": "2025-11-04",
+     "release": {
+      "url": "https://www.geberit.com/assets/downloads/media-releases/2025/media-release-third-quarter-2025.pdf",
+      "file": "reports/rb/gebn-Q3-2025-release.pdf",
+      "bytes": 166469
+     },
+     "deck": {
+      "url": "https://www.geberit.com/assets/downloads/presentations/2025/investor-presentation-q3-2025.pdf",
+      "file": "reports/rb/gebn-Q3-2025-deck.pdf",
+      "bytes": 282514
+     },
+     "card": null,
+     "cover": [
+      "9M"
+     ]
+    },
+    {
+     "co": "oerl-swx",
+     "label": "Q3 2025 trading update",
+     "expected": "2025-11-04",
+     "status": "published",
+     "note": null,
+     "published": "2025-11-04",
+     "release": {
+      "url": "https://www.oerlikon.com/ecoma/files/20251104_Oerlikon_NewsRelease_Q3_2025.pdf?download=1",
+      "file": "reports/rb/oerl-Q3-2025-release.pdf",
+      "bytes": 46542
      },
      "deck": null,
      "card": null,
@@ -973,6 +1231,42 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "lr-par",
+     "label": "9M 2025 results",
+     "expected": "2025-11-06",
+     "status": "published",
+     "note": null,
+     "published": "2025-11-06",
+     "release": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2025/9m/Legrand_Press_Release_Results_9M2025_1762350196.pdf",
+      "file": "reports/rb/lr-Q3-2025-release.pdf",
+      "bytes": 386825
+     },
+     "deck": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2025/9m/Legrand_Slideshow_9M2025_EN_1762350198.pdf",
+      "file": "reports/rb/lr-Q3-2025-deck.pdf",
+      "bytes": 5642822
+     },
+     "card": null,
+     "cover": [
+      "9M"
+     ]
+    },
+    {
+     "co": "tweka-ams",
+     "label": "Q3 2025 market update",
+     "expected": "2025-11-11",
+     "status": "published",
+     "note": null,
+     "published": "2025-11-11",
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
      "co": "amat-us",
      "label": "Q4 FY2025 results (quarter to Oct)",
      "expected": "2025-11-13",
@@ -991,62 +1285,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "asml-ams",
-     "label": "Q3 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "vacn-swx",
-     "label": "Q3 2025 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "abbn-swx",
-     "label": "Q3 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "atco-a-ome",
-     "label": "Q3 2025 report",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
      "co": "fr-par",
      "label": "Q3 2025 sales",
      "expected": null,
@@ -1058,90 +1296,6 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q3"
-     ]
-    },
-    {
-     "co": "besi-ams",
-     "label": "Q3 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "indt-ome",
-     "label": "Interim report Q3 2025",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "oerl-swx",
-     "label": "Q3 2025 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "tweka-ams",
-     "label": "Q3 2025 market update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "gebn-swx",
-     "label": "9M 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "9M"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "9M 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "9M"
      ]
     },
     {
@@ -1219,6 +1373,40 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "asml-ams",
+     "label": "Q1 2026 results",
+     "expected": "2026-04-15",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-15",
+     "release": {
+      "url": "https://www.asml.com/en/news/press-releases/2026/q1-2026-financial-results"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "vacn-swx",
+     "label": "Q1 2026 trading update",
+     "expected": "2026-04-16",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-16",
+     "release": {
+      "url": "https://www.vatgroup.com/uploads/financial_reports/2026/vat-media-release-q1-2026-trading-update.pdf",
+      "file": "reports/rb/vacn-Q1-2026-release.pdf",
+      "bytes": 132345
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "mli-us",
      "label": "Q1 2026 results",
      "expected": "2026-04-21",
@@ -1255,6 +1443,28 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "abbn-swx",
+     "label": "Q1 2026 results",
+     "expected": "2026-04-22",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-22",
+     "release": {
+      "url": "https://library.e.abb.com/public/dd7e26e13f7a4a4783979a725ef8ff7e/ABB-Q1-2026-press-release-English.pdf",
+      "file": "reports/rb/abbn-Q1-2026-release.pdf",
+      "bytes": 669105
+     },
+     "deck": {
+      "url": "https://library.e.abb.com/public/11e19711b84e4ca3910bde33a181fb3b/ABB-Q1-2026-Group-results-presenation.pdf",
+      "file": "reports/rb/abbn-Q1-2026-deck.pdf",
+      "bytes": 987841
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "hon-us",
      "label": "Q1 2026 results",
      "expected": "2026-04-23",
@@ -1273,6 +1483,68 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "besi-ams",
+     "label": "Q1 2026 results",
+     "expected": "2026-04-23",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-23",
+     "release": {
+      "url": "https://www.besi.com/fileadmin/user_upload/Q1-2026.pdf",
+      "file": "reports/rb/besi-Q1-2026-release.pdf",
+      "bytes": 257912
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "indt-ome",
+     "label": "Interim report Q1 2026",
+     "expected": "2026-04-24",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-24",
+     "release": {
+      "url": "https://storage.mfn.se/0df86d7c-43ab-4a39-ae15-a035828e2fa2/interim-report-1-january-31-march-2026.pdf",
+      "file": "reports/rb/indt-Q1-2026-release.pdf",
+      "bytes": 631245
+     },
+     "deck": {
+      "url": "https://storage.mfn.se/a/indutrade/55c98847-07a6-4227-9783-7bf63aafe343/webcast-q1-2026-vf2.pdf",
+      "file": "reports/rb/indt-Q1-2026-deck.pdf",
+      "bytes": 1680906
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "atco-a-ome",
+     "label": "Q1 2026 report",
+     "expected": "2026-04-28",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-28",
+     "release": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260428-en-q1-2026-ib.pdf",
+      "file": "reports/rb/atco-Q1-2026-release.pdf",
+      "bytes": 496892
+     },
+     "deck": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260428-q1-2026-quarterly-results-presentation-en-ib.pdf",
+      "file": "reports/rb/atco-Q1-2026-deck.pdf",
+      "bytes": 2246840
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "klac-us",
      "label": "Q3 FY2026 results (quarter to Mar)",
      "expected": "2026-04-29",
@@ -1285,6 +1557,46 @@ window.MV_RB = {
       "bytes": 113046
      },
      "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "oerl-swx",
+     "label": "Q1 2026 trading update",
+     "expected": "2026-04-30",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-30",
+     "release": {
+      "url": "https://www.oerlikon.com/ecoma/files/2026-04-30_Oerlikon_NewsRelease_Q1_2026.pdf?download=true",
+      "file": "reports/rb/oerl-Q1-2026-release.pdf",
+      "bytes": 142582
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "gebn-swx",
+     "label": "Q1 2026 results",
+     "expected": "2026-05-05",
+     "status": "published",
+     "note": null,
+     "published": "2026-05-05",
+     "release": {
+      "url": "https://www.geberit.com/assets/downloads/media-releases/2026/media-release-first-quarter-2026.pdf",
+      "file": "reports/rb/gebn-Q1-2026-release.pdf",
+      "bytes": 145168
+     },
+     "deck": {
+      "url": "https://www.geberit.com/assets/downloads/presentations/2026/investor-presentation-q1-2026.pdf",
+      "file": "reports/rb/gebn-Q1-2026-deck.pdf",
+      "bytes": 549854
+     },
      "card": null,
      "cover": [
       "Q1"
@@ -1327,6 +1639,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "lr-par",
+     "label": "Q1 2026 results",
+     "expected": "2026-05-07",
+     "status": "published",
+     "note": null,
+     "published": "2026-05-07",
+     "release": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2026/3m/Legrand_Press_Release_Results_3M2026_1778074218.pdf",
+      "file": "reports/rb/lr-Q1-2026-release.pdf",
+      "bytes": 383722
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "imi-lon",
      "label": "Q1 2026 trading update",
      "expected": "2026-05-12",
@@ -1337,6 +1667,24 @@ window.MV_RB = {
       "url": "https://www.imiplc.com/media/32hieuvz/imi-plc-trading-update-q1-2026.pdf"
      },
      "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "tweka-ams",
+     "label": "Q1 2026 market update",
+     "expected": "2026-05-12",
+     "status": "published",
+     "note": null,
+     "published": "2026-05-12",
+     "release": {
+      "url": "https://www.tkhgroup.com/news/q1-2026-market-update"
+     },
+     "deck": {
+      "url": "https://storage.tkhgroup.com/cms/assets/TKH_Q1_2026_Analyst_Presentation_eb0d8f4d9c.pdf"
+     },
      "card": null,
      "cover": [
       "Q1"
@@ -1361,112 +1709,18 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "gebn-swx",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "atco-a-ome",
-     "label": "Q1 2026 report",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
      "co": "fr-par",
      "label": "Q1 2026 sales",
      "expected": null,
      "status": "collecting",
      "note": null,
      "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "indt-ome",
-     "label": "Interim report Q1 2026",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "abbn-swx",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "tweka-ams",
-     "label": "Q1 2026 market update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "oerl-swx",
-     "label": "Q1 2026 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
+     "release": {
+      "url": "https://www.valeo.com/en/press-release-q1-2026-sales/"
+     },
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2026/04/Valeo-Q1-2026-Sales-presentation.pdf"
+     },
      "card": null,
      "cover": [
       "Q1"
@@ -1474,48 +1728,6 @@ window.MV_RB = {
     },
     {
      "co": "uctt-us",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "vacn-swx",
-     "label": "Q1 2026 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "besi-ams",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "asml-ams",
      "label": "Q1 2026 results",
      "expected": null,
      "status": "collecting",
@@ -1607,6 +1819,83 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "asml-ams",
+     "label": "Q2 2026 results",
+     "expected": "2026-07-15",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-15",
+     "release": {
+      "url": "https://www.asml.com/en/news/press-releases/2026/q2-2026-financial-results"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "atco-a-ome",
+     "label": "Q2 2026 report (January–June)",
+     "expected": "2026-07-16",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-16",
+     "release": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260716-en-q2-2026-fl.pdf",
+      "file": "reports/rb/atco-Q2-2026-release.pdf",
+      "bytes": 507864
+     },
+     "deck": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260716-quarterly-results-presentations-q2-2026-en-fl.pdf",
+      "file": "reports/rb/atco-Q2-2026-deck.pdf",
+      "bytes": 2191750
+     },
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
+     "co": "abbn-swx",
+     "label": "Q2 / H1 2026 results",
+     "expected": "2026-07-16",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-16",
+     "release": {
+      "url": "https://library.e.abb.com/public/c585b474e3f44783bd99eb5c5ba56039/ABB%20Q2%202026%20Press%20release%20English.pdf",
+      "file": "reports/rb/abbn-Q2-2026-release.pdf",
+      "bytes": 677923
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
+     "co": "indt-ome",
+     "label": "Interim report Q2 2026 (January–June)",
+     "expected": "2026-07-16",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-16",
+     "release": {
+      "url": "https://storage.mfn.se/55d30722-da53-43f1-927c-84f18fb25623/interim-report-second-quarter-and-first-half-of-2026.pdf",
+      "file": "reports/rb/indt-Q2-2026-release.pdf",
+      "bytes": 653036
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
      "co": "gf-swx",
      "label": "H1 2026 results",
      "expected": "2026-07-17",
@@ -1663,6 +1952,29 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "vacn-swx",
+     "label": "Q2 / H1 2026 results",
+     "expected": "2026-07-22",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-22",
+     "release": {
+      "url": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/half-year-report/2026/vat-media-release-half-year-2026-results-en.pdf",
+      "file": "reports/rb/vacn-Q2-2026-release.pdf",
+      "bytes": 286671
+     },
+     "deck": {
+      "url": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/half-year-report/2026/vat-q2-half-year-2026-presentation.pdf",
+      "file": "reports/rb/vacn-Q2-2026-deck.pdf",
+      "bytes": 1131402
+     },
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
+    },
+    {
      "co": "hon-us",
      "label": "Q2 2026 results",
      "expected": "2026-07-23",
@@ -1678,6 +1990,25 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2"
+     ]
+    },
+    {
+     "co": "besi-ams",
+     "label": "Q2 / H1 2026 results",
+     "expected": "2026-07-23",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-23",
+     "release": {
+      "url": "https://www.besi.com/fileadmin/user_upload/PR_Q2-2026.pdf",
+      "file": "reports/rb/besi-Q2-2026-release.pdf",
+      "bytes": 273154
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
      ]
     },
     {
@@ -1730,6 +2061,28 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2"
+     ]
+    },
+    {
+     "co": "lr-par",
+     "label": "H1 2026 results",
+     "expected": "2026-07-29",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-29",
+     "release": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2026/6m/Legrand_Press_Release_Results_6M2026_1785247989.pdf",
+      "file": "reports/rb/lr-Q2-2026-release.pdf",
+      "bytes": 381510
+     },
+     "deck": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2026/6m/Legrand_Slideshow_H12026_EN%20_1785247986.pdf",
+      "file": "reports/rb/lr-Q2-2026-deck.pdf",
+      "bytes": 6715937
+     },
+     "card": null,
+     "cover": [
+      "H1"
      ]
     },
     {
@@ -1819,6 +2172,40 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "oerl-swx",
+     "label": "H1 2026 results",
+     "expected": "2026-08-06",
+     "status": "published",
+     "note": null,
+     "published": "2026-08-06",
+     "release": {
+      "url": "https://www.oerlikon.com/ecoma/files/Oerlikon_InterimReportHY2026.pdf?download=true",
+      "file": "reports/rb/oerl-Q2-2026-release.pdf",
+      "bytes": 596166
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
+     "co": "tweka-ams",
+     "label": "H1 2026 results",
+     "expected": "2026-08-11",
+     "status": "published",
+     "note": null,
+     "published": "2026-08-11",
+     "release": {
+      "url": "https://storage.tkhgroup.com/cms/assets/TKH_H1_2026_Results_Release_991059911b.pdf"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "amat-us",
      "label": "Q3 FY2026 results (quarter to Jul)",
      "expected": "2026-08-13",
@@ -1857,27 +2244,20 @@ window.MV_RB = {
     {
      "co": "gebn-swx",
      "label": "Q2 / H1 2026 results",
-     "expected": null,
-     "status": "collecting",
+     "expected": "2026-08-19",
+     "status": "published",
      "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "atco-a-ome",
-     "label": "Q2 2026 report (January–June)",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
+     "published": "2026-08-19",
+     "release": {
+      "url": "https://www.geberit.com/assets/downloads/media-releases/2026/media-release-first-half-year-2026.pdf",
+      "file": "reports/rb/gebn-Q2-2026-release.pdf",
+      "bytes": 155947
+     },
+     "deck": {
+      "url": "https://www.geberit.com/assets/downloads/presentations/2026/investor-presentation-h1-2026.pdf",
+      "file": "reports/rb/gebn-Q2-2026-deck.pdf",
+      "bytes": 571320
+     },
      "card": null,
      "cover": [
       "Q2",
@@ -1891,127 +2271,13 @@ window.MV_RB = {
      "status": "collecting",
      "note": null,
      "published": null,
-     "release": null,
+     "release": {
+      "url": "https://www.valeo.com/en/press-release-h1-2026-results/"
+     },
      "deck": null,
      "card": null,
      "cover": [
       "H1"
-     ]
-    },
-    {
-     "co": "indt-ome",
-     "label": "Interim report Q2 2026 (January–June)",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "abbn-swx",
-     "label": "Q2 / H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "tweka-ams",
-     "label": "H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "oerl-swx",
-     "label": "H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "vacn-swx",
-     "label": "Q2 / H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "besi-ams",
-     "label": "Q2 / H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "asml-ams",
-     "label": "Q2 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     }
    ]
@@ -2091,9 +2357,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-20",
      "release": {
-      "url": "https://www.abb.com/global/en/news/139696/q3-2026-results",
+      "url": "https://library.e.abb.com/public/8954633d5ea54a4fb35da2ddbd1834f7/ABB-Q3-2026-press-release-English.pdf",
       "file": "reports/rb/abbn-Q3-2026-release.pdf",
-      "bytes": 55921
+      "bytes": 726394
      },
      "deck": null,
      "card": null,
@@ -2127,11 +2393,15 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-22",
      "release": {
-      "url": "https://www.atlascopcogroup.com/en/media/press-releases/2026/2026-q3",
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20261022-en-q3-2026-dd.pdf",
       "file": "reports/rb/atco-Q3-2026-release.pdf",
-      "bytes": 45114
+      "bytes": 516390
      },
-     "deck": null,
+     "deck": {
+      "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/quarterly-results-presentation-q3-2026-en.pdf",
+      "file": "reports/rb/atco-Q3-2026-deck.pdf",
+      "bytes": 3457530
+     },
      "card": null,
      "cover": [
       "Q3"
@@ -2179,9 +2449,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-22",
      "release": {
-      "url": "https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/",
+      "url": "https://www.besi.com/fileadmin/user_upload/PR_Q3-2026.pdf",
       "file": "reports/rb/besi-Q3-2026-release.pdf",
-      "bytes": 60712
+      "bytes": 285586
      },
      "deck": null,
      "card": null,
@@ -2201,7 +2471,11 @@ window.MV_RB = {
       "file": "reports/rb/indt-Q3-2026-release.pdf",
       "bytes": 676568
      },
-     "deck": null,
+     "deck": {
+      "url": "https://storage.mfn.se/a/indutrade/4fd1523c-b096-4f12-acd0-3279ffadd062/webcast-q3-2026.pdf",
+      "file": "reports/rb/indt-Q3-2026-deck.pdf",
+      "bytes": 1627215
+     },
      "card": null,
      "cover": [
       "Q3"
@@ -2267,7 +2541,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-29",
      "release": {
-      "url": "https://www.oerlikon.com/en/about-us/media/press-releases/third-quarter-2026-trading-update/"
+      "url": "https://www.oerlikon.com/ecoma/files/20261029_Oerlikon_News_Release_Q3_26.pdf?download=true",
+      "file": "reports/rb/oerl-Q3-2026-release.pdf",
+      "bytes": 130371
      },
      "deck": null,
      "card": null,
@@ -2341,7 +2617,11 @@ window.MV_RB = {
       "file": "reports/rb/lr-Q3-2026-release.pdf",
       "bytes": 390113
      },
-     "deck": null,
+     "deck": {
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2026/9m/Legrand_Slideshow_9M2026_EN_1793791549.pdf",
+      "file": "reports/rb/lr-Q3-2026-deck.pdf",
+      "bytes": 9618714
+     },
      "card": null,
      "cover": [
       "9M"
