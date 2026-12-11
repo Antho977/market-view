@@ -313,7 +313,7 @@ table.recs td { white-space: normal; text-align: left; }
     <div class="ar-head" id="rbHead"></div>
     <div class="scroll"><table class="rk ar" id="rbTbl"></table></div>
     <div class="ar-card" id="rbCard" hidden></div>
-    <p class="note">For each Aalberts publication (Q1, H1, Q3 and full-year results), the peers' results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. “Before Aalberts” = released before our own publication.</p>
+    <p class="note">For each Aalberts publication (Q1, Q2 / H1 and Q3), the peers' publications covering the same calendar quarter are shown under the company’s own name (some have a fiscal year that ends in June or October; half-yearly reporters publish nothing for Q1 and Q3). Their results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. “Before Aalberts” = released before our own publication.</p>
   </section>
 
   <section class="slide" id="rbDraft" aria-labelledby="rdTitle">
@@ -440,14 +440,14 @@ function draw() {
   $("rbPer").innerHTML = B.periods.map(p => `<button type="button" data-p="${esc(p.k)}" aria-pressed="${p.k === per}">${esc(p.label)}</button>`).join("");
   const p = P(), pre = p.peers.filter(x => before(p, x)), done = pre.filter(x => x.published).length;
   const days = p.aalb ? Math.round((new Date(p.aalb.date) - new Date(today)) / 864e5) : null;
-  $("rbHead").innerHTML = p.aalb ? `<span><b>${esc(fd(p.aalb.date))}</b> Aalberts ${esc(p.aalb.label)}${days >= 0 ? ` · ${days} days to go` : " · published"}</span><span><b>${done} of ${pre.length}</b> peer publications due before ours are out</span><span>Updated ${esc(fd(B.updated))}</span>`
+  $("rbHead").innerHTML = p.aalb ? `<span>Quarter covered: <b>${esc(p.covers || "")}</b></span><span><b>${esc(fd(p.aalb.date))}</b> Aalberts ${esc(p.aalb.label)}${p.aalb.status === "estimated" ? " (estimated)" : ""}${days >= 0 ? ` · ${days} days to go` : " · published"}</span>${pre.length ? `<span><b>${done} of ${pre.length}</b> peer publications due before ours are out</span>` : `<span>Peer dates are being collected (checked every Monday)</span>`}<span>Updated ${esc(fd(B.updated))}</span>`
     : `<span><b>Date not announced yet</b> for the Aalberts ${esc(p.label)} publication: peers are listed as their dates are confirmed.</span><span>Updated ${esc(fd(B.updated))}</span>`;
   const docBtns = (key, x) => { const b = []; if (x.card) b.push(`<button type="button" class="btn" data-card="${key}">Reading card</button>`);
     [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const d = x[f] || {}; if (okFile(d.file)) b.push(`<button type="button" class="btn" data-dl="${esc(d.file)}">${l} PDF</button>`); else if (okUrl(d.url)) b.push(`<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${l} (official link)</a>`); });
     return `<span class="ar-acts">${b.join("")}</span>`; };
   $("rbTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Publication</th><th class="l">Status</th><th></th></tr></thead><tbody>` +
-    p.peers.map(x => { const st = x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
-      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}</td><td class="l">${st}</td><td>${docBtns(per + ":" + x.co, x)}</td></tr>`; }).join("") + "</tbody>";
+    p.peers.map(x => { const st = x.status === "none" ? '<span class="pill late">No publication</span>' : x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
+      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}${x.note ? `<span class="sub">${esc(x.note)}</span>` : ""}</td><td class="l">${st}</td><td>${docBtns(per + ":" + x.co, x)}</td></tr>`; }).join("") + "</tbody>";
   card(); drafts(); review();
 }
 const list = (t, a) => a && a.length ? `<div class="ar-box"><b class="t">${t}</b><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
