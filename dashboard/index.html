@@ -178,7 +178,7 @@ table.ar { max-width: none; }
 table.ar td { vertical-align: top; }
 table.ar td.l .sub { display: block; font-size: 10.5px; color: var(--muted); }
 .pill { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 1px 6px; margin-right: 4px; }
-.pill.pub { background: #00875a; color: #fff; } .pill.exp { background: var(--blush); color: var(--ink-strong); } .pill.late { background: #e6e6e6; color: var(--muted); } .pill.pre { border: 1px solid var(--red); color: var(--red); }
+.pill.pub { background: #00875a; color: #fff; } .pill.exp { background: var(--blush); color: var(--ink-strong); } .pill.late { background: #e6e6e6; color: var(--muted); } .pill.pre { border: 1px solid var(--red); color: var(--red); } .pill.cov { background: #f2f2f2; color: var(--ink-strong); margin: 0 0 0 2px; }
 .ar-acts { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .ar-card[hidden] { display: none; }
 .ar-card { border: 1px solid var(--blush); border-radius: 4px; padding: 12px 14px; display: grid; gap: 10px; }
@@ -313,7 +313,7 @@ table.recs td { white-space: normal; text-align: left; }
     <div class="ar-head" id="rbHead"></div>
     <div class="scroll"><table class="rk ar" id="rbTbl"></table></div>
     <div class="ar-card" id="rbCard" hidden></div>
-    <p class="note">For each Aalberts publication (Q1, Q2 / H1 and Q3), the peers' publications covering the same calendar quarter are shown under the company’s own name (some have a fiscal year that ends in June or October; half-yearly reporters publish nothing for Q1 and Q3). Their results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. “Before Aalberts” = released before our own publication.</p>
+    <p class="note">For each Aalberts publication (Q1, Q2 / H1 and Q3), the peers' publications covering the same calendar quarter are shown under the company’s own name (some have a fiscal year that ends in June or October; half-yearly reporters publish nothing for Q1 and Q3). Grey tags show what each publication contains: many companies publish Q2 and H1 together. Their results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. “Before Aalberts” = released before our own publication.</p>
   </section>
 
   <section class="slide" id="rbDraft" aria-labelledby="rdTitle">
@@ -447,7 +447,7 @@ function draw() {
     return `<span class="ar-acts">${b.join("")}</span>`; };
   $("rbTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Publication</th><th class="l">Status</th><th></th></tr></thead><tbody>` +
     p.peers.map(x => { const st = x.status === "none" ? '<span class="pill late">No publication</span>' : x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
-      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}${x.note ? `<span class="sub">${esc(x.note)}</span>` : ""}</td><td class="l">${st}</td><td>${docBtns(per + ":" + x.co, x)}</td></tr>`; }).join("") + "</tbody>";
+      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${(x.cover || []).map(c => ` <span class="pill cov">${esc(c)}</span>`).join("")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}${x.note ? `<span class="sub">${esc(x.note)}</span>` : ""}</td><td class="l">${st}</td><td>${docBtns(per + ":" + x.co, x)}</td></tr>`; }).join("") + "</tbody>";
   card(); drafts(); review();
 }
 const list = (t, a) => a && a.length ? `<div class="ar-box"><b class="t">${t}</b><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";

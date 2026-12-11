@@ -1,6 +1,6 @@
 /* Results benchmark (Market View). Maintained by Claude (daily and weekly tasks).
    periods[] = Aalberts reporting moments by calendar quarter covered: k (Q1-2027, Q2-2027 = Q2 / H1, Q3-2027), label, covers, aalb {date, label, status} (null = date not announced yet),
-   peers[] { co, label (the company’s own name for the publication covering that quarter, null = none), note (fiscal year offset, half-yearly reporter), status none = no publication for that quarter, expected, status (confirmed/estimated), published, release {url, file}, deck {url, file}, card } — official documents only;
+   peers[] { co, label (the company’s own name for the publication covering that quarter, null = none), note (fiscal year offset, half-yearly reporter), cover[] (what the publication contains: Q1, Q2, H1, Q3, 9M, FY — Q2 and H1 often come together), status none = no publication for that quarter, expected, status (confirmed/estimated), published, release {url, file}, deck {url, file}, card } — official documents only;
      file = served copy under reports/rb/, url = official link.
    card = { summary, structure[] (how the release / presentation is organised), messages[], outlook[] (guidance and targets, exact wording), wording[] (phrasing worth borrowing), kpis[] }.
    reviews[] (newest first) = comparisons of an uploaded Aalberts draft (redacted) with the peer documents of the same period:
@@ -29,7 +29,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "imi-lon",
@@ -40,7 +43,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "mli-us",
@@ -51,7 +57,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "wts-us",
@@ -62,7 +71,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "atco-a-ome",
@@ -73,7 +85,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "hon-us",
@@ -84,7 +99,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "fr-par",
@@ -95,7 +113,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "indt-ome",
@@ -106,7 +127,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "abbn-swx",
@@ -117,7 +141,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "tweka-ams",
@@ -128,7 +155,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "oerl-swx",
@@ -139,7 +169,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "lr-par",
@@ -150,7 +183,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "mksi-us",
@@ -161,7 +197,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "uctt-us",
@@ -172,7 +211,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "vacn-swx",
@@ -183,7 +225,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "besi-ams",
@@ -194,7 +239,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "lrcx-us",
@@ -205,7 +253,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "amat-us",
@@ -216,7 +267,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "klac-us",
@@ -227,7 +281,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "asml-ams",
@@ -238,7 +295,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
     },
     {
      "co": "gf-swx",
@@ -309,14 +369,18 @@ window.MV_RB = {
    "peers": [
     {
      "co": "gebn-swx",
-     "label": "H1 2027 results",
+     "label": "Q2 / H1 2027 results",
      "expected": null,
      "status": null,
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
     },
     {
      "co": "gf-swx",
@@ -327,7 +391,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "imi-lon",
@@ -338,7 +405,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "bean-swx",
@@ -349,7 +419,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "mli-us",
@@ -360,7 +433,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "wts-us",
@@ -371,7 +447,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "rwc-asx",
@@ -382,18 +461,25 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "FY"
+     ]
     },
     {
      "co": "atco-a-ome",
-     "label": "Q2 2027 report",
+     "label": "Q2 2027 report (January–June)",
      "expected": null,
      "status": null,
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
     },
     {
      "co": "hon-us",
@@ -404,7 +490,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "boy-lon",
@@ -415,7 +504,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "fr-par",
@@ -426,29 +518,40 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "indt-ome",
-     "label": "Interim report Q2 2027",
+     "label": "Interim report Q2 2027 (January–June)",
      "expected": null,
      "status": null,
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
     },
     {
      "co": "abbn-swx",
-     "label": "Q2 2027 results",
+     "label": "Q2 / H1 2027 results",
      "expected": null,
      "status": null,
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
     },
     {
      "co": "tweka-ams",
@@ -459,7 +562,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "oerl-swx",
@@ -470,7 +576,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "lr-par",
@@ -481,7 +590,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "mksi-us",
@@ -492,7 +604,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "e28-ses",
@@ -503,7 +618,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "H1"
+     ]
     },
     {
      "co": "uctt-us",
@@ -514,29 +632,40 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "vacn-swx",
-     "label": "H1 2027 results",
+     "label": "Q2 / H1 2027 results",
      "expected": null,
      "status": null,
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
     },
     {
      "co": "besi-ams",
-     "label": "Q2 2027 results",
+     "label": "Q2 / H1 2027 results",
      "expected": null,
      "status": null,
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ]
     },
     {
      "co": "lrcx-us",
@@ -547,7 +676,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "amat-us",
@@ -558,7 +690,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "klac-us",
@@ -569,7 +704,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     },
     {
      "co": "asml-ams",
@@ -580,7 +718,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
     }
    ]
   },
@@ -603,7 +744,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "vacn-swx",
@@ -614,7 +758,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "mli-us",
@@ -625,7 +772,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "abbn-swx",
@@ -636,7 +786,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "lrcx-us",
@@ -647,7 +800,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "atco-a-ome",
@@ -658,7 +814,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "hon-us",
@@ -669,7 +828,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "fr-par",
@@ -680,7 +842,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "besi-ams",
@@ -691,7 +856,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "indt-ome",
@@ -702,7 +870,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "uctt-us",
@@ -713,7 +884,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "klac-us",
@@ -724,7 +898,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "imi-lon",
@@ -735,7 +912,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "oerl-swx",
@@ -746,7 +926,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "wts-us",
@@ -757,7 +940,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "mksi-us",
@@ -768,7 +954,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "tweka-ams",
@@ -779,7 +968,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "amat-us",
@@ -790,7 +982,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
     },
     {
      "co": "gebn-swx",
@@ -801,7 +996,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "9M"
+     ]
     },
     {
      "co": "lr-par",
@@ -812,7 +1010,10 @@ window.MV_RB = {
      "published": null,
      "release": null,
      "deck": null,
-     "card": null
+     "card": null,
+     "cover": [
+      "9M"
+     ]
     },
     {
      "co": "gf-swx",
