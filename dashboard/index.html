@@ -179,6 +179,13 @@ table.ar td { vertical-align: top; }
 table.ar td.l .sub { display: block; font-size: 10.5px; color: var(--muted); }
 .pill { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 1px 6px; margin-right: 4px; }
 .pill.pub { background: #00875a; color: #fff; } .pill.exp { background: var(--blush); color: var(--ink-strong); } .pill.late { background: #e6e6e6; color: var(--muted); } .pill.pre { border: 1px solid var(--red); color: var(--red); } .pill.cov { background: #f2f2f2; color: var(--ink-strong); margin: 0 0 0 2px; }
+table.rb td { vertical-align: top; padding: 8px 6px; }
+table.rb tbody tr:hover td { background: #fafafa; } table.rb tr.self td, table.rb tr.self:hover td { background: var(--tint); }
+table.rb td.docs { min-width: 230px; } table.rb td.srcs { min-width: 150px; }
+.doc-line { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; } .doc-line + .doc-line { margin-top: 5px; }
+.doc-line .tag { min-width: 82px; text-align: center; }
+.btn.sm { font-size: 11px; padding: 3px 8px; min-height: 24px; }
+.srcs a { display: block; color: var(--ink); font-size: 11px; line-height: 1.7; } .srcs a:hover { color: var(--red); }
 .ar-acts { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .ar-card[hidden] { display: none; }
 .ar-card { border: 1px solid var(--blush); border-radius: 4px; padding: 12px 14px; display: grid; gap: 10px; }
@@ -311,9 +318,13 @@ table.recs td { white-space: normal; text-align: left; }
     <h2 class="stitle" id="rbTitle"><b>Results benchmark</b><span class="pipe">|</span>peer publications before ours</h2>
     <div><div class="seg" id="rbPer" role="group" aria-label="Reporting period"></div></div>
     <div class="ar-head" id="rbHead"></div>
-    <div class="scroll"><table class="rk ar" id="rbTbl"></table></div>
+    <div class="scroll"><table class="rk ar rb" id="rbTbl"></table></div>
+    <div class="viewer" id="rbView" hidden>
+      <div class="viewer-bar"><b id="rbvTitle"></b><span class="note" id="rbvInfo" role="status"></span><span style="flex:1"></span><button type="button" class="btn" id="rbvDl">Download</button><button type="button" class="btn ghost" id="rbvClose">Close</button></div>
+      <div class="viewer-pages" id="rbvPages"></div>
+    </div>
     <div class="ar-card" id="rbCard" hidden></div>
-    <p class="note">For each Aalberts publication (Q1, Q2 / H1 and Q3), the peers' publications covering the same calendar quarter are shown under the company’s own name (some have a fiscal year that ends in June or October; half-yearly reporters publish nothing for Q1 and Q3). Grey tags show what each publication contains: many companies publish Q2 and H1 together. Their results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. “Before Aalberts” = released before our own publication.</p>
+    <p class="note">For each Aalberts publication (Q1, Q2 / H1 and Q3), the peers' publications covering the same calendar quarter are shown under the company’s own name (some have a fiscal year that ends in June or October; half-yearly reporters publish nothing for Q1 and Q3). Grey tags show what each publication contains: many companies publish Q2 and H1 together. Their results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). View opens our copy of the official document on this page; Download saves it. The Sources column links to the document on the company’s own website and to its investor relations page. “Before Aalberts” = released before our own publication.</p>
   </section>
 
   <section class="slide" id="rbDraft" aria-labelledby="rdTitle">
@@ -434,6 +445,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem("mv.rb." + k); 
 const upcoming = (B.periods.find(p => p.aalb && p.aalb.date >= today) || B.periods[0]).k;
 let per = store.get("per", upcoming); if (!B.periods.some(p => p.k === per)) per = upcoming;
 let dl = null, cardKey = null, prio = "All";
+const IR = {}; ((window.MV_CAL && window.MV_CAL.events) || []).forEach(e => { if (!IR[e.co] && okUrl(e.src)) IR[e.co] = e.src; });
 const P = () => B.periods.find(p => p.k === per);
 const before = (p, x) => p.aalb && x.expected && x.expected < p.aalb.date;
 function draw() {
@@ -442,12 +454,22 @@ function draw() {
   const days = p.aalb ? Math.round((new Date(p.aalb.date) - new Date(today)) / 864e5) : null;
   $("rbHead").innerHTML = p.aalb ? `<span>Quarter covered: <b>${esc(p.covers || "")}</b></span><span><b>${esc(fd(p.aalb.date))}</b> Aalberts ${esc(p.aalb.label)}${p.aalb.status === "estimated" ? " (estimated)" : ""}${days >= 0 ? ` · ${days} days to go` : " · published"}</span>${pre.length ? `<span><b>${done} of ${pre.length}</b> peer publications due before ours are out</span>` : `<span>Peer dates are being collected (checked every Monday)</span>`}<span>Updated ${esc(fd(B.updated))}</span>`
     : `<span><b>Date not announced yet</b> for the Aalberts ${esc(p.label)} publication: peers are listed as their dates are confirmed.</span><span>Updated ${esc(fd(B.updated))}</span>`;
-  const docBtns = (key, x) => { const b = []; if (x.card) b.push(`<button type="button" class="btn" data-card="${key}">Reading card</button>`);
-    [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const d = x[f] || {}; if (okFile(d.file)) b.push(`<button type="button" class="btn" data-dl="${esc(d.file)}">${l} PDF</button>`); else if (okUrl(d.url)) b.push(`<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${l} (official link)</a>`); });
-    return `<span class="ar-acts">${b.join("")}</span>`; };
-  $("rbTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Publication</th><th class="l">Status</th><th></th></tr></thead><tbody>` +
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const kb = n => n ? `<span class="muted" style="font-size:10.5px">PDF, ${Math.max(1, Math.round(n / 1024)).toLocaleString("en-US")} KB</span>` : "";
+  const docs = (key, x) => { const L = [];
+    [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const d = x[f] || {}, t = `${name(x.co)} · ${x.label || ""} · ${l}`;
+      if (okFile(d.file)) L.push(`<div class="doc-line"><span class="tag">${l}</span><button type="button" class="btn sm" data-view="${esc(d.file)}" data-title="${esc(t)}">View</button><button type="button" class="btn sm ghost" data-dl="${esc(d.file)}">Download</button>${kb(d.bytes)}</div>`);
+      else if (okUrl(d.url)) L.push(`<div class="doc-line"><span class="tag">${l}</span><span class="muted" style="font-size:11px">copy being collected</span></div>`); });
+    if (x.card) L.push(`<div class="doc-line"><span class="tag ir">Reading card</span><button type="button" class="btn sm" data-card="${key}">Open</button></div>`);
+    return L.join("") || `<span class="muted" style="font-size:11px">${x.status === "none" ? "–" : "Not published yet"}</span>`; };
+  const srcs = x => { const a = [];
+    [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const u = okUrl((x[f] || {}).url); if (u) a.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${l}: ${esc(host(u))} ›</a>`); });
+    const ir = IR[x.co]; if (ir) a.push(`<a href="${esc(ir)}" target="_blank" rel="noopener">Investor relations ›</a>`);
+    return a.join("") || '<span class="muted">–</span>'; };
+  const aRow = p.aalb ? `<tr class="self"><td class="l"><b>Aalberts</b></td><td class="l">${esc(p.aalb.label)}</td><td class="l"><span class="pill ${p.aalb.date <= today ? "pub" : "pre"}">${p.aalb.date <= today ? "Published" : p.aalb.status === "estimated" ? "Estimated" : "Expected"} ${esc(fd(p.aalb.date))}</span></td><td class="l docs"><span class="muted" style="font-size:11px">Our draft: see below</span></td><td class="l srcs">${IR["aalb-ams"] ? `<a href="${esc(IR["aalb-ams"])}" target="_blank" rel="noopener">Investor relations ›</a>` : ""}</td></tr>` : "";
+  $("rbTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Publication</th><th class="l">Status</th><th class="l">Documents</th><th class="l">Sources</th></tr></thead><tbody>` + aRow +
     p.peers.map(x => { const st = x.status === "none" ? '<span class="pill late">No publication</span>' : x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
-      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${(x.cover || []).map(c => ` <span class="pill cov">${esc(c)}</span>`).join("")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}${x.note ? `<span class="sub">${esc(x.note)}</span>` : ""}</td><td class="l">${st}</td><td>${docBtns(per + ":" + x.co, x)}</td></tr>`; }).join("") + "</tbody>";
+      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${(x.cover || []).map(c => ` <span class="pill cov">${esc(c)}</span>`).join("")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}${x.note ? `<span class="sub">${esc(x.note)}</span>` : ""}</td><td class="l">${st}</td><td class="l docs">${docs(per + ":" + x.co, x)}</td><td class="l srcs">${srcs(x)}</td></tr>`; }).join("") + "</tbody>";
   card(); drafts(); review();
 }
 const list = (t, a) => a && a.length ? `<div class="ar-box"><b class="t">${t}</b><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
@@ -470,9 +492,31 @@ async function save(path, btn) {
 $("rbPer").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (!b) return; per = b.dataset.p; store.set("per", per); draw(); });
 document.addEventListener("click", e => {
   const c = e.target.closest("#rbTbl [data-card]"); if (c) { cardKey = c.dataset.card; card(); $("rbCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+  const v = e.target.closest("#rbTbl [data-view]"); if (v) { view(v.dataset.view, v.dataset.title); return; }
   const d = e.target.closest("#rbTbl [data-dl], #rvBox2 [data-dl]"); if (d) { save(d.dataset.dl, d); return; }
   const f = e.target.closest("#rvBox2 [data-prio]"); if (f) { prio = f.dataset.prio; review(); }
 });
+/* in-page viewer for the peer documents (the frame does not open new tabs) */
+let pdfLib = null, viewing = null;
+const addJs = src => new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+const getPdf = () => pdfLib || (pdfLib = (async () => { const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  if (!(window["pdfjs-dist/build/pdf"] || window.pdfjsLib)) { await addJs(base + "pdf.worker.min.js"); await addJs(base + "pdf.min.js"); }
+  const lib = window["pdfjs-dist/build/pdf"] || window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js"; return lib; })().catch(e => { pdfLib = null; throw e; }));
+async function view(path, title) {
+  const box = $("rbView"), pages = $("rbvPages"), me = viewing = { path };
+  box.hidden = false; $("rbvTitle").textContent = title || path.split("/").pop(); $("rbvInfo").textContent = "Loading…"; pages.innerHTML = "";
+  box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  try { const [lib, buf] = await Promise.all([getPdf(), fetch(path).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]);
+    const pdf = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise; if (viewing !== me) return;
+    $("rbvInfo").textContent = pdf.numPages + " page" + (pdf.numPages === 1 ? "" : "s");
+    const w = Math.min(1100, pages.clientWidth - 28) || 900;
+    for (let i = 1; i <= pdf.numPages; i++) { const pg = await pdf.getPage(i), v1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(3, (w / v1.width) * (window.devicePixelRatio || 1)) });
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; c.setAttribute("aria-label", "Page " + i); pages.appendChild(c);
+      await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; if (viewing !== me) return; }
+  } catch (e) { if (viewing === me) $("rbvInfo").textContent = "This document cannot be shown here: use Download to open it on your computer."; }
+}
+$("rbvClose").addEventListener("click", () => { viewing = null; $("rbView").hidden = true; $("rbvPages").innerHTML = ""; });
+$("rbvDl").addEventListener("click", ev => { if (viewing) save(viewing.path, ev.currentTarget); });
 function review() {
   const R = (B.reviews || []).filter(r => r.period === per), r = R[0];
   $("rdSub").textContent = "annotated comparison · " + P().label;
