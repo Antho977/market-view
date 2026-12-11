@@ -305,6 +305,34 @@ table.recs td { white-space: normal; text-align: left; }
     <div class="brief" id="brief" aria-live="polite" hidden></div>
   </section>
 
+  <h2 class="part" id="annual">Annual report benchmark</h2>
+  <section class="slide" id="arPeers" aria-labelledby="arTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="arTitle"><b>Annual report benchmark</b><span class="pipe">|</span>peer reports before our FY 2026 report</h2>
+    <div class="ar-head" id="arHead"></div>
+    <div class="scroll"><table class="rk ar" id="arTbl"></table></div>
+    <div class="ar-card" id="arCard" hidden></div>
+    <p class="note">Reports are collected automatically from the companies' official websites and regulatory filings as soon as they are released, with a reading card for each (structure, key themes, targets and outlook wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. The FY 2025 annual report of each peer is the baseline for structure. “Before 23 Feb” = released before the Aalberts FY 2026 results.</p>
+  </section>
+
+  <section class="slide" id="arDraft" aria-labelledby="drTitle">
+    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
+    <h2 class="stitle" id="drTitle"><b>Our draft</b><span class="pipe">|</span>comparison and recommendations</h2>
+    <details class="addbox" id="drAdd" hidden>
+      <summary>Upload the latest draft (redacted)</summary>
+      <form id="drForm" novalidate>
+        <div class="addgrid">
+          <label class="ctl">PDF file <input type="file" id="drFile" accept="application/pdf,.pdf" required></label>
+          <label class="ctl">Version name <input type="text" id="drName" maxlength="100" placeholder="e.g. Annual report 2026 – draft v3"></label>
+        </div>
+        <div class="lib-filters"><button type="submit" class="btn primary" id="drSave">Upload the draft</button><span class="msg" id="drMsg" role="status"></span></div>
+      </form>
+      <p class="note">PDF only (export Word as PDF first), up to 32 MB. Redact figures and anything sensitive before uploading. The comparison runs the same evening (or ask Claude in the chat to run it now).</p>
+    </details>
+    <div id="drList"></div>
+    <div id="rvBox"></div>
+  </section>
+
   <h2 class="part" id="reports">Report library</h2>
   <section class="slide" id="library" aria-labelledby="libTitle">
     <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
@@ -335,34 +363,6 @@ table.recs td { white-space: normal; text-align: left; }
       <div class="viewer-pages" id="pdfPages"></div>
     </div>
     <p class="note" id="libNote">Documents published with the dashboard are listed first; documents added here are kept with the dashboard for everyone it is shared with.</p>
-  </section>
-
-  <h2 class="part" id="annual">Annual report benchmark</h2>
-  <section class="slide" id="arPeers" aria-labelledby="arTitle">
-    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
-    <h2 class="stitle" id="arTitle"><b>Annual report benchmark</b><span class="pipe">|</span>peer reports before our FY 2026 report</h2>
-    <div class="ar-head" id="arHead"></div>
-    <div class="scroll"><table class="rk ar" id="arTbl"></table></div>
-    <div class="ar-card" id="arCard" hidden></div>
-    <p class="note">Reports are collected automatically from the companies' official websites and regulatory filings as soon as they are released, with a reading card for each (structure, key themes, targets and outlook wording, KPIs). The FY 2025 annual report of each peer is the baseline for structure. “Before 23 Feb” = released before the Aalberts FY 2026 results.</p>
-  </section>
-
-  <section class="slide" id="arDraft" aria-labelledby="drTitle">
-    <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
-    <h2 class="stitle" id="drTitle"><b>Our draft</b><span class="pipe">|</span>comparison and recommendations</h2>
-    <details class="addbox" id="drAdd" hidden>
-      <summary>Upload the latest draft (redacted)</summary>
-      <form id="drForm" novalidate>
-        <div class="addgrid">
-          <label class="ctl">PDF file <input type="file" id="drFile" accept="application/pdf,.pdf" required></label>
-          <label class="ctl">Version name <input type="text" id="drName" maxlength="100" placeholder="e.g. Annual report 2026 – draft v3"></label>
-        </div>
-        <div class="lib-filters"><button type="submit" class="btn primary" id="drSave">Upload the draft</button><span class="msg" id="drMsg" role="status"></span></div>
-      </form>
-      <p class="note">PDF only (export Word as PDF first), up to 32 MB. Redact figures and anything sensitive before uploading. The comparison runs the same evening (or ask Claude in the chat to run it now).</p>
-    </details>
-    <div id="drList"></div>
-    <div id="rvBox"></div>
   </section>
 
   <h2 class="part" id="data">Data</h2>
@@ -435,7 +435,7 @@ function head() {
 }
 function fileBtns(key, r) {
   const u = okUrl(r.url), f = r.file && /^reports\/[\w./-]+$/.test(r.file) ? r.file : "";
-  return `<span class="ar-acts">${r.card ? `<button type="button" class="btn" data-card="${key}">Reading card</button>` : ""}${f ? `<button type="button" class="btn" data-dl="${esc(f)}">Download</button>` : ""}${u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Official link</a>` : ""}</span>`;
+  return `<span class="ar-acts">${r.card ? `<button type="button" class="btn" data-card="${key}">Reading card</button>` : ""}${f ? `<button type="button" class="btn" data-dl="${esc(f)}">Download PDF</button>` : ""}${u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Official link</a>` : ""}</span>`;
 }
 function table() {
   $("arTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">FY 2026 release</th><th class="l">Status</th><th></th><th class="l">Baseline: latest annual report</th><th></th></tr></thead><tbody>` +

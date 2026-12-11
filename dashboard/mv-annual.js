@@ -22,10 +22,46 @@ window.MV_AR = {
     "card": null
    },
    "ar25": {
-    "title": null,
-    "url": null,
-    "file": null,
-    "card": null
+    "title": "Annual Report 2025",
+    "published": "2026-03-12",
+    "url": "https://www.geberit.com/assets/downloads/publications/2026/annual_report_2025_en.pdf",
+    "file": "reports/ar/gebn-swx-ar25.pdf",
+    "card": {
+     "summary": "One 285-page PDF in three parts (Business Report, Financials, Sustainability), also published online; built around strategy, medium-term goals and a detailed operational review before governance and remuneration.",
+     "structure": [
+      "Business Report: year at a glance (6 headline messages), editorial, 10-year key figures, share information, management structure",
+      "Business and financial review: strategy and goals (strategy, strategic success factors, medium-term goals, value-oriented management, risk management)",
+      "Operational review by function: market environment, net sales, results, financial structure, investments, employees, customers, innovation, procurement, production, logistics, environment, social responsibility, IT, compliance",
+      "Outlook 2026 at the end of the business review, then Corporate Governance and Remuneration Report",
+      "Financials, then a full Sustainability report under ESRS (double materiality, impacts/risks/opportunities) with ESRS, GRI, SASB and SDG indexes"
+     ],
+     "themes": [
+      "Outperformance of a weak building market through new products and market share gains",
+      "Efficiency and productivity (+4% productivity at the sites) as a margin lever, one-off costs called out separately",
+      "Renovation as the main demand driver (around 60% of sales)",
+      "Growth initiatives outside Europe (e.g. India) and IT / digitalisation spending",
+      "CO2 strategy with an implicit internal CO2 price in investment decisions"
+     ],
+     "targets": [
+      "Medium term: net sales growth in local currencies of 4–6% on average over an economic cycle (market ~2% plus ~3% overperformance)",
+      "Average EBITDA margin of 28–30% and an industry-leading ROIC",
+      "Relative CO2 emissions down 5% per year on average",
+      "Capex around CHF 230 m per year over the next years; net debt up to 1.5x EBITDA considered manageable",
+      "Distribution: continuously increasing dividend combined with share buybacks"
+     ],
+     "wording": [
+      "“Year at a glance” page with six short headline boxes mixing financial, people and CO2 messages",
+      "Explains how the growth target is built (market growth plus overperformance) rather than giving a single figure",
+      "Outlook split into macro environment, building industry by region, currencies and cost inflation, then company initiatives",
+      "“Without one-off costs, operating margins would have increased”: separates one-offs from underlying performance"
+     ],
+     "kpis": [
+      "Net sales and growth in local currencies, EBITDA and EBITDA margin, ROIC",
+      "10-year key figures table",
+      "Productivity gain at the sites, employees, employee survey response rate",
+      "Relative CO2 emissions (−69.3% since 2015 for ceramics)"
+     ]
+    }
    }
   },
   {
