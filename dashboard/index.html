@@ -305,32 +305,34 @@ table.recs td { white-space: normal; text-align: left; }
     <div class="brief" id="brief" aria-live="polite" hidden></div>
   </section>
 
-  <h2 class="part" id="annual">Annual report benchmark</h2>
-  <section class="slide" id="arPeers" aria-labelledby="arTitle">
+  <h2 class="part" id="bench">Results benchmark</h2>
+  <section class="slide" id="rbPeers" aria-labelledby="rbTitle">
     <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
-    <h2 class="stitle" id="arTitle"><b>Annual report benchmark</b><span class="pipe">|</span>peer reports before our FY 2026 report</h2>
-    <div class="ar-head" id="arHead"></div>
-    <div class="scroll"><table class="rk ar" id="arTbl"></table></div>
-    <div class="ar-card" id="arCard" hidden></div>
-    <p class="note">Reports are collected automatically from the companies' official websites and regulatory filings as soon as they are released, with a reading card for each (structure, key themes, targets and outlook wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. The FY 2025 annual report of each peer is the baseline for structure. “Before 23 Feb” = released before the Aalberts FY 2026 results.</p>
+    <h2 class="stitle" id="rbTitle"><b>Results benchmark</b><span class="pipe">|</span>peer publications before ours</h2>
+    <div><div class="seg" id="rbPer" role="group" aria-label="Reporting period"></div></div>
+    <div class="ar-head" id="rbHead"></div>
+    <div class="scroll"><table class="rk ar" id="rbTbl"></table></div>
+    <div class="ar-card" id="rbCard" hidden></div>
+    <p class="note">For each Aalberts publication (Q1, H1, Q3 and full-year results), the peers' results releases and investor presentations are collected automatically from their official websites and regulatory filings as soon as they come out, with a reading card for each (structure, key messages, outlook and targets with their wording, KPIs). Download PDF saves our copy of the official document; Official link opens it on the company’s site. “Before Aalberts” = released before our own publication.</p>
   </section>
 
-  <section class="slide" id="arDraft" aria-labelledby="drTitle">
+  <section class="slide" id="rbDraft" aria-labelledby="rdTitle">
     <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
-    <h2 class="stitle" id="drTitle"><b>Our draft</b><span class="pipe">|</span>comparison and recommendations</h2>
-    <details class="addbox" id="drAdd" hidden>
-      <summary>Upload the latest draft (redacted)</summary>
-      <form id="drForm" novalidate>
+    <h2 class="stitle" id="rdTitle"><b>Our draft</b><span class="pipe">|</span><span id="rdSub">annotated comparison</span></h2>
+    <details class="addbox" id="rdAdd" hidden>
+      <summary>Upload our latest draft (redacted)</summary>
+      <form id="rdForm" novalidate>
         <div class="addgrid">
-          <label class="ctl">PDF file <input type="file" id="drFile" accept="application/pdf,.pdf" required></label>
-          <label class="ctl">Version name <input type="text" id="drName" maxlength="100" placeholder="e.g. Annual report 2026 – draft v3"></label>
+          <label class="ctl">PDF file <input type="file" id="rdFile" accept="application/pdf,.pdf" required></label>
+          <label class="ctl">Document <select id="rdKind"><option>Press release</option><option>Results presentation</option></select></label>
+          <label class="ctl">Version name <input type="text" id="rdName" maxlength="100" placeholder="e.g. FY 2026 press release – draft v3"></label>
         </div>
-        <div class="lib-filters"><button type="submit" class="btn primary" id="drSave">Upload the draft</button><span class="msg" id="drMsg" role="status"></span></div>
+        <div class="lib-filters"><button type="submit" class="btn primary" id="rdSave">Upload the draft</button><span class="msg" id="rdMsg" role="status"></span></div>
       </form>
-      <p class="note">PDF only (export Word as PDF first), up to 32 MB. Redact figures and anything sensitive before uploading. The comparison runs the same evening (or ask Claude in the chat to run it now).</p>
+      <p class="note">PDF only (export Word or PowerPoint as PDF first), up to 32 MB. Redact figures and anything sensitive before uploading. The draft is filed under the period selected above. The comparison runs the same evening (or ask Claude in the chat to run it now).</p>
     </details>
-    <div id="drList"></div>
-    <div id="rvBox"></div>
+    <div id="rdList"></div>
+    <div id="rvBox2"></div>
   </section>
 
   <h2 class="part" id="reports">Report library</h2>
@@ -415,94 +417,101 @@ table.recs td { white-space: normal; text-align: left; }
 <script src="mv-ev.js"></script>
 <script src="mv-library.js"></script>
 <script src="mv-briefs.js"></script>
-<script src="mv-annual.js"></script>
+<script src="mv-results-bench.js"></script>
 <script>
 (() => {
-const A = window.MV_AR, COS = (window.MV && window.MV.companies) || {};
-if (!A) return;
+const B = window.MV_RB, COS = (window.MV && window.MV.companies) || {};
+if (!B) return;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fd = s => { if (!/^\d{4}-\d{2}-\d{2}/.test(s || "")) return s || ""; const d = new Date(s.slice(0, 10) + "T00:00:00Z"); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const okUrl = u => /^https:\/\//.test(u || "") ? u : "";
+const okFile = f => /^reports\/[\w./-]+$/.test(f || "") ? f : "";
 const name = id => (COS[id] && COS[id].name) || id;
-let dl = null, cardKey = null;
 const today = new Date().toISOString().slice(0, 10);
-function head() {
-  const pre = A.peers.filter(p => p.fy26 && p.fy26.expected < A.deadline), done = pre.filter(p => p.fy26.published).length, ar = A.peers.filter(p => p.ar25 && (p.ar25.url || p.ar25.file)).length;
-  const days = Math.max(0, Math.round((new Date(A.deadline) - new Date(today)) / 864e5));
-  $("arHead").innerHTML = `<span><b>${fd(A.deadline)}</b> Aalberts FY 2026 results · ${days} days to go</span><span><b>${done} of ${pre.length}</b> peer releases due before then are out</span><span><b>${ar} of ${A.peers.length}</b> FY 2025 annual reports collected (baseline)</span><span>Updated ${fd(A.updated)}</span>`;
-}
-function fileBtns(key, r) {
-  const u = okUrl(r.url), f = r.file && /^reports\/[\w./-]+$/.test(r.file) ? r.file : "";
-  return `<span class="ar-acts">${r.card ? `<button type="button" class="btn" data-card="${key}">Reading card</button>` : ""}${f ? `<button type="button" class="btn" data-dl="${esc(f)}">Download PDF</button>` : ""}${u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Official link</a>` : ""}</span>`;
-}
-function table() {
-  $("arTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">FY 2026 release</th><th class="l">Status</th><th></th><th class="l">Baseline: latest annual report</th><th></th></tr></thead><tbody>` +
-    A.peers.map(p => { const f = p.fy26, b = p.ar25 || {};
-      const st = !f ? "" : f.published ? `<span class="pill pub">Published ${esc(fd(f.published))}</span>` : `<span class="pill ${f.expected < A.deadline ? "exp" : "late"}">${f.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(f.expected))}</span>`;
-      return `<tr><td class="l"><b>${esc(name(p.co))}</b>${okUrl(p.ir) ? `<span class="sub"><a href="${esc(p.ir)}" target="_blank" rel="noopener">Investor page</a></span>` : ""}</td>
-        <td class="l">${f ? esc(f.label) : "–"}${f && f.expected < A.deadline ? ' <span class="pill pre">Before 23 Feb</span>' : ""}</td>
-        <td class="l">${st}</td><td>${f ? fileBtns(p.co + ":fy26", f) : ""}</td>
-        <td class="l">${b.title ? esc(b.title) + (b.published ? `<span class="sub">${esc(fd(b.published))}</span>` : "") : '<span class="sub">to be collected</span>'}</td><td>${fileBtns(p.co + ":ar25", b)}</td></tr>`; }).join("") + "</tbody>";
+const store = { get(k, d) { try { const v = localStorage.getItem("mv.rb." + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("mv.rb." + k, JSON.stringify(v)); } catch {} } };
+const upcoming = (B.periods.find(p => p.aalb && p.aalb.date >= today) || B.periods[0]).k;
+let per = store.get("per", upcoming); if (!B.periods.some(p => p.k === per)) per = upcoming;
+let dl = null, cardKey = null, prio = "All";
+const P = () => B.periods.find(p => p.k === per);
+const before = (p, x) => p.aalb && x.expected && x.expected < p.aalb.date;
+function draw() {
+  $("rbPer").innerHTML = B.periods.map(p => `<button type="button" data-p="${esc(p.k)}" aria-pressed="${p.k === per}">${esc(p.label)}</button>`).join("");
+  const p = P(), pre = p.peers.filter(x => before(p, x)), done = pre.filter(x => x.published).length;
+  const days = p.aalb ? Math.round((new Date(p.aalb.date) - new Date(today)) / 864e5) : null;
+  $("rbHead").innerHTML = p.aalb ? `<span><b>${esc(fd(p.aalb.date))}</b> Aalberts ${esc(p.aalb.label)}${days >= 0 ? ` · ${days} days to go` : " · published"}</span><span><b>${done} of ${pre.length}</b> peer publications due before ours are out</span><span>Updated ${esc(fd(B.updated))}</span>`
+    : `<span><b>Date not announced yet</b> for the Aalberts ${esc(p.label)} publication: peers are listed as their dates are confirmed.</span><span>Updated ${esc(fd(B.updated))}</span>`;
+  const docBtns = (key, x) => { const b = []; if (x.card) b.push(`<button type="button" class="btn" data-card="${key}">Reading card</button>`);
+    [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const d = x[f] || {}; if (okFile(d.file)) b.push(`<button type="button" class="btn" data-dl="${esc(d.file)}">${l} PDF</button>`); else if (okUrl(d.url)) b.push(`<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${l} (official link)</a>`); });
+    return `<span class="ar-acts">${b.join("")}</span>`; };
+  $("rbTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Publication</th><th class="l">Status</th><th></th></tr></thead><tbody>` +
+    p.peers.map(x => { const st = x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
+      return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l">${esc(x.label || "–")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}</td><td class="l">${st}</td><td>${docBtns(per + ":" + x.co, x)}</td></tr>`; }).join("") + "</tbody>";
+  card(); drafts(); review();
 }
 const list = (t, a) => a && a.length ? `<div class="ar-box"><b class="t">${t}</b><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
 function card() {
-  const box = $("arCard"); if (!cardKey) { box.hidden = true; return; }
-  const [co, k] = cardKey.split(":"), p = A.peers.find(x => x.co === co), r = p && p[k], c = r && r.card; if (!c) { box.hidden = true; return; }
+  const box = $("rbCard"); if (!cardKey || !cardKey.startsWith(per + ":")) { box.hidden = true; return; }
+  const x = P().peers.find(y => per + ":" + y.co === cardKey), c = x && x.card; if (!c) { box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${esc(name(co))} · ${esc(k === "fy26" ? r.label : r.title || "Annual report")}</h3><span style="flex:1"></span><button type="button" class="btn ghost" id="arClose">Close</button></div>${c.summary ? `<p style="margin:0;font-size:12.5px">${esc(c.summary)}</p>` : ""}<div class="ar-grid">${list("Structure of the report", c.structure)}${list("Key themes and messages", c.themes)}${list("Targets, outlook and their wording", c.targets)}${list("Notable wording", c.wording)}${list("KPIs disclosed", c.kpis)}</div>`;
-  $("arClose").onclick = () => { cardKey = null; card(); };
+  box.innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${esc(name(x.co))} · ${esc(x.label || "")}</h3><span style="flex:1"></span><button type="button" class="btn ghost" id="rbClose">Close</button></div>${c.summary ? `<p style="margin:0;font-size:12.5px">${esc(c.summary)}</p>` : ""}<div class="ar-grid">${list("Structure", c.structure)}${list("Key messages", c.messages)}${list("Outlook and targets, as worded", c.outlook)}${list("Wording worth noting", c.wording)}${list("KPIs disclosed", c.kpis)}</div>`;
+  $("rbClose").onclick = () => { cardKey = null; card(); };
 }
 async function save(path, btn) {
   if (!dl) { window.open(path, "_blank", "noopener"); return; }
   const old = btn.textContent; btn.disabled = true; btn.textContent = "Preparing…";
   try { const r = await fetch(path); if (!r.ok) throw 0; const b64 = /\.b64\.txt$/.test(path), raw = b64 ? Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0)) : await r.blob();
-    const fn = path.split("/").pop().replace(/\.b64\.txt$/, "");
-    const type = /\.docx$/.test(fn) ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/pdf";
+    const fn = path.split("/").pop().replace(/\.b64\.txt$/, ""), type = /\.docx$/.test(fn) ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/pdf";
     await dl.save({ filename: fn, data: raw instanceof Blob ? raw : new Blob([raw], { type }) }); btn.textContent = "Saved"; }
   catch (e) { btn.textContent = e && e.code === "declined" ? old : "Not available"; }
   setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2000);
 }
+$("rbPer").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (!b) return; per = b.dataset.p; store.set("per", per); draw(); });
 document.addEventListener("click", e => {
-  const c = e.target.closest("#arTbl [data-card]"); if (c) { cardKey = c.dataset.card; card(); $("arCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
-  const d = e.target.closest("#arTbl [data-dl], #rvBox [data-dl]"); if (d) save(d.dataset.dl, d);
+  const c = e.target.closest("#rbTbl [data-card]"); if (c) { cardKey = c.dataset.card; card(); $("rbCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+  const d = e.target.closest("#rbTbl [data-dl], #rvBox2 [data-dl]"); if (d) { save(d.dataset.dl, d); return; }
+  const f = e.target.closest("#rvBox2 [data-prio]"); if (f) { prio = f.dataset.prio; review(); }
 });
-function reviews() {
-  const R = A.reviews || [], r = R[0];
-  if (!r) { $("rvBox").innerHTML = `<div class="empty">No comparison yet. Upload the redacted draft above: the comparison with the peer reports already out, with recommendations, appears here the same evening and can be downloaded as PDF or Word.</div>`; return; }
-  const fl = r.files || {}, ok = f => f && /^reports\/[\w./-]+$/.test(f);
-  $("rvBox").innerHTML = `<div class="ar-card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>Comparison of ${esc(r.draft)} · ${esc(fd(r.date))}</h3><span style="flex:1"></span>${ok(fl.pdf) ? `<button type="button" class="btn primary" data-dl="${esc(fl.pdf)}">PDF</button>` : ""}${ok(fl.docx) ? `<button type="button" class="btn" data-dl="${esc(fl.docx)}">Word</button>` : ""}</div>
+function review() {
+  const R = (B.reviews || []).filter(r => r.period === per), r = R[0];
+  $("rdSub").textContent = "annotated comparison · " + P().label;
+  if (!r) { $("rvBox2").innerHTML = `<div class="empty">No comparison yet for ${esc(P().label)}. Upload our redacted draft above: an annotated copy (comments in blue, page by page) and a summary of recommendations appear here the same evening, to view or download.</div>`; return; }
+  const fl = r.files || {}, pages = (r.pages || []).filter(x => prio === "All" || x.prio === prio);
+  $("rvBox2").innerHTML = `<div class="ar-card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${esc(r.draft)} · compared ${esc(fd(r.date))}</h3><span style="flex:1"></span>${okFile(fl.annotated) ? `<button type="button" class="btn primary" data-dl="${esc(fl.annotated)}">Annotated PDF</button>` : ""}${okFile(fl.docx) ? `<button type="button" class="btn" data-dl="${esc(fl.docx)}">Summary (Word)</button>` : ""}</div>
     ${r.summary ? `<p style="margin:0;font-size:12.5px">${esc(r.summary)}</p>` : ""}
+    ${r.top && r.top.length ? `<div class="ar-box"><b class="t">Main changes</b><ol style="margin:0;padding-left:18px;display:grid;gap:4px">${r.top.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:13px;color:var(--red)">Page by page</b><div class="seg">${["All", "High", "Medium", "Low"].map(x => `<button type="button" data-prio="${x}" aria-pressed="${x === prio}">${x}</button>`).join("")}</div></div>
+    <div class="scroll"><table class="rk recs"><thead><tr><th class="l">Page</th><th class="l">Section</th><th class="l">Change</th><th class="l">Priority</th><th class="l">Comment</th><th class="l">Peer example</th></tr></thead><tbody>${pages.map(x => `<tr><td><b>${esc(x.page)}</b></td><td>${esc(x.section)}</td><td><span class="pill exp">${esc(x.tag)}</span></td><td class="pr ${esc(x.prio)}">${esc(x.prio)}</td><td>${esc(x.comment)}</td><td>${esc(x.peer)}</td></tr>`).join("") || '<tr><td colspan="6">No comment at this priority.</td></tr>'}</tbody></table></div>
+    <div class="ar-grid">${list("What peers cover and our draft does not", r.missing)}${list("Structure compared with peers", r.structure)}</div>
     ${r.basis && r.basis.length ? `<p class="note" style="margin:0">Compared with: ${esc(r.basis.join(", "))}</p>` : ""}
-    ${r.recs && r.recs.length ? `<div class="scroll"><table class="rk recs"><thead><tr><th class="l">Priority</th><th class="l">Theme</th><th class="l">What peers do</th><th class="l">Our draft</th><th class="l">Recommendation</th></tr></thead><tbody>${r.recs.map(x => `<tr><td class="pr ${esc(x.prio)}">${esc(x.prio)}</td><td><b>${esc(x.theme)}</b></td><td>${esc(x.peers)}</td><td>${esc(x.us)}</td><td>${esc(x.rec)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    <div class="ar-grid">${list("Structure and organisation", r.structure)}${list("Themes peers cover that we do not", r.missing)}${list("Wording of outlook and targets", r.wording)}</div>
     ${R.length > 1 ? `<p class="note" style="margin:0">Earlier comparisons: ${R.slice(1).map(x => esc(x.draft) + " (" + esc(fd(x.date)) + ")").join(" · ")}</p>` : ""}</div>`;
 }
-let drafts = [], adb = null, aas = null;
-function drawDrafts() {
-  $("drList").innerHTML = drafts.length ? `<div class="scroll"><table class="rk"><thead><tr><th class="l">Uploaded draft</th><th class="l">Uploaded</th><th class="l">Compared</th><th></th></tr></thead><tbody>${drafts.map(d => `<tr><td class="l">${esc(d.name)}</td><td class="l">${esc(fd(d.added))}</td><td class="l">${(A.reviews || []).some(r => r.draftId === d.id) ? '<span class="pill pub">Done</span>' : '<span class="pill exp">Pending: tonight</span>'}</td><td><a class="btn ghost" href="/_blob/${esc(d.asset)}" target="_blank" rel="noopener">Open</a></td></tr>`).join("")}</tbody></table></div>` : "";
+let dr = [], adb = null, aas = null;
+function drafts() {
+  const L = dr.filter(d => d.period === per);
+  $("rdList").innerHTML = L.length ? `<div class="scroll"><table class="rk"><thead><tr><th class="l">Uploaded draft</th><th class="l">Document</th><th class="l">Uploaded</th><th class="l">Compared</th><th></th></tr></thead><tbody>${L.map(d => `<tr><td class="l">${esc(d.name)}</td><td class="l">${esc(d.kind)}</td><td class="l">${esc(fd(d.added))}</td><td class="l">${(B.reviews || []).some(r => r.draftId === d.id) ? '<span class="pill pub">Done</span>' : '<span class="pill exp">Pending: tonight</span>'}</td><td><a class="btn ghost" href="/_blob/${esc(d.asset)}" target="_blank" rel="noopener">Open</a></td></tr>`).join("")}</tbody></table></div>` : "";
 }
-$("drForm").addEventListener("submit", async ev => {
+$("rdForm").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const f = $("drFile").files[0], msg = $("drMsg"), say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
+  const f = $("rdFile").files[0], msg = $("rdMsg"), say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
   if (!f) return say("Choose a PDF file first.", true);
-  if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") return say("PDF only: export the Word document as PDF first.", true);
+  if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") return say("PDF only: export the document as PDF first.", true);
   if (f.size > 32 * 1024 * 1024) return say("This file is over 32 MB.", true);
-  $("drSave").disabled = true; say("Uploading…");
+  $("rdSave").disabled = true; say("Uploading…");
   try { const up = await aas.upload(f, { type: "application/pdf" }); const n = new Date(), id = "v" + n.getTime().toString(36);
-    await adb.collection("drafts").doc(id).set({ name: $("drName").value.trim() || f.name.replace(/\.pdf$/i, ""), asset: up.id, size: up.sizeBytes, added: n.toISOString() });
-    say("Uploaded. The comparison will run tonight."); $("drForm").reset(); }
+    await adb.collection("drafts").doc(id).set({ name: $("rdName").value.trim() || f.name.replace(/\.pdf$/i, ""), kind: $("rdKind").value, period: per, asset: up.id, size: up.sizeBytes, added: n.toISOString() });
+    say("Uploaded under " + P().label + ". The comparison will run tonight."); $("rdForm").reset(); }
   catch (e) { say(e && e.code === "unsupported_type" ? e.message : e && e.code === "too_large" ? "This file is too large (32 MB maximum)." : "The upload did not go through. Try again.", true); }
-  $("drSave").disabled = false;
+  $("rdSave").disabled = false;
 });
-head(); table(); reviews();
+draw();
 (async () => {
   if (!window.claude || !window.claude.use) return;
   claude.use("downloads").then(d => { dl = d; }).catch(() => {});
-  claude.use("assets").then(a => { aas = a; $("drAdd").hidden = !(a && adb); }).catch(() => {});
-  try { adb = await claude.use("db"); if (!adb) return; $("drAdd").hidden = !aas;
-    adb.collection("drafts").onSnapshot(snap => { drafts = snap.docs.map(x => { const v = x.data(); return /^[A-Za-z0-9_-]{8,64}$/.test(v.asset || "") ? { id: x.id, name: String(v.name || "Draft"), asset: v.asset, added: String(v.added || "") } : null; }).filter(Boolean).sort((a, b) => a.added < b.added ? 1 : -1); drawDrafts(); }, () => {});
+  claude.use("assets").then(a => { aas = a; $("rdAdd").hidden = !(a && adb); }).catch(() => {});
+  try { adb = await claude.use("db"); if (!adb) return; $("rdAdd").hidden = !aas;
+    adb.collection("drafts").onSnapshot(snap => { dr = snap.docs.map(x => { const v = x.data(); return /^[A-Za-z0-9_-]{8,64}$/.test(v.asset || "") ? { id: x.id, name: String(v.name || "Draft"), kind: String(v.kind || ""), period: String(v.period || ""), asset: v.asset, added: String(v.added || "") } : null; }).filter(Boolean).sort((a, b) => a.added < b.added ? 1 : -1); drafts(); }, () => {});
   } catch (e) {}
 })();
 })();
