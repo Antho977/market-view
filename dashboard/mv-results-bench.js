@@ -28,6 +28,132 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "mli-us",
+     "label": "Q1 2025 results",
+     "expected": "2025-04-22",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-22",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943925000015/exhibit991q12025earningsre.htm",
+      "file": "reports/rb/mli-Q1-2025-release.pdf",
+      "bytes": 71287
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Mar 2025 quarter results (Q3 FY2025)",
+     "expected": "2025-04-23",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2025-04-23",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754925000051/lrcx_exhibitx991xq3x2025.htm",
+      "file": "reports/rb/lrcx-Q1-2025-release.pdf",
+      "bytes": 83616
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "uctt-us",
+     "label": "Q1 2025 results",
+     "expected": "2025-04-28",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-28",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828025020279/q12025pressrelease.htm",
+      "file": "reports/rb/uctt-Q1-2025-release.pdf",
+      "bytes": 80866
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "hon-us",
+     "label": "Q1 2025 results",
+     "expected": "2025-04-29",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-29",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000035/exhibit99-q12025earningsre.htm",
+      "file": "reports/rb/hon-Q1-2025-release.pdf",
+      "bytes": 132096
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "klac-us",
+     "label": "Q3 FY2025 results (quarter to Mar)",
+     "expected": "2025-04-30",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2025-04-30",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000009/exhibit991earningsrelease0.htm",
+      "file": "reports/rb/klac-Q1-2025-release.pdf",
+      "bytes": 119577
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "wts-us",
+     "label": "Q1 2025 results",
+     "expected": "2025-05-07",
+     "status": "published",
+     "note": null,
+     "published": "2025-05-07",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/795403/000155837025006761/wts-20250507xex99d1.htm",
+      "file": "reports/rb/wts-Q1-2025-release.pdf",
+      "bytes": 124041
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q1 2025 results",
+     "expected": "2025-05-07",
+     "status": "published",
+     "note": null,
+     "published": "2025-05-07",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1049502/000095017025065768/mksi-ex99_1.htm",
+      "file": "reports/rb/mksi-Q1-2025-release.pdf",
+      "bytes": 110159
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "imi-lon",
      "label": "Q1 2025 trading update",
      "expected": "2025-05-08",
@@ -35,6 +161,24 @@ window.MV_RB = {
      "note": null,
      "published": "2025-05-08",
      "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "amat-us",
+     "label": "Q2 FY2025 results (quarter to Apr)",
+     "expected": "2025-05-15",
+     "status": "published",
+     "note": "Fiscal year ends October",
+     "published": "2025-05-15",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6951/000000695125000017/exhibit991q22025earningsre.htm",
+      "file": "reports/rb/amat-Q1-2025-release.pdf",
+      "bytes": 122961
+     },
      "deck": null,
      "card": null,
      "cover": [
@@ -56,50 +200,8 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mli-us",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "wts-us",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
      "co": "atco-a-ome",
      "label": "Q1 2025 report",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q1 2025 results",
      "expected": null,
      "status": "collecting",
      "note": null,
@@ -196,34 +298,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mksi-us",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "uctt-us",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
      "co": "vacn-swx",
      "label": "Q1 2025 trading update",
      "expected": null,
@@ -243,48 +317,6 @@ window.MV_RB = {
      "expected": null,
      "status": "collecting",
      "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "lrcx-us",
-     "label": "Mar 2025 quarter results (Q3 FY2025)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "amat-us",
-     "label": "Q2 FY2025 results (quarter to Apr)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends October",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "klac-us",
-     "label": "Q3 FY2025 results (quarter to Mar)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
      "published": null,
      "release": null,
      "deck": null,
@@ -402,6 +434,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "mli-us",
+     "label": "Q2 2025 results",
+     "expected": "2025-07-22",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-22",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943925000041/exhibit991q22025earningsre.htm",
+      "file": "reports/rb/mli-Q2-2025-release.pdf",
+      "bytes": 78525
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
      "co": "gf-swx",
      "label": "H1 2025 results",
      "expected": "2025-07-24",
@@ -417,6 +467,78 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "H1"
+     ]
+    },
+    {
+     "co": "hon-us",
+     "label": "Q2 2025 results",
+     "expected": "2025-07-24",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-24",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000062/exhibit99-q22025earningsre.htm",
+      "file": "reports/rb/hon-Q2-2025-release.pdf",
+      "bytes": 141264
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "uctt-us",
+     "label": "Q2 2025 results",
+     "expected": "2025-07-28",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-28",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828025036187/q22025pressrelease.htm",
+      "file": "reports/rb/uctt-Q2-2025-release.pdf",
+      "bytes": 85308
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Jun 2025 quarter results (Q4 FY2025)",
+     "expected": "2025-07-30",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2025-07-30",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754925000068/lrcx_exhibitx991xq4x2025.htm",
+      "file": "reports/rb/lrcx-Q2-2025-release.pdf",
+      "bytes": 84998
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "klac-us",
+     "label": "Q4 FY2025 results (quarter to Jun)",
+     "expected": "2025-07-31",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2025-07-31",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000020/exhibit991earningsrelease7.htm",
+      "file": "reports/rb/klac-Q2-2025-release.pdf",
+      "bytes": 110536
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
      ]
     },
     {
@@ -443,7 +565,45 @@ window.MV_RB = {
      "note": null,
      "published": "2025-08-06",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/795403/000155837025010556/wts-20250806xex99d1.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/795403/000155837025010556/wts-20250806xex99d1.htm",
+      "file": "reports/rb/wts-Q2-2025-release.pdf",
+      "bytes": 133375
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q2 2025 results",
+     "expected": "2025-08-06",
+     "status": "published",
+     "note": null,
+     "published": "2025-08-06",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1049502/000095017025104141/mksi-ex99_1.htm",
+      "file": "reports/rb/mksi-Q2-2025-release.pdf",
+      "bytes": 122234
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "amat-us",
+     "label": "Q3 FY2025 results (quarter to Jul)",
+     "expected": "2025-08-14",
+     "status": "published",
+     "note": "Fiscal year ends October",
+     "published": "2025-08-14",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6951/000000695125000032/exhibit991q32025earningsre.htm",
+      "file": "reports/rb/amat-Q2-2025-release.pdf",
+      "bytes": 122755
      },
      "deck": null,
      "card": null,
@@ -464,20 +624,6 @@ window.MV_RB = {
      "cover": [
       "Q2",
       "H1"
-     ]
-    },
-    {
-     "co": "mli-us",
-     "label": "Q2 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     },
     {
@@ -507,20 +653,6 @@ window.MV_RB = {
      "cover": [
       "Q2",
       "H1"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q2 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     },
     {
@@ -624,20 +756,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mksi-us",
-     "label": "Q2 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
      "co": "e28-ses",
      "label": "H1 2025 results",
      "expected": null,
@@ -649,20 +767,6 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "H1"
-     ]
-    },
-    {
-     "co": "uctt-us",
-     "label": "Q2 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     },
     {
@@ -693,48 +797,6 @@ window.MV_RB = {
      "cover": [
       "Q2",
       "H1"
-     ]
-    },
-    {
-     "co": "lrcx-us",
-     "label": "Jun 2025 quarter results (Q4 FY2025)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "amat-us",
-     "label": "Q3 FY2025 results (quarter to Jul)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends October",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "klac-us",
-     "label": "Q4 FY2025 results (quarter to Jun)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     },
     {
@@ -771,6 +833,96 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "mli-us",
+     "label": "Q3 2025 results",
+     "expected": "2025-10-21",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-21",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943925000055/exhibit991q32025earningsre.htm",
+      "file": "reports/rb/mli-Q3-2025-release.pdf",
+      "bytes": 74423
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Sep 2025 quarter results (Q1 FY2026)",
+     "expected": "2025-10-22",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2025-10-22",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754925000082/lrcx_exhibitx991xq1x2026.htm",
+      "file": "reports/rb/lrcx-Q3-2025-release.pdf",
+      "bytes": 79910
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "hon-us",
+     "label": "Q3 2025 results",
+     "expected": "2025-10-23",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-23",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000104/exhibit99-q32025earningsre.htm",
+      "file": "reports/rb/hon-Q3-2025-release.pdf",
+      "bytes": 150894
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "uctt-us",
+     "label": "Q3 2025 results",
+     "expected": "2025-10-28",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-28",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828025046810/q32025pressrelease.htm",
+      "file": "reports/rb/uctt-Q3-2025-release.pdf",
+      "bytes": 86428
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "klac-us",
+     "label": "Q1 FY2026 results (quarter to Sep)",
+     "expected": "2025-10-29",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2025-10-29",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000031/exhibit991earningsrelease0.htm",
+      "file": "reports/rb/klac-Q3-2025-release.pdf",
+      "bytes": 107524
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
      "co": "wts-us",
      "label": "Q3 2025 results",
      "expected": "2025-11-05",
@@ -778,7 +930,27 @@ window.MV_RB = {
      "note": null,
      "published": "2025-11-05",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/795403/000110465925107038/wts-20251105xex99d1.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/795403/000110465925107038/wts-20251105xex99d1.htm",
+      "file": "reports/rb/wts-Q3-2025-release.pdf",
+      "bytes": 135069
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q3 2025 results",
+     "expected": "2025-11-05",
+     "status": "published",
+     "note": null,
+     "published": "2025-11-05",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312525267070/mksi-ex99_1.htm",
+      "file": "reports/rb/mksi-Q3-2025-release.pdf",
+      "bytes": 131808
      },
      "deck": null,
      "card": null,
@@ -794,6 +966,24 @@ window.MV_RB = {
      "note": null,
      "published": "2025-11-06",
      "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
+     "co": "amat-us",
+     "label": "Q4 FY2025 results (quarter to Oct)",
+     "expected": "2025-11-13",
+     "status": "published",
+     "note": "Fiscal year ends October",
+     "published": "2025-11-13",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828025051998/exhibit991q42025earningsre.htm",
+      "file": "reports/rb/amat-Q3-2025-release.pdf",
+      "bytes": 128730
+     },
      "deck": null,
      "card": null,
      "cover": [
@@ -829,20 +1019,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mli-us",
-     "label": "Q3 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
      "co": "abbn-swx",
      "label": "Q3 2025 results",
      "expected": null,
@@ -857,36 +1033,8 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "lrcx-us",
-     "label": "Sep 2025 quarter results (Q1 FY2026)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
      "co": "atco-a-ome",
      "label": "Q3 2025 report",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q3 2025 results",
      "expected": null,
      "status": "collecting",
      "note": null,
@@ -941,50 +1089,8 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "uctt-us",
-     "label": "Q3 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "klac-us",
-     "label": "Q1 FY2026 results (quarter to Sep)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
      "co": "oerl-swx",
      "label": "Q3 2025 trading update",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "mksi-us",
-     "label": "Q3 2025 results",
      "expected": null,
      "status": "collecting",
      "note": null,
@@ -1002,20 +1108,6 @@ window.MV_RB = {
      "expected": null,
      "status": "collecting",
      "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "amat-us",
-     "label": "Q4 FY2025 results (quarter to Oct)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends October",
      "published": null,
      "release": null,
      "deck": null,
@@ -1127,6 +1219,78 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "mli-us",
+     "label": "Q1 2026 results",
+     "expected": "2026-04-21",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-21",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000014/exhibit991q12026earningsre.htm",
+      "file": "reports/rb/mli-Q1-2026-release.pdf",
+      "bytes": 70818
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Mar 2026 quarter results (Q3 FY2026)",
+     "expected": "2026-04-22",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2026-04-22",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000020/lrcx_exhibitx991xq3x2026.htm",
+      "file": "reports/rb/lrcx-Q1-2026-release.pdf",
+      "bytes": 83491
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "hon-us",
+     "label": "Q1 2026 results",
+     "expected": "2026-04-23",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-23",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000055/exhibit99-q12026earningsre.htm",
+      "file": "reports/rb/hon-Q1-2026-release.pdf",
+      "bytes": 148899
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "klac-us",
+     "label": "Q3 FY2026 results (quarter to Mar)",
+     "expected": "2026-04-29",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2026-04-29",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000014/exhibit991earningsrelease3.htm",
+      "file": "reports/rb/klac-Q1-2026-release.pdf",
+      "bytes": 113046
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "wts-us",
      "label": "Q1 2026 results",
      "expected": "2026-05-06",
@@ -1134,7 +1298,27 @@ window.MV_RB = {
      "note": null,
      "published": "2026-05-06",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/0000795403/000110465926056325/wts-20260506xex99d1.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/795403/000110465926056325/wts-20260506xex99d1.htm",
+      "file": "reports/rb/wts-Q1-2026-release.pdf",
+      "bytes": 125361
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q1 2026 results",
+     "expected": "2026-05-06",
+     "status": "published",
+     "note": null,
+     "published": "2026-05-06",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312526209140/mksi-ex99_1.htm",
+      "file": "reports/rb/mksi-Q1-2026-release.pdf",
+      "bytes": 111203
      },
      "deck": null,
      "card": null,
@@ -1159,13 +1343,17 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "gebn-swx",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
+     "co": "amat-us",
+     "label": "Q2 FY2026 results (quarter to Apr)",
+     "expected": "2026-05-14",
+     "status": "published",
+     "note": "Fiscal year ends October",
+     "published": "2026-05-14",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026035071/exhibit991q22026earningsre.htm",
+      "file": "reports/rb/amat-Q1-2026-release.pdf",
+      "bytes": 134435
+     },
      "deck": null,
      "card": null,
      "cover": [
@@ -1173,7 +1361,7 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mli-us",
+     "co": "gebn-swx",
      "label": "Q1 2026 results",
      "expected": null,
      "status": "collecting",
@@ -1189,20 +1377,6 @@ window.MV_RB = {
     {
      "co": "atco-a-ome",
      "label": "Q1 2026 report",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q1 2026 results",
      "expected": null,
      "status": "collecting",
      "note": null,
@@ -1299,20 +1473,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mksi-us",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
      "co": "uctt-us",
      "label": "Q1 2026 results",
      "expected": null,
@@ -1346,48 +1506,6 @@ window.MV_RB = {
      "expected": null,
      "status": "collecting",
      "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "lrcx-us",
-     "label": "Mar 2026 quarter results (Q3 FY2026)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "amat-us",
-     "label": "Q2 FY2026 results (quarter to Apr)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends October",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "klac-us",
-     "label": "Q3 FY2026 results (quarter to Mar)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
      "published": null,
      "release": null,
      "deck": null,
@@ -1527,6 +1645,42 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "mli-us",
+     "label": "Q2 2026 results",
+     "expected": "2026-07-21",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-21",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000029/exhibit991q22026earningsre.htm",
+      "file": "reports/rb/mli-Q2-2026-release.pdf",
+      "bytes": 75259
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "hon-us",
+     "label": "Q2 2026 results",
+     "expected": "2026-07-23",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-23",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000120/exhibit99-q22026earningsre.htm",
+      "file": "reports/rb/hon-Q2-2026-release.pdf",
+      "bytes": 181754
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
      "co": "boy-lon",
      "label": "H1 2026 results",
      "expected": "2026-07-28",
@@ -1540,6 +1694,42 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "H1"
+     ]
+    },
+    {
+     "co": "klac-us",
+     "label": "Q4 FY2026 results (quarter to Jun)",
+     "expected": "2026-07-28",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2026-07-28",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000024/exhibit991earningsrelease7.htm",
+      "file": "reports/rb/klac-Q2-2026-release.pdf",
+      "bytes": 110855
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Jun 2026 quarter results (Q4 FY2026)",
+     "expected": "2026-07-29",
+     "status": "published",
+     "note": "Fiscal year ends June",
+     "published": "2026-07-29",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000033/lrcx_exhibitx991xq4x2026.htm",
+      "file": "reports/rb/lrcx-Q2-2026-release.pdf",
+      "bytes": 84036
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
      ]
     },
     {
@@ -1575,6 +1765,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "uctt-us",
+     "label": "Q2 2026 results",
+     "expected": "2026-08-03",
+     "status": "published",
+     "note": null,
+     "published": "2026-08-03",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026051853/q22026pressrelease.htm",
+      "file": "reports/rb/uctt-Q2-2026-release.pdf",
+      "bytes": 85746
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
      "co": "wts-us",
      "label": "Q2 2026 results",
      "expected": "2026-08-05",
@@ -1582,7 +1790,45 @@ window.MV_RB = {
      "note": null,
      "published": "2026-08-05",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/0000795403/000110465926091165/wts-20260805xex99d1.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/795403/000110465926091165/wts-20260805xex99d1.htm",
+      "file": "reports/rb/wts-Q2-2026-release.pdf",
+      "bytes": 134034
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q2 2026 results",
+     "expected": "2026-08-05",
+     "status": "published",
+     "note": null,
+     "published": "2026-08-05",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312526335274/mksi-ex99_1.htm",
+      "file": "reports/rb/mksi-Q2-2026-release.pdf",
+      "bytes": 123416
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "amat-us",
+     "label": "Q3 FY2026 results (quarter to Jul)",
+     "expected": "2026-08-13",
+     "status": "published",
+     "note": "Fiscal year ends October",
+     "published": "2026-08-13",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026056699/exhibit991q32026earningsre.htm",
+      "file": "reports/rb/amat-Q2-2026-release.pdf",
+      "bytes": 137719
      },
      "deck": null,
      "card": null,
@@ -1624,20 +1870,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mli-us",
-     "label": "Q2 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
      "co": "atco-a-ome",
      "label": "Q2 2026 report (January–June)",
      "expected": null,
@@ -1650,20 +1882,6 @@ window.MV_RB = {
      "cover": [
       "Q2",
       "H1"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q2 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     },
     {
@@ -1753,34 +1971,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "mksi-us",
-     "label": "Q2 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "uctt-us",
-     "label": "Q2 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
      "co": "vacn-swx",
      "label": "Q2 / H1 2026 results",
      "expected": null,
@@ -1808,48 +1998,6 @@ window.MV_RB = {
      "cover": [
       "Q2",
       "H1"
-     ]
-    },
-    {
-     "co": "lrcx-us",
-     "label": "Jun 2026 quarter results (Q4 FY2026)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "amat-us",
-     "label": "Q3 FY2026 results (quarter to Jul)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends October",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "klac-us",
-     "label": "Q4 FY2026 results (quarter to Jun)",
-     "expected": null,
-     "status": "collecting",
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     },
     {
@@ -1925,7 +2073,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-20",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000038/exhibit991q32026earningsre.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000038/exhibit991q32026earningsre.htm",
+      "file": "reports/rb/mli-Q3-2026-release.pdf",
+      "bytes": 75639
      },
      "deck": null,
      "card": null,
@@ -1941,7 +2091,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-20",
      "release": {
-      "url": "https://www.abb.com/global/en/news/139696/q3-2026-results"
+      "url": "https://www.abb.com/global/en/news/139696/q3-2026-results",
+      "file": "reports/rb/abbn-Q3-2026-release.pdf",
+      "bytes": 55921
      },
      "deck": null,
      "card": null,
@@ -1957,7 +2109,9 @@ window.MV_RB = {
      "note": "Fiscal year ends June",
      "published": "2026-10-21",
      "release": {
-      "url": "https://investor.lamresearch.com/2026-10-21-Lam-Research-Corporation-Reports-Financial-Results-for-the-Quarter-Ended-September-27,-2026"
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
+      "file": "reports/rb/lrcx-Q3-2026-release.pdf",
+      "bytes": 81623
      },
      "deck": null,
      "card": null,
@@ -1973,7 +2127,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-22",
      "release": {
-      "url": "https://www.atlascopcogroup.com/en/media/press-releases/2026/2026-q3"
+      "url": "https://www.atlascopcogroup.com/en/media/press-releases/2026/2026-q3",
+      "file": "reports/rb/atco-Q3-2026-release.pdf",
+      "bytes": 45114
      },
      "deck": null,
      "card": null,
@@ -1989,7 +2145,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-22",
      "release": {
-      "url": "https://www.honeywell.com/us/en/news/press-releases/2026/10/honeywell-technologies-reports-third-quarter-results-raises-full-year-2026-outlook"
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000141/exhibit99-q32026earningsre.htm",
+      "file": "reports/rb/hon-Q3-2026-release.pdf",
+      "bytes": 150768
      },
      "deck": null,
      "card": null,
@@ -2021,7 +2179,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-22",
      "release": {
-      "url": "https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/"
+      "url": "https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/",
+      "file": "reports/rb/besi-Q3-2026-release.pdf",
+      "bytes": 60712
      },
      "deck": null,
      "card": null,
@@ -2055,7 +2215,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-27",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026067578/q32026pressrelease.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026067578/q32026pressrelease.htm",
+      "file": "reports/rb/uctt-Q3-2026-release.pdf",
+      "bytes": 87571
      },
      "deck": null,
      "card": null,
@@ -2071,7 +2233,9 @@ window.MV_RB = {
      "note": "Fiscal year ends June",
      "published": "2026-10-28",
      "release": {
-      "url": "https://ir.kla.com/news-events/press-releases/detail/523/kla-corporation-reports-fiscal-2027-first-quarter-results"
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000032/exhibit991earningsrelease0.htm",
+      "file": "reports/rb/klac-Q3-2026-release.pdf",
+      "bytes": 110894
      },
      "deck": null,
      "card": null,
@@ -2137,7 +2301,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-11-04",
      "release": {
-      "url": "https://www.sec.gov/Archives/edgar/data/795403/000110465926122745/wts-ex99d1.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/795403/000110465926122745/wts-ex99d1.htm",
+      "file": "reports/rb/wts-Q3-2026-release.pdf",
+      "bytes": 135841
      },
      "deck": null,
      "card": null,
@@ -2153,7 +2319,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-11-04",
      "release": {
-      "url": "https://investor.mks.com/news-releases/news-release-details/mks-inc-reports-third-quarter-2026-financial-results"
+      "url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312526447410/mksi-ex99_1.htm",
+      "file": "reports/rb/mksi-Q3-2026-release.pdf",
+      "bytes": 123784
      },
      "deck": null,
      "card": null,
@@ -2203,7 +2371,9 @@ window.MV_RB = {
      "note": "Fiscal year ends October",
      "published": "2026-11-12",
      "release": {
-      "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026"
+      "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/exhibit991q42026earningsre.htm",
+      "file": "reports/rb/amat-Q3-2026-release.pdf",
+      "bytes": 144034
      },
      "deck": null,
      "card": null,

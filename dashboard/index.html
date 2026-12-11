@@ -179,7 +179,8 @@ table.ar td { vertical-align: top; }
 table.ar td.l .sub { display: block; font-size: 10.5px; color: var(--muted); }
 .pill { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 1px 6px; margin-right: 4px; }
 .pill.pub { background: #00875a; color: #fff; } .pill.exp { background: var(--blush); color: var(--ink-strong); } .pill.late { background: #e6e6e6; color: var(--muted); } .pill.pre { border: 1px solid var(--red); color: var(--red); } .pill.cov { background: #f2f2f2; color: var(--ink-strong); margin: 0 0 0 2px; }
-.rb-bar { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 10px 14px; background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; }
+.rb-bar { display: grid; gap: 8px; justify-items: start; padding: 10px 14px; background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; }
+.rb-ctl > span { min-width: 52px; }
 .rb-ctl { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-strong); }
 .rb-yr button { font-size: 13px; font-weight: 700; padding: 6px 16px; }
 table.rb .pill { white-space: nowrap; }
@@ -335,6 +336,7 @@ table.recs td { white-space: normal; text-align: left; }
   <section class="slide" id="rbDraft" aria-labelledby="rdTitle">
     <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
     <h2 class="stitle" id="rdTitle"><b>Our draft</b><span class="pipe">|</span><span id="rdSub">annotated comparison</span></h2>
+    <p class="note" id="rdPast" hidden>This publication is already out: comparisons are made only for our upcoming publications, against the peer documents that come out before them. Past years are shown for reference.</p>
     <details class="addbox" id="rdAdd" hidden>
       <summary>Upload our latest draft (redacted)</summary>
       <form id="rdForm" novalidate>
@@ -534,6 +536,7 @@ $("rbvDl").addEventListener("click", ev => { if (viewing) save(viewing.path, ev.
 function review() {
   const R = (B.reviews || []).filter(r => r.period === per), r = R[0];
   $("rdSub").textContent = "annotated comparison · " + P().label;
+  if (!r && isPast()) { $("rvBox2").innerHTML = ""; return; }
   if (!r) { $("rvBox2").innerHTML = `<div class="empty">No comparison yet for ${esc(P().label)}. Upload our redacted draft above: an annotated copy (comments in blue, page by page) and a summary of recommendations appear here the same evening, to view or download.</div>`; return; }
   const fl = r.files || {}, pages = (r.pages || []).filter(x => prio === "All" || x.prio === prio);
   $("rvBox2").innerHTML = `<div class="ar-card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${esc(r.draft)} · compared ${esc(fd(r.date))}</h3><span style="flex:1"></span>${okFile(fl.annotated) ? `<button type="button" class="btn primary" data-dl="${esc(fl.annotated)}">Annotated PDF</button>` : ""}${okFile(fl.docx) ? `<button type="button" class="btn" data-dl="${esc(fl.docx)}">Summary (Word)</button>` : ""}</div>
@@ -546,7 +549,10 @@ function review() {
     ${R.length > 1 ? `<p class="note" style="margin:0">Earlier comparisons: ${R.slice(1).map(x => esc(x.draft) + " (" + esc(fd(x.date)) + ")").join(" · ")}</p>` : ""}</div>`;
 }
 let dr = [], adb = null, aas = null;
+const isPast = () => { const a = P().aalb; return !!(a && a.date && a.date < today); };
 function drafts() {
+  $("rdAdd").hidden = !(aas && adb) || isPast();
+  $("rdPast").hidden = !isPast();
   const L = dr.filter(d => d.period === per);
   $("rdList").innerHTML = L.length ? `<div class="scroll"><table class="rk"><thead><tr><th class="l">Uploaded draft</th><th class="l">Document</th><th class="l">Uploaded</th><th class="l">Compared</th><th></th></tr></thead><tbody>${L.map(d => `<tr><td class="l">${esc(d.name)}</td><td class="l">${esc(d.kind)}</td><td class="l">${esc(fd(d.added))}</td><td class="l">${(B.reviews || []).some(r => r.draftId === d.id) ? '<span class="pill pub">Done</span>' : '<span class="pill exp">Pending: tonight</span>'}</td><td><a class="btn ghost" href="/_blob/${esc(d.asset)}" target="_blank" rel="noopener">Open</a></td></tr>`).join("")}</tbody></table></div>` : "";
 }
@@ -567,8 +573,8 @@ draw();
 (async () => {
   if (!window.claude || !window.claude.use) return;
   claude.use("downloads").then(d => { dl = d; }).catch(() => {});
-  claude.use("assets").then(a => { aas = a; $("rdAdd").hidden = !(a && adb); }).catch(() => {});
-  try { adb = await claude.use("db"); if (!adb) return; $("rdAdd").hidden = !aas;
+  claude.use("assets").then(a => { aas = a; $("rdAdd").hidden = !(a && adb) || isPast(); }).catch(() => {});
+  try { adb = await claude.use("db"); if (!adb) return; $("rdAdd").hidden = !aas || isPast();
     adb.collection("drafts").onSnapshot(snap => { dr = snap.docs.map(x => { const v = x.data(); return /^[A-Za-z0-9_-]{8,64}$/.test(v.asset || "") ? { id: x.id, name: String(v.name || "Draft"), kind: String(v.kind || ""), period: String(v.period || ""), asset: v.asset, added: String(v.added || "") } : null; }).filter(Boolean).sort((a, b) => a.added < b.added ? 1 : -1); drafts(); }, () => {});
   } catch (e) {}
 })();
