@@ -28,6 +28,24 @@ window.MV_RB = {
    },
    "peers": [
     {
+     "co": "asml-ams",
+     "label": "Q1 2025 results",
+     "expected": "2025-04-16",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-16",
+     "release": {
+      "url": "https://www.asml.com/en/news/press-releases/2025/q1-2025-financial-results"
+     },
+     "deck": {
+      "url": "https://ourbrand.asml.com/m/4911d1a455422b3f/original/Presentation-Investor-Relations-Q1-2025.pdf"
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "abbn-swx",
      "label": "Q1 2025 results",
      "expected": "2025-04-17",
@@ -198,6 +216,22 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "fr-par",
+     "label": "Q1 2025 sales",
+     "expected": "2025-04-29",
+     "status": "published",
+     "note": null,
+     "published": "2025-04-29",
+     "release": {
+      "url": "https://www.valeo.com/en/press-release-q1-2025-sales/"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "klac-us",
      "label": "Q3 FY2025 results (quarter to Mar)",
      "expected": "2025-04-30",
@@ -358,34 +392,6 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "fr-par",
-     "label": "Q1 2025 sales",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "asml-ams",
-     "label": "Q1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
      "co": "gf-swx",
      "label": null,
      "expected": null,
@@ -484,6 +490,24 @@ window.MV_RB = {
      "cover": [
       "Q2",
       "H1"
+     ]
+    },
+    {
+     "co": "asml-ams",
+     "label": "Q2 2025 results",
+     "expected": "2025-07-16",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-16",
+     "release": {
+      "url": "https://www.asml.com/news/press-releases/2025/q2-2025-financial-results"
+     },
+     "deck": {
+      "url": "https://ourbrand.asml.com/m/39670b708ea03976/original/2025_07_16_Presentation-Investor-Relations-Q2-2025.pdf"
+     },
+     "card": null,
+     "cover": [
+      "Q2"
      ]
     },
     {
@@ -637,6 +661,22 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2",
+      "H1"
+     ]
+    },
+    {
+     "co": "fr-par",
+     "label": "H1 2025 results",
+     "expected": "2025-07-24",
+     "status": "published",
+     "note": null,
+     "published": "2025-07-24",
+     "release": {
+      "url": "https://www.valeo.com/en/press-release-h1-2025-results/"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
       "H1"
      ]
     },
@@ -817,6 +857,22 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "e28-ses",
+     "label": "H1 2025 results",
+     "expected": "2025-08-14",
+     "status": "published",
+     "note": "Results document not reachable from here: link is the company's SGX notice of the release date",
+     "published": "2025-08-14",
+     "release": {
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/SMKLSLOLSA8XRQIY/854466_DateOfReleaseOf1H25Results.pdf"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "rwc-asx",
      "label": "FY2025 results (year to Jun)",
      "expected": "2025-08-19",
@@ -873,48 +929,6 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "H1"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "e28-ses",
-     "label": "H1 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "asml-ams",
-     "label": "Q2 2025 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
      ]
     }
    ]
@@ -1105,6 +1119,22 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "fr-par",
+     "label": "Q3 2025 sales",
+     "expected": "2025-10-23",
+     "status": "published",
+     "note": null,
+     "published": "2025-10-23",
+     "release": {
+      "url": "https://www.valeo.com/en/press-release-q3-2025-sales/"
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q3"
+     ]
+    },
+    {
      "co": "uctt-us",
      "label": "Q3 2025 results",
      "expected": "2025-10-28",
@@ -1278,20 +1308,6 @@ window.MV_RB = {
       "file": "reports/rb/amat-Q3-2025-release.pdf",
       "bytes": 128730
      },
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q3"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "Q3 2025 sales",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
      "deck": null,
      "card": null,
      "cover": [
@@ -1545,6 +1561,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "uctt-us",
+     "label": "Q1 2026 results",
+     "expected": "2026-04-28",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-28",
+     "release": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026027952/q12026pressrelease.htm",
+      "file": "reports/rb/uctt-Q1-2026-release.pdf",
+      "bytes": 83778
+     },
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "klac-us",
      "label": "Q3 FY2026 results (quarter to Mar)",
      "expected": "2026-04-29",
@@ -1721,20 +1755,6 @@ window.MV_RB = {
      "deck": {
       "url": "https://www.valeo.com/wp-content/uploads/2026/04/Valeo-Q1-2026-Sales-presentation.pdf"
      },
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "uctt-us",
-     "label": "Q1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
      "card": null,
      "cover": [
       "Q1"
