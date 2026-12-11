@@ -463,7 +463,7 @@ function draw() {
   const yr = yearOf(per);
   $("rbYr").innerHTML = YEARS.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === yr}">${y}</button>`).join("");
   const ofYear = B.periods.filter(p => (p.y || +p.k.slice(-4)) === yr);
-  $("rbPer").innerHTML = ofYear.map(p => `<button type="button" data-p="${esc(p.k)}" aria-pressed="${p.k === per}">${esc(p.label)}</button>`).join("") + `<button type="button" data-p="ALL-${yr}" aria-pressed="${per === "ALL-" + yr}">All</button>`;
+  $("rbPer").innerHTML = `<button type="button" data-p="ALL-${yr}" aria-pressed="${per === "ALL-" + yr}">All</button>` + ofYear.map(p => `<button type="button" data-p="${esc(p.k)}" aria-pressed="${p.k === per}">${esc(p.label)}</button>`).join("");
   const shown = isAll() ? ofYear : [P()];
   const p = shown[0], pre = p.peers.filter(x => before(p, x)), done = pre.filter(x => x.published).length;
   const days = p.aalb ? Math.round((new Date(p.aalb.date) - new Date(today)) / 864e5) : null;
