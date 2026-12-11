@@ -179,6 +179,10 @@ table.ar td { vertical-align: top; }
 table.ar td.l .sub { display: block; font-size: 10.5px; color: var(--muted); }
 .pill { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 1px 6px; margin-right: 4px; }
 .pill.pub { background: #00875a; color: #fff; } .pill.exp { background: var(--blush); color: var(--ink-strong); } .pill.late { background: #e6e6e6; color: var(--muted); } .pill.pre { border: 1px solid var(--red); color: var(--red); } .pill.cov { background: #f2f2f2; color: var(--ink-strong); margin: 0 0 0 2px; }
+.rb-bar { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 10px 14px; background: var(--tint); border: 1px solid var(--blush); border-radius: 4px; }
+.rb-ctl { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-strong); }
+.rb-yr button { font-size: 13px; font-weight: 700; padding: 6px 16px; }
+table.rb .pill { white-space: nowrap; }
 table.rb td { vertical-align: top; padding: 8px 6px; }
 table.rb tbody tr:hover td { background: #fafafa; } table.rb tr.self td, table.rb tr.self:hover td { background: var(--tint); }
 table.rb td.docs { min-width: 230px; } table.rb td.qc { min-width: 74px; }
@@ -317,7 +321,7 @@ table.recs td { white-space: normal; text-align: left; }
   <section class="slide" id="rbPeers" aria-labelledby="rbTitle">
     <img class="logo-slide" src="assets/aalberts-logo-red.png" alt="">
     <h2 class="stitle" id="rbTitle"><b>Results benchmark</b><span class="pipe">|</span>peer publications before ours</h2>
-    <div><div class="seg" id="rbPer" role="group" aria-label="Reporting period"></div></div>
+    <div class="rb-bar"><div class="rb-ctl"><span>Year</span><div class="seg rb-yr" id="rbYr" role="group" aria-label="Year"></div></div><div class="rb-ctl"><span>Period</span><div class="seg" id="rbPer" role="group" aria-label="Reporting period"></div></div></div>
     <div class="ar-head" id="rbHead"></div>
     <div class="scroll"><table class="rk ar rb" id="rbTbl"></table></div>
     <div class="viewer" id="rbView" hidden>
@@ -445,35 +449,38 @@ const today = new Date().toISOString().slice(0, 10);
 const store = { get(k, d) { try { const v = localStorage.getItem("mv.rb." + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("mv.rb." + k, JSON.stringify(v)); } catch {} } };
 const upcoming = (B.periods.find(p => p.aalb && p.aalb.date >= today) || B.periods[0]).k;
 let per = store.get("per", upcoming); if (!B.periods.some(p => p.k === per)) per = upcoming;
+const yearOf = k => +(B.periods.find(p => p.k === k) || {}).y || +k.slice(-4), YEARS = [...new Set(B.periods.map(p => p.y || +p.k.slice(-4)))].sort();
 let dl = null, cardKey = null, prio = "All";
 const IR = {}; ((window.MV_CAL && window.MV_CAL.events) || []).forEach(e => { if (!IR[e.co] && okUrl(e.src)) IR[e.co] = e.src; });
 const P = () => B.periods.find(p => p.k === per);
 const before = (p, x) => p.aalb && x.expected && x.expected < p.aalb.date;
 function draw() {
-  $("rbPer").innerHTML = B.periods.map(p => `<button type="button" data-p="${esc(p.k)}" aria-pressed="${p.k === per}">${esc(p.label)}</button>`).join("");
+  const yr = yearOf(per);
+  $("rbYr").innerHTML = YEARS.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === yr}">${y}</button>`).join("");
+  $("rbPer").innerHTML = B.periods.filter(p => (p.y || +p.k.slice(-4)) === yr).map(p => `<button type="button" data-p="${esc(p.k)}" aria-pressed="${p.k === per}">${esc(p.label)}</button>`).join("");
   const p = P(), pre = p.peers.filter(x => before(p, x)), done = pre.filter(x => x.published).length;
   const days = p.aalb ? Math.round((new Date(p.aalb.date) - new Date(today)) / 864e5) : null;
   $("rbHead").innerHTML = p.aalb ? `<span>Quarter covered: <b>${esc(p.covers || "")}</b></span><span><b>${esc(fd(p.aalb.date))}</b> Aalberts ${esc(p.aalb.label)}${p.aalb.status === "estimated" ? " (estimated)" : ""}${days >= 0 ? ` · ${days} days to go` : " · published"}</span>${pre.length ? `<span><b>${done} of ${pre.length}</b> peer publications due before ours are out</span>` : `<span>Peer dates are being collected (checked every Monday)</span>`}<span>Updated ${esc(fd(B.updated))}</span>`
     : `<span><b>Date not announced yet</b> for the Aalberts ${esc(p.label)} publication: peers are listed as their dates are confirmed.</span><span>Updated ${esc(fd(B.updated))}</span>`;
-  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const host = u => { if (/aalberts-website/.test(u)) return "aalberts.com"; try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
   const kb = n => n ? `<span class="muted" style="font-size:10.5px">PDF, ${Math.max(1, Math.round(n / 1024)).toLocaleString("en-US")} KB</span>` : "";
   const docs = (key, x) => { const L = [];
     [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const d = x[f] || {}, t = `${name(x.co)} · ${x.label || ""} · ${l}`;
       if (okFile(d.file)) L.push(`<div class="doc-line"><span class="tag">${l}</span><button type="button" class="btn sm" data-view="${esc(d.file)}" data-title="${esc(t)}">View</button><button type="button" class="btn sm ghost" data-dl="${esc(d.file)}">Download</button>${kb(d.bytes)}</div>`);
-      else if (okUrl(d.url)) L.push(`<div class="doc-line"><span class="tag">${l}</span><span class="muted" style="font-size:11px">copy being collected</span></div>`); });
+      else if (okUrl(d.url)) L.push(`<div class="doc-line"><span class="tag">${l}</span><span class="muted" style="font-size:11px">${/\.pdf($|\?)/i.test(d.url) ? "copy being added" : "web page: see Sources"}</span></div>`); });
     if (x.card) L.push(`<div class="doc-line"><span class="tag ir">Reading card</span><button type="button" class="btn sm" data-card="${key}">Open</button></div>`);
-    return L.join("") || `<span class="muted" style="font-size:11px">${x.status === "none" ? "–" : "Not published yet"}</span>`; };
+    return L.join("") || `<span class="muted" style="font-size:11px">${x.status === "none" ? "–" : x.status === "collecting" || x.published ? "Being added" : "Not published yet"}</span>`; };
   const srcs = x => { const a = [];
     [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const u = okUrl((x[f] || {}).url); if (u) a.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${l}: ${esc(host(u))} ›</a>`); });
     const ir = IR[x.co]; if (ir) a.push(`<a href="${esc(ir)}" target="_blank" rel="noopener">Investor relations ›</a>`);
     return a.join("") || '<span class="muted">–</span>'; };
-  const yr = (p.k.match(/\d{4}/) || [""])[0];
+
   const qcell = (cov, label, none) => { if (none) return '<span class="muted">–</span>'; const fy = (/FY/.test((cov || []).join(" ")) ? null : ((label || "").match(/\b(Q\d )?FY ?\d{4}\b/) || [])[0]);
     return (cov || []).map(c => `<b class="qq">${esc(c)} ${esc(yr)}</b>`).join("") + (fy ? `<span class="sub">fiscal: ${esc(fy)}</span>` : (cov || []).includes("FY") ? '<span class="sub">fiscal year</span>' : ""); };
   const aCov = p.aalb ? [((p.aalb.label || "").match(/^(Q\d|H1|9M|FY)\b/) || [])[1]].filter(Boolean) : [];
-  const aRow = p.aalb ? `<tr class="self"><td class="l"><b>Aalberts</b></td><td class="l qc">${qcell(aCov, p.aalb.label)}</td><td class="l">${esc(p.aalb.label)}</td><td class="l"><span class="pill ${p.aalb.date <= today ? "pub" : "pre"}">${p.aalb.date <= today ? "Published" : p.aalb.status === "estimated" ? "Estimated" : "Expected"} ${esc(fd(p.aalb.date))}</span></td><td class="l docs"><span class="muted" style="font-size:11px">Our draft: see below</span></td><td class="l srcs">${IR["aalb-ams"] ? `<a href="${esc(IR["aalb-ams"])}" target="_blank" rel="noopener">Investor relations ›</a>` : ""}</td></tr>` : "";
+  const aRow = p.aalb ? `<tr class="self"><td class="l"><b>Aalberts</b></td><td class="l qc">${qcell(aCov, p.aalb.label)}</td><td class="l">${esc(p.aalb.label)}</td><td class="l"><span class="pill ${p.aalb.date && p.aalb.date <= today ? "pub" : "pre"}">${p.aalb.date <= today ? "Published" : p.aalb.status === "estimated" ? "Estimated" : "Expected"} ${esc(fd(p.aalb.date))}</span></td><td class="l docs">${p.aalb.release || p.aalb.deck ? docs(per + ":aalb", { co: "aalb-ams", label: p.aalb.label, release: p.aalb.release, deck: p.aalb.deck }) : '<span class="muted" style="font-size:11px">Our draft: see below</span>'}</td><td class="l srcs">${srcs({ co: "aalb-ams", release: p.aalb.release, deck: p.aalb.deck })}</td></tr>` : "";
   $("rbTbl").innerHTML = `<thead><tr><th class="l">Company</th><th class="l">Quarter</th><th class="l">Publication</th><th class="l">Status</th><th class="l">Documents</th><th class="l">Sources</th></tr></thead><tbody>` + aRow +
-    p.peers.map(x => { const st = x.status === "none" ? '<span class="pill late">No publication</span>' : x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
+    p.peers.map(x => { const st = x.status === "none" ? '<span class="pill late">No publication</span>' : x.status === "collecting" ? '<span class="pill exp" title="Already published: date and documents are being added from the official source">Published · being added</span>' : x.published ? `<span class="pill pub">Published ${esc(fd(x.published))}</span>` : x.expected ? `<span class="pill ${before(p, x) || !p.aalb ? "exp" : "late"}">${x.status === "confirmed" ? "Expected" : "Estimated"} ${esc(fd(x.expected))}</span>` : '<span class="pill late">Date to be confirmed</span>';
       return `<tr><td class="l"><b>${esc(name(x.co))}</b></td><td class="l qc">${qcell(x.cover, x.label, x.status === "none")}</td><td class="l">${esc(x.label || "–")}${before(p, x) ? ' <span class="pill pre">Before Aalberts</span>' : ""}${x.note ? `<span class="sub">${esc(x.note)}</span>` : ""}</td><td class="l">${st}</td><td class="l docs">${docs(per + ":" + x.co, x)}</td><td class="l srcs">${srcs(x)}</td></tr>`; }).join("") + "</tbody>";
   card(); drafts(); review();
 }
@@ -494,6 +501,8 @@ async function save(path, btn) {
   catch (e) { btn.textContent = e && e.code === "declined" ? old : "Not available"; }
   setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2000);
 }
+$("rbYr").addEventListener("click", e => { const b = e.target.closest("button[data-y]"); if (!b) return; const q = per.split("-")[0], y = +b.dataset.y;
+  const t = B.periods.find(p => p.k === q + "-" + y) || B.periods.find(p => (p.y || +p.k.slice(-4)) === y); if (!t) return; per = t.k; store.set("per", per); draw(); });
 $("rbPer").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (!b) return; per = b.dataset.p; store.set("per", per); draw(); });
 document.addEventListener("click", e => {
   const c = e.target.closest("#rbTbl [data-card]"); if (c) { cardKey = c.dataset.card; card(); $("rbCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
