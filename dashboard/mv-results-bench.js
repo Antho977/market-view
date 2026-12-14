@@ -8,7 +8,7 @@
      pages[{ page, section, tag (Add/Reword/Move/Remove/Consider), prio (High/Medium/Low), comment, peer }], missing[], structure[],
      files { annotated (PDF of the draft with comments in blue), docx (summary, base64 .docx.b64.txt) } }. */
 window.MV_RB = {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "periods": [
   {
    "k": "Q1-2025",
@@ -2749,24 +2749,10 @@ window.MV_RB = {
    },
    "peers": [
     {
-     "co": "gebn-swx",
-     "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "imi-lon",
+     "co": "vacn-swx",
      "label": "Q1 2027 trading update",
-     "expected": null,
-     "status": null,
+     "expected": "2027-04-15",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
@@ -2774,84 +2760,15 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q1"
-     ]
+     ],
+     "src": "https://www.vatgroup.com/investor-relations/event-calendar"
     },
     {
      "co": "mli-us",
      "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "wts-us",
-     "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "atco-a-ome",
-     "label": "Q1 2027 report",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "Q1 2027 sales",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "indt-ome",
-     "label": "Interim report Q1 2027",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-04-20",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 results was released on 21 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -2863,9 +2780,24 @@ window.MV_RB = {
     {
      "co": "abbn-swx",
      "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
+     "expected": "2027-04-20",
+     "status": "confirmed",
      "note": null,
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ],
+     "src": "https://www.abb.com/global/en/company/investors/events/calendar"
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Mar 2027 quarter results (Q3 FY2027)",
+     "expected": "2027-04-21",
+     "status": "estimated",
+     "note": "Fiscal year ends June · Estimated: Mar 2026 quarter results (Q3 FY2026) was released on 22 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -2875,10 +2807,10 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "tweka-ams",
-     "label": "Q1 2027 market update",
-     "expected": null,
-     "status": null,
+     "co": "atco-a-ome",
+     "label": "Q1 2027 report",
+     "expected": "2027-04-22",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
@@ -2886,70 +2818,15 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q1"
-     ]
+     ],
+     "src": "https://www.atlascopcogroup.com/en/media/press-releases/2026/2027-fin-cal"
     },
     {
-     "co": "oerl-swx",
-     "label": "Q1 2027 trading update",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "lr-par",
+     "co": "hon-us",
      "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "mksi-us",
-     "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "uctt-us",
-     "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "vacn-swx",
-     "label": "Q1 2027 trading update",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-04-22",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 results was released on 23 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -2961,8 +2838,8 @@ window.MV_RB = {
     {
      "co": "besi-ams",
      "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
+     "expected": "2027-04-22",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
@@ -2970,14 +2847,15 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q1"
-     ]
+     ],
+     "src": "https://www.besi.com/investor-relations/financial-calendar/"
     },
     {
-     "co": "lrcx-us",
-     "label": "Mar 2027 quarter results (Q3 FY2027)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends June",
+     "co": "indt-ome",
+     "label": "Interim report Q1 2027",
+     "expected": "2027-04-23",
+     "status": "estimated",
+     "note": "Estimated: Interim report Q1 2026 was released on 24 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -2987,11 +2865,25 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "amat-us",
-     "label": "Q2 FY2027 results (quarter to Apr)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends October",
+     "co": "fr-par",
+     "label": "Q1 2027 sales",
+     "expected": "2027-04-27",
+     "status": "estimated",
+     "note": "Estimated from the 2025 release (29 Apr 2025); 2026 date not confirmed here",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "uctt-us",
+     "label": "Q1 2027 results",
+     "expected": "2027-04-27",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 results was released on 28 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3003,9 +2895,9 @@ window.MV_RB = {
     {
      "co": "klac-us",
      "label": "Q3 FY2027 results (quarter to Mar)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends June",
+     "expected": "2027-04-28",
+     "status": "estimated",
+     "note": "Fiscal year ends June · Estimated: Q3 FY2026 results (quarter to Mar) was released on 29 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3017,9 +2909,123 @@ window.MV_RB = {
     {
      "co": "asml-ams",
      "label": "Q1 2027 results",
-     "expected": null,
-     "status": null,
+     "expected": "2027-04-28",
+     "status": "confirmed",
      "note": null,
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ],
+     "src": "https://investor.asml.com/"
+    },
+    {
+     "co": "oerl-swx",
+     "label": "Q1 2027 trading update",
+     "expected": "2027-04-29",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 trading update was released on 30 Apr 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "gebn-swx",
+     "label": "Q1 2027 results",
+     "expected": "2027-05-04",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 results was released on 5 May 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "wts-us",
+     "label": "Q1 2027 results",
+     "expected": "2027-05-05",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 results was released on 6 May 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "lr-par",
+     "label": "Q1 2027 results",
+     "expected": "2027-05-05",
+     "status": "confirmed",
+     "note": null,
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ],
+     "src": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2026/9m/Legrand_Slideshow_9M2026_EN_1793791549.pdf"
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q1 2027 results",
+     "expected": "2027-05-05",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 results was released on 6 May 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "imi-lon",
+     "label": "Q1 2027 trading update",
+     "expected": "2027-05-11",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 trading update was released on 12 May 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "tweka-ams",
+     "label": "Q1 2027 market update",
+     "expected": "2027-05-11",
+     "status": "estimated",
+     "note": "Estimated: Q1 2026 market update was released on 12 May 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
+     "co": "amat-us",
+     "label": "Q2 FY2027 results (quarter to Apr)",
+     "expected": "2027-05-13",
+     "status": "estimated",
+     "note": "Fiscal year ends October · Estimated: Q2 FY2026 results (quarter to Apr) was released on 14 May 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3097,11 +3103,11 @@ window.MV_RB = {
    },
    "peers": [
     {
-     "co": "gebn-swx",
-     "label": "Q2 / H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "co": "indt-ome",
+     "label": "Interim report Q2 2027 (January–June)",
+     "expected": "2027-07-15",
+     "status": "estimated",
+     "note": "Estimated: Interim report Q2 2026 (January–June) was released on 16 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3114,9 +3120,9 @@ window.MV_RB = {
     {
      "co": "gf-swx",
      "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-07-16",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 17 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3126,25 +3132,27 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "imi-lon",
-     "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
+     "co": "atco-a-ome",
+     "label": "Q2 2027 report (January–June)",
+     "expected": "2027-07-16",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
      "deck": null,
      "card": null,
      "cover": [
+      "Q2",
       "H1"
-     ]
+     ],
+     "src": "https://www.atlascopcogroup.com/en/media/press-releases/2026/2027-fin-cal"
     },
     {
      "co": "bean-swx",
      "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-07-19",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 20 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3156,123 +3164,98 @@ window.MV_RB = {
     {
      "co": "mli-us",
      "label": "Q2 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-07-20",
+     "status": "estimated",
+     "note": "Estimated: Q2 2026 results was released on 21 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
      "card": null,
      "cover": [
       "Q2"
-     ]
-    },
-    {
-     "co": "wts-us",
-     "label": "Q2 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "rwc-asx",
-     "label": "FY2027 results (year to Jun)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends June",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "FY"
-     ]
-    },
-    {
-     "co": "atco-a-ome",
-     "label": "Q2 2027 report (January–June)",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "hon-us",
-     "label": "Q2 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2"
-     ]
-    },
-    {
-     "co": "boy-lon",
-     "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "indt-ome",
-     "label": "Interim report Q2 2027 (January–June)",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
      ]
     },
     {
      "co": "abbn-swx",
      "label": "Q2 / H1 2027 results",
-     "expected": null,
-     "status": null,
+     "expected": "2027-07-21",
+     "status": "confirmed",
      "note": null,
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ],
+     "src": "https://www.abb.com/global/en/company/investors/events/calendar"
+    },
+    {
+     "co": "vacn-swx",
+     "label": "Q2 / H1 2027 results",
+     "expected": "2027-07-21",
+     "status": "confirmed",
+     "note": null,
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2",
+      "H1"
+     ],
+     "src": "https://www.vatgroup.com/investor-relations/event-calendar"
+    },
+    {
+     "co": "asml-ams",
+     "label": "Q2 2027 results",
+     "expected": "2027-07-21",
+     "status": "confirmed",
+     "note": null,
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ],
+     "src": "https://investor.asml.com/"
+    },
+    {
+     "co": "hon-us",
+     "label": "Q2 2027 results",
+     "expected": "2027-07-22",
+     "status": "estimated",
+     "note": "Estimated: Q2 2026 results was released on 23 Jul 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "fr-par",
+     "label": "H1 2027 results",
+     "expected": "2027-07-22",
+     "status": "estimated",
+     "note": "Estimated from the 2025 release (24 Jul 2025); 2026 date not confirmed here",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
+     "co": "besi-ams",
+     "label": "Q2 / H1 2027 results",
+     "expected": "2027-07-22",
+     "status": "estimated",
+     "note": "Estimated: Q2 / H1 2026 results was released on 23 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3283,11 +3266,11 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "tweka-ams",
+     "co": "boy-lon",
      "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-07-27",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 28 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3297,39 +3280,11 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "oerl-swx",
-     "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
-     ]
-    },
-    {
-     "co": "mksi-us",
-     "label": "Q2 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "co": "klac-us",
+     "label": "Q4 FY2027 results (quarter to Jun)",
+     "expected": "2027-07-27",
+     "status": "estimated",
+     "note": "Fiscal year ends June · Estimated: Q4 FY2026 results (quarter to Jun) was released on 28 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3339,11 +3294,53 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "lr-par",
+     "label": "H1 2027 results",
+     "expected": "2027-07-28",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 29 Jul 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
+     "co": "lrcx-us",
+     "label": "Jun 2027 quarter results (Q4 FY2027)",
+     "expected": "2027-07-28",
+     "status": "estimated",
+     "note": "Fiscal year ends June · Estimated: Jun 2026 quarter results (Q4 FY2026) was released on 29 Jul 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "imi-lon",
+     "label": "H1 2027 results",
+     "expected": "2027-07-30",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 31 Jul 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "e28-ses",
      "label": "H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-07-30",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 31 Jul 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3355,9 +3352,9 @@ window.MV_RB = {
     {
      "co": "uctt-us",
      "label": "Q2 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "expected": "2027-08-02",
+     "status": "estimated",
+     "note": "Estimated: Q2 2026 results was released on 3 Aug 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3367,55 +3364,67 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "vacn-swx",
-     "label": "Q2 / H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "besi-ams",
-     "label": "Q2 / H1 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "lrcx-us",
-     "label": "Jun 2027 quarter results (Q4 FY2027)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends June",
+     "co": "wts-us",
+     "label": "Q2 2027 results",
+     "expected": "2027-08-04",
+     "status": "estimated",
+     "note": "Estimated: Q2 2026 results was released on 5 Aug 2026",
      "published": null,
      "release": null,
      "deck": null,
      "card": null,
      "cover": [
       "Q2"
+     ]
+    },
+    {
+     "co": "mksi-us",
+     "label": "Q2 2027 results",
+     "expected": "2027-08-04",
+     "status": "estimated",
+     "note": "Estimated: Q2 2026 results was released on 5 Aug 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "Q2"
+     ]
+    },
+    {
+     "co": "oerl-swx",
+     "label": "H1 2027 results",
+     "expected": "2027-08-05",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 6 Aug 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
+     "co": "tweka-ams",
+     "label": "H1 2027 results",
+     "expected": "2027-08-10",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 11 Aug 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
      ]
     },
     {
      "co": "amat-us",
      "label": "Q3 FY2027 results (quarter to Jul)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends October",
+     "expected": "2027-08-12",
+     "status": "estimated",
+     "note": "Fiscal year ends October · Estimated: Q3 FY2026 results (quarter to Jul) was released on 13 Aug 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3425,31 +3434,32 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "klac-us",
-     "label": "Q4 FY2027 results (quarter to Jun)",
-     "expected": null,
-     "status": null,
-     "note": "Fiscal year ends June",
+     "co": "rwc-asx",
+     "label": "FY2027 results (year to Jun)",
+     "expected": "2027-08-17",
+     "status": "estimated",
+     "note": "Fiscal year ends June · Estimated: FY2026 results (year to Jun) was released on 18 Aug 2026",
      "published": null,
      "release": null,
      "deck": null,
      "card": null,
      "cover": [
-      "Q2"
+      "FY"
      ]
     },
     {
-     "co": "asml-ams",
-     "label": "Q2 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
+     "co": "gebn-swx",
+     "label": "Q2 / H1 2027 results",
+     "expected": "2027-08-18",
+     "status": "estimated",
+     "note": "Estimated: Q2 / H1 2026 results was released on 19 Aug 2026",
      "published": null,
      "release": null,
      "deck": null,
      "card": null,
      "cover": [
-      "Q2"
+      "Q2",
+      "H1"
      ]
     }
    ],
@@ -3483,7 +3493,7 @@ window.MV_RB = {
      "co": "vacn-swx",
      "label": "Q3 2027 trading update",
      "expected": "2027-10-14",
-     "status": "estimated",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
@@ -3491,7 +3501,8 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q3"
-     ]
+     ],
+     "src": "https://www.vatgroup.com/investor-relations/event-calendar"
     },
     {
      "co": "mli-us",
@@ -3511,7 +3522,7 @@ window.MV_RB = {
      "co": "abbn-swx",
      "label": "Q3 2027 results",
      "expected": "2027-10-19",
-     "status": "estimated",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
@@ -3519,7 +3530,8 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q3"
-     ]
+     ],
+     "src": "https://www.abb.com/global/en/company/investors/events/calendar"
     },
     {
      "co": "lrcx-us",
@@ -3539,7 +3551,7 @@ window.MV_RB = {
      "co": "atco-a-ome",
      "label": "Q3 2027 report",
      "expected": "2027-10-21",
-     "status": "estimated",
+     "status": "confirmed",
      "note": null,
      "published": null,
      "release": null,
@@ -3547,7 +3559,8 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q3"
-     ]
+     ],
+     "src": "https://www.atlascopcogroup.com/en/media/press-releases/2026/2027-fin-cal"
     },
     {
      "co": "hon-us",
@@ -3662,6 +3675,20 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "gebn-swx",
+     "label": "9M 2027 results",
+     "expected": "2027-11-02",
+     "status": "estimated",
+     "note": "Estimated: 9M 2026 results was released on 3 Nov 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "9M"
+     ]
+    },
+    {
      "co": "wts-us",
      "label": "Q3 2027 results",
      "expected": "2027-11-03",
@@ -3690,6 +3717,20 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "lr-par",
+     "label": "9M 2027 results",
+     "expected": "2027-11-04",
+     "status": "estimated",
+     "note": "Estimated: 9M 2026 results was released on 5 Nov 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "9M"
+     ]
+    },
+    {
      "co": "tweka-ams",
      "label": "Q3 2027 market update",
      "expected": "2027-11-09",
@@ -3715,34 +3756,6 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q3"
-     ]
-    },
-    {
-     "co": "gebn-swx",
-     "label": "9M 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "9M"
-     ]
-    },
-    {
-     "co": "lr-par",
-     "label": "9M 2027 results",
-     "expected": null,
-     "status": null,
-     "note": null,
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "9M"
      ]
     },
     {
