@@ -1517,6 +1517,24 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "fr-par",
+     "label": "Q1 2026 sales",
+     "expected": "2026-04-23",
+     "status": "published",
+     "note": null,
+     "published": "2026-04-23",
+     "release": {
+      "url": "https://www.valeo.com/en/press-release-q1-2026-sales/"
+     },
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2026/04/Valeo-Q1-2026-Sales-presentation.pdf"
+     },
+     "card": null,
+     "cover": [
+      "Q1"
+     ]
+    },
+    {
      "co": "indt-ome",
      "label": "Interim report Q1 2026",
      "expected": "2026-04-24",
@@ -1737,24 +1755,6 @@ window.MV_RB = {
       "bytes": 134435
      },
      "deck": null,
-     "card": null,
-     "cover": [
-      "Q1"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "Q1 2026 sales",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": {
-      "url": "https://www.valeo.com/en/press-release-q1-2026-sales/"
-     },
-     "deck": {
-      "url": "https://www.valeo.com/wp-content/uploads/2026/04/Valeo-Q1-2026-Sales-presentation.pdf"
-     },
      "card": null,
      "cover": [
       "Q1"
