@@ -478,7 +478,7 @@ function draw() {
   const docs = (key, x) => { const L = [];
     [["release", "Release"], ["deck", "Presentation"]].forEach(([f, l]) => { const d = x[f] || {}, t = `${name(x.co)} · ${x.label || ""} · ${l}`;
       if (okFile(d.file)) L.push(`<div class="doc-line"><span class="tag">${l}</span><button type="button" class="btn sm" data-view="${esc(d.file)}" data-title="${esc(t)}">View</button><button type="button" class="btn sm ghost" data-dl="${esc(d.file)}">Download</button>${kb(d.bytes)}</div>`);
-      else if (okUrl(d.url)) L.push(`<div class="doc-line"><span class="tag">${l}</span><span class="muted" style="font-size:11px">${/\.pdf($|\?)/i.test(d.url) ? "copy being added" : "web page: see Sources"}</span></div>`); });
+      else if (okUrl(d.url)) L.push(`<div class="doc-line"><span class="tag">${l}</span><span class="muted" style="font-size:11px">${/\.pdf($|\?)/i.test(d.url) ? "PDF: open via Sources" : "web page: see Sources"}</span></div>`); });
     if (x.card) L.push(`<div class="doc-line"><span class="tag ir">Reading card</span><button type="button" class="btn sm" data-card="${key}">Open</button></div>`);
     return L.join("") || `<span class="muted" style="font-size:11px">${x.status === "none" ? "–" : x.status === "collecting" ? "Being added" : x.published ? "Link in Sources" : "Not published yet"}</span>`; };
   const srcs = x => { const a = [];

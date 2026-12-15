@@ -35,7 +35,9 @@ window.MV_RB = {
      "note": null,
      "published": "2025-04-16",
      "release": {
-      "url": "https://www.asml.com/en/news/press-releases/2025/q1-2025-financial-results"
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000014/pressreleasequarterlyresul.htm",
+      "file": "reports/rb/asml-Q1-2025-release.pdf",
+      "bytes": 52187
      },
      "deck": {
       "url": "https://ourbrand.asml.com/m/4911d1a455422b3f/original/Presentation-Investor-Relations-Q1-2025.pdf"
@@ -508,7 +510,9 @@ window.MV_RB = {
      "note": null,
      "published": "2025-07-16",
      "release": {
-      "url": "https://www.asml.com/news/press-releases/2025/q2-2025-financial-results"
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828025034992/pressreleasequarterlyresul.htm",
+      "file": "reports/rb/asml-Q2-2025-release.pdf",
+      "bytes": 50675
      },
      "deck": {
       "url": "https://ourbrand.asml.com/m/39670b708ea03976/original/2025_07_16_Presentation-Investor-Relations-Q2-2025.pdf"
@@ -974,7 +978,9 @@ window.MV_RB = {
      "note": null,
      "published": "2025-10-15",
      "release": {
-      "url": "https://ourbrand.asml.com/m/6426a12faab0f2a0/original/ASML-Press-Release-Quarterly-Results-Q3-2025.pdf"
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828025045043/pressreleasequarterlyresul.htm",
+      "file": "reports/rb/asml-Q3-2025-release.pdf",
+      "bytes": 55011
      },
      "deck": null,
      "card": null,
@@ -1422,7 +1428,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-04-15",
      "release": {
-      "url": "https://www.asml.com/en/news/press-releases/2026/q1-2026-financial-results"
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026025147/pressreleasefinancialresul.htm",
+      "file": "reports/rb/asml-Q1-2026-release.pdf",
+      "bytes": 49853
      },
      "deck": null,
      "card": null,
@@ -1880,7 +1888,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-07-15",
      "release": {
-      "url": "https://www.asml.com/en/news/press-releases/2026/q2-2026-financial-results"
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026048235/pressreleasefinancialresul.htm",
+      "file": "reports/rb/asml-Q2-2026-release.pdf",
+      "bytes": 51439
      },
      "deck": null,
      "card": null,
@@ -2367,7 +2377,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-14",
      "release": {
-      "url": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026"
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/pressreleasefinancialresul.htm",
+      "file": "reports/rb/asml-Q3-2026-release.pdf",
+      "bytes": 62566
      },
      "deck": null,
      "card": null,
