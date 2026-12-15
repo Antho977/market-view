@@ -8,7 +8,7 @@
      pages[{ page, section, tag (Add/Reword/Move/Remove/Consider), prio (High/Medium/Low), comment, peer }], missing[], structure[],
      files { annotated (PDF of the draft with comments in blue), docx (summary, base64 .docx.b64.txt) } }. */
 window.MV_RB = {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "periods": [
   {
    "k": "Q1-2025",
@@ -223,9 +223,15 @@ window.MV_RB = {
      "note": null,
      "published": "2025-04-29",
      "release": {
-      "url": "https://www.valeo.com/en/press-release-q1-2025-sales/"
+      "url": "https://www.valeo.com/wp-content/uploads/2025/04/press-release_Q1-2025-Sales.pdf",
+      "file": "reports/rb/fr-Q1-2025-release.pdf",
+      "bytes": 117365
      },
-     "deck": null,
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2025/04/Valeo_Q1-2025-Sales-presentation.pdf",
+      "file": "reports/rb/fr-Q1-2025-deck.pdf",
+      "bytes": 6602589
+     },
      "card": null,
      "cover": [
       "Q1"
@@ -365,7 +371,9 @@ window.MV_RB = {
      "note": null,
      "published": "2025-05-13",
      "release": {
-      "url": "https://www.tkhgroup.com/news/q1-2025-market-update"
+      "url": "https://storage.tkhgroup.com/cms/assets/Press_Release_TKH_Market_Update_Q1_2025_Final_e2ac3036a7.pdf",
+      "file": "reports/rb/tweka-Q1-2025-release.pdf",
+      "bytes": 139406
      },
      "deck": null,
      "card": null,
@@ -672,9 +680,15 @@ window.MV_RB = {
      "note": null,
      "published": "2025-07-24",
      "release": {
-      "url": "https://www.valeo.com/en/press-release-h1-2025-results/"
+      "url": "https://www.valeo.com/wp-content/uploads/2025/07/press-release_Results-HY-2025.pdf",
+      "file": "reports/rb/fr-Q2-2025-release.pdf",
+      "bytes": 271859
      },
-     "deck": null,
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2025/07/presentation_Valeo-H1-2025-Results.pdf",
+      "file": "reports/rb/fr-Q2-2025-deck.pdf",
+      "bytes": 13836150
+     },
      "card": null,
      "cover": [
       "H1"
@@ -830,7 +844,9 @@ window.MV_RB = {
      "note": null,
      "published": "2025-08-12",
      "release": {
-      "url": "https://storage.tkhgroup.com/cms/assets/Press_release_TKH_H1_2025_results_Final_07ffbe4992.pdf"
+      "url": "https://storage.tkhgroup.com/cms/assets/Press_release_TKH_H1_2025_results_Final_07ffbe4992.pdf",
+      "file": "reports/rb/tweka-Q2-2025-release.pdf",
+      "bytes": 510438
      },
      "deck": null,
      "card": null,
@@ -1126,9 +1142,15 @@ window.MV_RB = {
      "note": null,
      "published": "2025-10-23",
      "release": {
-      "url": "https://www.valeo.com/en/press-release-q3-2025-sales/"
+      "url": "https://www.valeo.com/wp-content/uploads/2025/10/Valeo_press-release_Q3-2025-Sales.pdf",
+      "file": "reports/rb/fr-Q3-2025-release.pdf",
+      "bytes": 142700
      },
-     "deck": null,
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2025/10/Valeo_Q3-2025-Sales_Presentation.pdf",
+      "file": "reports/rb/fr-Q3-2025-deck.pdf",
+      "bytes": 4938932
+     },
      "card": null,
      "cover": [
       "Q3"
@@ -1289,7 +1311,11 @@ window.MV_RB = {
      "status": "published",
      "note": null,
      "published": "2025-11-11",
-     "release": null,
+     "release": {
+      "url": "https://storage.tkhgroup.com/cms/assets/Press_Release_TKH_Market_Update_Q3_2025_Final_8b40a1e4b9.pdf",
+      "file": "reports/rb/tweka-Q3-2025-release.pdf",
+      "bytes": 154353
+     },
      "deck": null,
      "card": null,
      "cover": [
@@ -1524,10 +1550,14 @@ window.MV_RB = {
      "note": null,
      "published": "2026-04-23",
      "release": {
-      "url": "https://www.valeo.com/en/press-release-q1-2026-sales/"
+      "url": "https://www.valeo.com/wp-content/uploads/2026/04/press-release_Valeo-First-quarter-results-2026.pdf",
+      "file": "reports/rb/fr-Q1-2026-release.pdf",
+      "bytes": 878284
      },
      "deck": {
-      "url": "https://www.valeo.com/wp-content/uploads/2026/04/Valeo-Q1-2026-Sales-presentation.pdf"
+      "url": "https://www.valeo.com/wp-content/uploads/2026/04/Valeo-Q1-2026-Sales-presentation.pdf",
+      "file": "reports/rb/fr-Q1-2026-deck.pdf",
+      "bytes": 3947791
      },
      "card": null,
      "cover": [
@@ -1732,10 +1762,14 @@ window.MV_RB = {
      "note": null,
      "published": "2026-05-12",
      "release": {
-      "url": "https://www.tkhgroup.com/news/q1-2026-market-update"
+      "url": "https://storage.tkhgroup.com/cms/assets/Press_Release_TKH_Market_Update_Q1_2026_Final_b3ef65b567.pdf",
+      "file": "reports/rb/tweka-Q1-2026-release.pdf",
+      "bytes": 184664
      },
      "deck": {
-      "url": "https://storage.tkhgroup.com/cms/assets/TKH_Q1_2026_Analyst_Presentation_eb0d8f4d9c.pdf"
+      "url": "https://storage.tkhgroup.com/cms/assets/TKH_Q1_2026_Analyst_Presentation_eb0d8f4d9c.pdf",
+      "file": "reports/rb/tweka-Q1-2026-deck.pdf",
+      "bytes": 966994
      },
      "card": null,
      "cover": [
@@ -1995,6 +2029,28 @@ window.MV_RB = {
      ]
     },
     {
+     "co": "fr-par",
+     "label": "H1 2026 results",
+     "expected": "2026-07-22",
+     "status": "published",
+     "note": null,
+     "published": "2026-07-22",
+     "release": {
+      "url": "https://www.valeo.com/wp-content/uploads/2026/07/press-release_Valeo-H1-2026-Results.pdf",
+      "file": "reports/rb/fr-Q2-2026-release.pdf",
+      "bytes": 934695
+     },
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2026/07/Presentation-Valeo-H1-2026-Results.pdf",
+      "file": "reports/rb/fr-Q2-2026-deck.pdf",
+      "bytes": 9980945
+     },
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "hon-us",
      "label": "Q2 2026 results",
      "expected": "2026-07-23",
@@ -2217,7 +2273,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-08-11",
      "release": {
-      "url": "https://storage.tkhgroup.com/cms/assets/TKH_H1_2026_Results_Release_991059911b.pdf"
+      "url": "https://storage.tkhgroup.com/cms/assets/TKH_H1_2026_Results_Release_991059911b.pdf",
+      "file": "reports/rb/tweka-Q2-2026-release.pdf",
+      "bytes": 575103
      },
      "deck": null,
      "card": null,
@@ -2281,22 +2339,6 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2",
-      "H1"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "H1 2026 results",
-     "expected": null,
-     "status": "collecting",
-     "note": null,
-     "published": null,
-     "release": {
-      "url": "https://www.valeo.com/en/press-release-h1-2026-results/"
-     },
-     "deck": null,
-     "card": null,
-     "cover": [
       "H1"
      ]
     }
@@ -2453,9 +2495,15 @@ window.MV_RB = {
      "note": null,
      "published": "2026-10-22",
      "release": {
-      "url": "https://www.valeo.com/en/press-release-q3-2026-sales/"
+      "url": "https://www.valeo.com/wp-content/uploads/2026/10/press-release_Q3-2026-Sales.pdf",
+      "file": "reports/rb/fr-Q3-2026-release.pdf",
+      "bytes": 853104
      },
-     "deck": null,
+     "deck": {
+      "url": "https://www.valeo.com/wp-content/uploads/2026/10/presentation_Valeo-Q3-2026-Sales.pdf",
+      "file": "reports/rb/fr-Q3-2026-deck.pdf",
+      "bytes": 4321416
+     },
      "card": null,
      "cover": [
       "Q3"
@@ -2655,7 +2703,9 @@ window.MV_RB = {
      "note": null,
      "published": "2026-11-10",
      "release": {
-      "url": "https://www.tkhgroup.com/news/q3-2026-market-update"
+      "url": "https://storage.tkhgroup.com/cms/assets/Press_Release_TKH_Market_Update_Q3_2026_527ce626c2.pdf",
+      "file": "reports/rb/tweka-Q3-2026-release.pdf",
+      "bytes": 168102
      },
      "deck": null,
      "card": null,
@@ -2851,11 +2901,11 @@ window.MV_RB = {
      "src": "https://www.besi.com/investor-relations/financial-calendar/"
     },
     {
-     "co": "indt-ome",
-     "label": "Interim report Q1 2027",
-     "expected": "2027-04-23",
+     "co": "fr-par",
+     "label": "Q1 2027 sales",
+     "expected": "2027-04-22",
      "status": "estimated",
-     "note": "Estimated: Interim report Q1 2026 was released on 24 Apr 2026",
+     "note": "Estimated: Q1 2026 sales was released on 23 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -2865,11 +2915,11 @@ window.MV_RB = {
      ]
     },
     {
-     "co": "fr-par",
-     "label": "Q1 2027 sales",
-     "expected": "2027-04-27",
+     "co": "indt-ome",
+     "label": "Interim report Q1 2027",
+     "expected": "2027-04-23",
      "status": "estimated",
-     "note": "Estimated from the 2025 release (29 Apr 2025); 2026 date not confirmed here",
+     "note": "Estimated: Interim report Q1 2026 was released on 24 Apr 2026",
      "published": null,
      "release": null,
      "deck": null,
@@ -3223,6 +3273,20 @@ window.MV_RB = {
      "src": "https://investor.asml.com/"
     },
     {
+     "co": "fr-par",
+     "label": "H1 2027 results",
+     "expected": "2027-07-21",
+     "status": "estimated",
+     "note": "Estimated: H1 2026 results was released on 22 Jul 2026",
+     "published": null,
+     "release": null,
+     "deck": null,
+     "card": null,
+     "cover": [
+      "H1"
+     ]
+    },
+    {
      "co": "hon-us",
      "label": "Q2 2027 results",
      "expected": "2027-07-22",
@@ -3234,20 +3298,6 @@ window.MV_RB = {
      "card": null,
      "cover": [
       "Q2"
-     ]
-    },
-    {
-     "co": "fr-par",
-     "label": "H1 2027 results",
-     "expected": "2027-07-22",
-     "status": "estimated",
-     "note": "Estimated from the 2025 release (24 Jul 2025); 2026 date not confirmed here",
-     "published": null,
-     "release": null,
-     "deck": null,
-     "card": null,
-     "cover": [
-      "H1"
      ]
     },
     {
